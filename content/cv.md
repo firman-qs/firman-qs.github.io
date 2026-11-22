@@ -33,8 +33,10 @@ A one-dimensional TDEM inversion system for estimating subsurface resistivity an
 The dataset and software are available through RIN Dataverse, version 1, with repository identifier **20.500.12690/RIN/QGVULK**. The computer program was registered as intellectual property (HKI) on **16 April 2026**, under registration no. **001200219**.
 {{< /cv-entry >}}
 
-{{< cv-entry title="Elm: 3D Virtual Laboratory for Electromagnetism" context="Educational software · Universitas Negeri Malang" url="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=CjFKELwAAAAJ&citation_for_view=CjFKELwAAAAJ:Tyk-4Ss8FVUC" >}}
+{{< cv-entry title="Elm: 3D Virtual Laboratory for Electromagnetism" context="Educational software · Universitas Negeri Malang" url="https://github.com/firman-qs/elm" >}}
 A 3D virtual laboratory supporting students’ conceptual understanding of electromagnetism through visualization and feedback on mistakes made during virtual experiments. Designed to match the physical apparatus used in UM’s Electromagnetism Laboratory.
+
+[Release post]({{< relref "/posts/elm-release" >}}) · [Windows and Linux downloads](https://github.com/firman-qs/Elm/releases/tag/v0.0.1-alpha)
 {{< /cv-entry >}}
 
 {{< cv-entry title="GEOQUAL (Geophysical Soil Quality Monitoring)" context="Computer program · HKI registration no. 000951695" >}}

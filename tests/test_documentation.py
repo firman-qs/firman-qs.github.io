@@ -76,7 +76,7 @@ class DocumentationTests(unittest.TestCase):
 
     def test_projects_listing_preserves_content_and_docs_stay_out_of_posts(self):
         html = self.html("projects")
-        self.assertIn('https://elm.sim/', html)
+        self.assertIn('https://github.com/firman-qs/elm', html)
         self.assertIn('href="/projects/test-kit/"', html)
         self.assertEqual(html.count('>Projects &amp; Publications</a>'), 1)
         home = self.html("")

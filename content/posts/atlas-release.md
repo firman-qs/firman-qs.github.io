@@ -11,7 +11,7 @@ My project, **ATLAS**, has been released and is now available at [atlaslearn.web
 
 ATLAS stands for *Atlas, Targeted Learning Assessment System*. It is an academic educational platform for AI-supported adaptive formative assessment.
 
-{{< figure src="/images/atlas/atlas-homepage.webp" link="/images/atlas/atlas-homepage.webp" alt="ATLAS homepage with its blue mascot and introduction to formative assessment for conceptual learning." caption="Figure 1. The ATLAS landing page. Screenshot captured on 26 October 2026; click to view at full size." width="1440" height="880" >}}
+{{< figure src="/images/atlas/atlas-homepage.png" link="/images/atlas/atlas-homepage.png" alt="ATLAS landing page with its blue mascot and introduction to formative assessment for conceptual learning." caption="Figure 1. The ATLAS landing page. Click to view at full size." width="1920" height="1199" >}}
 
 ## A structured path through concepts
 
@@ -31,7 +31,7 @@ ATLAS also includes a learning assistant for asking questions and exploring conc
 
 The platform brings that support together with structured learning paths, formative assessments, feedback, and tools for instructor governance and cohort analytics.
 
-{{< figure src="/images/atlas/atlas-features.webp" link="/images/atlas/atlas-features.webp" alt="ATLAS homepage feature demonstrations showing assessment questions, SOLO progression, the course-grounded assistant, diagnostic feedback, and a written-solution rubric." caption="Figure 2. Feature demonstrations on the public ATLAS homepage, covering assessment, progression, learning assistance, and feedback. Screenshot captured on 26 October 2026; click to view at full size." width="1120" height="1210" loading="lazy" >}}
+{{< figure src="/images/atlas/atlas-features.png" link="/images/atlas/atlas-features.png" alt="ATLAS features showing course assessments with supporting justifications, concept mastery, and the Direct, Step by Step, and Mistake Analysis learning-assistant modes." caption="Figure 2. ATLAS features for course assessments, concept mastery, and course-grounded learning assistance. Click to view at full size." width="1920" height="1199" loading="lazy" >}}
 
 ## An invitation to educators and researchers
 
