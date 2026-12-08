@@ -1,0 +1,9 @@
+{{ $art := .Get "art" | default (add (mod .Ordinal 6) 1) }}
+<section class="project-entry">
+  <a class="project-image" href="{{ .Get "url" }}" tabindex="-1" aria-hidden="true">
+    <img class="project-pattern" src="{{ printf "/images/projects/field-%v.svg" $art | relURL }}" alt="" loading="lazy" />
+    {{ with .Get "image" }}<img class="project-feature{{ if eq ($.Get "fit") "contain" }} fit-contain{{ end }}" src="{{ . | relURL }}" alt="{{ $.Get "image_alt" | default "" }}" loading="lazy" />{{ end }}
+  </a>
+  <div class="project-entry-heading"><div class="project-summary"><h2><a href="{{ .Get "url" }}">{{ .Get "title" }}</a></h2>{{ with .Get "description" }}<span class="project-summary-description"> — {{ . }}</span>{{ end }}</div>{{ with .Get "kind" }}<span class="entry-kind">{{ . }}</span>{{ end }}</div>
+  <div class="project-description">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+</section>

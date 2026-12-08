@@ -1,0 +1,4 @@
+<section class="tufte-wide" aria-label="{{ .Get "label" | default "Wide content" }}">
+  <div class="wide-scroll" tabindex="0" role="region" aria-label="{{ .Get "label" | default "Scrollable wide content" }}">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+  {{ with .Get "caption" }}<p class="wide-label">{{ . | markdownify }}</p>{{ end }}
+</section>

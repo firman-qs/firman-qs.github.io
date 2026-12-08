@@ -5,29 +5,27 @@ title = "Learning the Subject or Learning the Exam?"
 tags = ["education", "learning"]
 +++
 
-As a student, I have often wondered whether _getting good_ in education necessarily means learning. The question arose not from reading educational research, but from observing of my friends--asking me on _how to prepare for examinations?_.
+I used to get excited whenever a friend asked to study together before an exam. I’d picture us sitting down with math or physics, starting from the core concepts, and building our way up to the formulas.
 
-> TLDR:
-> A realization that has stayed with me for years began with something surprisingly ordinary: studying with friends before an exam.
-I used to feel _*_ whenever a friend asked me to study together. I would happily agree, thinking we would spend time understanding the subject from the ground up. When discussing mathematics or physics, I preferred to start from the fundamental concepts and gradually build toward the formulas and procedures. 
-Yet the conversation would often go differently.
-After a few minutes, they would interrupt and say something along the lines of, "Can we skip this part? Which section is likely to appear on the exam?" or "Just show me the steps needed to solve the question."
-_I found this attitude disappointing_. The goal is clear: maximize marks while minimizing unnecessary effort. From a strategic perspective, this behavior, i can understand it. They may have limited time (or, limited inlaziness), multiple responsibilities, and competitive environments.
+It almost never went that way.
 
-To be fair, this process is not entirely devoid of learning. Identifying patterns across previous examinations, recognizing recurring question types, and selecting efficient problem-solving strategies require analysis and metacognitive thinking. In many cases, students become remarkably skilled at understanding the structure of an assessment system. The issue is that this skill does not always translate into a deeper understanding of the subject itself.
+Five minutes in, they’d cut me off: *"Can we skip this part? Is this even going to be on the test?"* or *"Just show me the steps to solve it."*
 
-This distinction between learning the subject and learning the exam is discussed in educational literature. Alfie Kohn argues that grading systems can redirect students' attention from learning toward performance, encouraging them to focus on obtaining favorable outcomes rather than developing understanding. He notes that students may begin asking whether material will appear on an exam rather than questioning its meaning or validity. Similarly, Dong and Liu's investigation of high-stakes testing demonstrates how assessments shape student motivation and learning behavior. Their findings suggest that examinations influence not only what students learn, but also how and why they learn it.
+At first, it annoyed me. The goal was obvious: get the highest score possible with the least amount of effort. Still, I get it. People are short on time, juggling other classes, dealing with competitive grading—or, honestly, just feeling lazy.
 
-My own observations appear consistent with these ideas. Some students become highly effective at predicting examination patterns and reproducing familiar solution methods. They may achieve excellent scores while possessing only a fragmented understanding of the underlying concepts. Conversely, students who spend more time exploring ideas deeply sometimes perform less efficiently because their efforts are not always aligned with the assessment format.
+And to be fair, cramming for a test isn't completely brainless. Spotting patterns in past papers, recognizing recurring question types, and picking the fastest way to solve them takes real analytical skill. Plenty of students become genuinely great at reading an exam's structure. The problem is that getting good at the test doesn't automatically mean you understand the subject.
 
-This creates an interesting paradox. Education is intended to promote understanding, yet assessment systems can unintentionally reward optimization strategies. As a result, students may invest considerable effort not in mastering knowledge, but in mastering the mechanism used to measure knowledge.
+Education researchers have been pointing this out for years. Alfie Kohn argues that grading systems shift students' focus from learning to performance—so instead of asking whether an idea makes sense, students just ask if it's going to be on the test. Similarly, Dong and Liu’s research on high-stakes testing shows how exams don't just dictate *what* students study, but *how* and *why* they study it.
 
-I do not believe examinations should be abandoned. Assessments serve important purposes, and the ability to analyze patterns and develop effective strategies is itself a valuable skill. However, there is a difference between using strategy to demonstrate understanding and using strategy to substitute for understanding. When the latter becomes dominant, grades may no longer reflect what students know as much as how well they have learned the rules of the game.
+I see this play out all the time. Some students can predict exam patterns and reproduce familiar solutions well enough to ace a class while only having a shaky, fragmented grasp of the actual material. Meanwhile, students who spend time digging into the underlying ideas sometimes get lower marks simply because their studying doesn't line up neatly with the test format.
 
-Perhaps the most important question for educators and students alike is not whether examinations work, but what exactly they are encouraging students to learn. If students consistently devote more effort to predicting questions than understanding concepts, then the assessment system may be measuring something different from what it originally intended.
+It’s a strange setup: school is supposed to build understanding, yet the grading system often rewards people for gaming the measurement instead of mastering the knowledge.
 
-As a student, I do not claim to have an answer. I only find it difficult to ignore the possibility that many of us spend years becoming experts at passing examinations, while becoming less expert at learning itself.
+I’m not saying we should get rid of exams. Tests have their place, and knowing how to spot patterns and strategize is a useful skill on its own. There’s just a big difference between using strategy to *show* what you know, and using strategy to *replace* knowing it. When the second one takes over, a good grade stops reflecting what you understand and starts reflecting how well you know the rules of the game.
 
-Ref:
-- [https://linkinghub.elsevier.com/retrieve/pii/S240584402203198X](https://linkinghub.elsevier.com/retrieve/pii/S240584402203198X)
-- [https://www.alfiekohn.org/article/case-grades/](https://www.alfiekohn.org/article/case-grades/)
+The real question isn't whether exams work—it's what they're actually training us to do. Because if we spend years getting better at passing tests while getting worse at actually learning, the system isn't measuring what it thinks it is.
+
+## References
+
+- Dong & Liu (2022) — [Elsevier](https://linkinghub.elsevier.com/retrieve/pii/S240584402203198X)
+- Alfie Kohn — [The Case Against Grades](https://www.alfiekohn.org/article/case-grades/)

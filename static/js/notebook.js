@@ -5,6 +5,7 @@
     const electric = wave.querySelector('[data-em-electric]');
     const magnetic = wave.querySelector('[data-em-magnetic]');
     const particle = wave.querySelector('[data-wave-particle]');
+    const vertical = window.matchMedia('(min-width: 1100px)');
     let origin = 550;
     let frame;
     let started = 0;
@@ -13,19 +14,30 @@
     let releasedAt = 0;
     let releasedGain = 1;
     let ignoreClick = false;
-    function rest() {
-      particle.setAttribute('cy', '55');
-      electric.setAttribute('d', 'M0 55 H1100');
-      magnetic.setAttribute('d', 'M0 55 H1100');
+    // A quiet standing shape is visible immediately; interaction adds a travelling pulse.
+    function baseline(x) { return 9 * Math.sin(x / 1100 * Math.PI * 7); }
+    function paint(pulse) {
+      const e = [];
+      const b = [];
+      particle.setAttribute('cy', (55 - baseline(origin) - pulse(0)).toFixed(2));
+      const samples = Array.from({ length: 551 }, (_, index) => index * 2);
+      if (!samples.includes(origin)) samples.push(origin);
+      samples.sort((a, b) => a - b);
+      for (const x of samples) {
+        const amplitude = baseline(x) + pulse(x - origin);
+        e.push(`${x ? 'L' : 'M'}${x},${(55 - amplitude).toFixed(2)}`);
+        b.push(`${x ? 'L' : 'M'}${(x + amplitude * 0.35).toFixed(2)},${(55 + amplitude * 0.4).toFixed(2)}`);
+      }
+      electric.setAttribute('d', e.join(' '));
+      magnetic.setAttribute('d', b.join(' '));
     }
+    function rest() { paint(() => 0); }
     function draw(now) {
       const age = (now - started) / 1000;
       const releaseAge = (now - releasedAt) / 1000;
       if ((!holding && releaseAge >= 2.8) || document.hidden || reduced.matches) {
         rest(); holding = false; frame = undefined; return;
       }
-      const e = [];
-      const b = [];
       const gain = holding ? 1 + 0.3 * Math.min(age / 2, 1) : releasedGain;
       const damping = holding ? 1 : Math.pow(Math.max(0, 1 - releaseAge / 2.8), 2);
       // Both outward waves share one source phase. A rounded distance
@@ -36,26 +48,19 @@
         const attack = Math.sin(Math.min(1, retardedTime / 0.12) * Math.PI / 2);
         return Math.sin(retardedTime * 8) * 18 * gain * damping * attack;
       }
-      particle.setAttribute('cy', (55 - displacement(0)).toFixed(2));
-      const samples = Array.from({ length: 551 }, (_, index) => index * 2);
-      if (!samples.includes(origin)) samples.push(origin);
-      samples.sort((a, b) => a - b);
-      for (const x of samples) {
-        const amplitude = displacement(x - origin);
-        e.push(`${x ? 'L' : 'M'}${x},${(55 - amplitude).toFixed(2)}`);
-        b.push(`${x ? 'L' : 'M'}${(x + amplitude * 0.35).toFixed(2)},${(55 + amplitude * 0.4).toFixed(2)}`);
-      }
-      electric.setAttribute('d', e.join(' '));
-      magnetic.setAttribute('d', b.join(' '));
+      paint(displacement);
       frame = requestAnimationFrame(draw);
     }
-    function moveParticle(clientX) {
+    function moveParticle(clientX, clientY) {
       const bounds = wave.getBoundingClientRect();
-      origin = clientX === undefined ? 550 : Math.max(0, Math.min(1100, (clientX - bounds.left) / bounds.width * 1100));
+      const coordinate = vertical.matches ? clientY : clientX;
+      const offset = vertical.matches ? bounds.top : bounds.left;
+      const length = vertical.matches ? bounds.height : bounds.width;
+      origin = coordinate === undefined ? 550 : Math.max(0, Math.min(1100, (coordinate - offset) / length * 1100));
       particle.setAttribute('cx', origin.toFixed(2));
     }
-    function start(clientX, hold = false) {
-      moveParticle(clientX);
+    function start(clientX, hold = false, clientY) {
+      moveParticle(clientX, clientY);
       cancelAnimationFrame(frame);
       holding = hold;
       started = performance.now();
@@ -70,20 +75,28 @@
       releasedGain = 1 + 0.3 * Math.min((releasedAt - started) / 2000, 1);
       holding = false;
     }
+    vertical.addEventListener('change', () => {
+      cancelAnimationFrame(frame);
+      holding = false;
+      dragging = undefined;
+      moveParticle();
+      rest();
+    });
+    rest();
     wave.hidden = false;
     wave.addEventListener('click', event => {
       if (ignoreClick || holding) { ignoreClick = false; return; }
-      start(event.detail ? event.clientX : undefined);
+      start(event.detail ? event.clientX : undefined, false, event.detail ? event.clientY : undefined);
     });
     wave.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
       dragging = event.pointerId;
       ignoreClick = true;
       wave.setPointerCapture(event.pointerId);
-      start(event.clientX, true);
+      start(event.clientX, true, event.clientY);
     });
     wave.addEventListener('pointermove', event => {
-      if (dragging === event.pointerId) moveParticle(event.clientX);
+      if (dragging === event.pointerId) moveParticle(event.clientX, event.clientY);
     });
     function endDrag() { dragging = undefined; release(); }
     wave.addEventListener('lostpointercapture', endDrag);
@@ -115,7 +128,7 @@
     const group = flow.querySelector('[data-flow-lines]');
     const lines = Array.from({ length: 12 }, (_, index) => {
       const path = document.createElementNS(ns, 'path');
-      path.style.opacity = String(0.13 + Math.pow(Math.sin(index / 11 * Math.PI), 0.8) * 0.25);
+      path.style.opacity = String(0.45 + Math.pow(Math.sin(index / 11 * Math.PI), 0.8) * 0.35);
       const gradientId = `flow-thread-${index}`;
       const gradient = document.createElementNS(ns, 'linearGradient');
       gradient.id = gradientId;

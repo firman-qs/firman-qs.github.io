@@ -2,6 +2,7 @@
   <header class="article-heading">
     {{ partial "state.html" . }}
     <h1 class="mt-1">{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="article-subtitle">{{ . }}</p>{{ end }}
     {{ partial "translations.html" . }}
     {{ partial "metadata.html" . }}
   </header>

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<header class="page-heading"><h1>{{ .Title }}</h1><p class="page-description">Notes on physics, learning, and the tools I use.</p></header>
+{{ range .RegularPages.GroupByDate "2006" }}
+<section class="year-group" aria-labelledby="year-{{ .Key }}">
+  <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+  <ol class="essay-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2 2006" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ol>
+</section>
+{{ end }}
+{{ end }}

@@ -1,10 +1,14 @@
 {{ define "main" }}
-  <section>
-    <h1>{{ .Site.Params.Greeting | default "Welcome!" }}</h1>
-    <p>{{ .Site.Params.Description | markdownify }}</p>
+  <section class="home-intro page-heading">
+    <h1>Things I almost understand.</h1>
+    <p class="page-description">{{ .Site.Params.Description | markdownify }}</p>
   </section>
-
-  {{ $pages := where .Site.RegularPages "Section" "in" .Site.MainSections }}
-  <h2>All posts</h2>
-  {{ partial "page-list.html" $pages }}
+  <section aria-labelledby="writing-title">
+    <div class="archive-heading"><h2 id="writing-title">Writing &amp; explorations</h2><a href="{{ "index.xml" | relURL }}">RSS ↗</a></div>
+    <ol class="essay-list">
+    {{ range (where .Site.RegularPages "Section" "in" .Site.MainSections).ByDate.Reverse }}
+      <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2 2006" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+    </ol>
+  </section>
 {{ end }}

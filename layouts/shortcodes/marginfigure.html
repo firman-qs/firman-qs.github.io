@@ -1,0 +1,1 @@
+<span class="sidenote margin-figure"><img src="{{ .Get "src" | relURL }}" alt="{{ .Get "alt" }}" loading="lazy" /><span class="figure-caption">{{ with .Get "title" }}<strong>{{ . }}</strong> {{ end }}{{ .Get "caption" | markdownify }}{{ with .Get "attribution" }} <a href="{{ $.Get "source" }}">{{ . }}</a>{{ end }}</span></span>

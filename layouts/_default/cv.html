@@ -1,9 +1,10 @@
 {{ define "main" }}
   <div class="cv-page">
-    <header class="cv-intro">
-      <p class="cv-label">Curriculum vitae</p>
+    <header class="cv-intro page-heading">
+      <p class="cv-label eyebrow">Curriculum vitae</p>
       <h1>{{ .Params.cv_name }}</h1>
-      <p class="cv-subtitle">{{ .Params.cv_subtitle }}</p>
+      <p class="cv-subtitle page-description">{{ .Params.cv_subtitle }}</p>
+      <p class="cv-contact">{{ .Params.cv_location }}<br /><a href="mailto:{{ .Params.cv_email }}">Email</a> · <a href="{{ .Params.cv_scholar }}">Google Scholar</a></p>
     </header>
 
     <div class="cv-content">{{ .Content }}</div>

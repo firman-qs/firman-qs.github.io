@@ -3,4 +3,4 @@
 <script defer src="{{ "js/docs.js" | relURL }}"></script>
 {{ end }}
 
-<script defer src="{{ "js/notebook.js" | relURL }}"></script>
+<script defer src="{{ "js/notebook.js" | relURL }}?v={{ readFile "static/js/notebook.js" | sha256 | truncate 12 "" }}"></script>

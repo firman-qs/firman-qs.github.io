@@ -7,80 +7,166 @@ tags = ["typst", "latex", "writing", "physics"]
 math = false
 +++
 
-My first reaction to Typst was quite positive: yeah, the syntax feels nicer. The source looks less crowded, ordinary text is pleasant to write, and the amount of punctuation between an idea and the page seems smaller. Coming from LaTeX, that is an appealing first impression. I can understand the excitement around it because I felt some of that excitement myself.
+My first reaction to Typst was pretty much the same as everyone else’s: *oh, this syntax is actually nice.* The source file looks cleaner, writing normal paragraphs feels pleasant, and there’s way less punctuation sitting between your thoughts and the PDF. Coming from LaTeX, that’s a huge relief. I totally get the hype because I felt it too.
 
-After using it, though, my opinion has become more complicated. Complex mathematical structures are still painful. I still prefer TikZ for diagrams. Working across multiple files has been frustrating, and I find myself appreciating the starting point that LaTeX's generic document classes provide. At the same time, Typst has Lilaq, a plotting library that I really love. These experiences have left me interested in Typst without feeling ready to call it a straightforward improvement over LaTeX.
+After actually using it for a while, though, my feelings have gotten a lot more mixed. Complex math is still a headache. I still reach for TikZ when I need diagrams. Splitting a project across multiple files has been surprisingly annoying, and I’ve realized I actually miss LaTeX’s boring old document classes. At the same time, Typst has Lilaq, a plotting library I genuinely love. So I’m stuck in a weird middle ground—interested enough to keep using Typst, nowhere near ready to call it a strict upgrade over LaTeX.
 
-What has surprised me most is that I am no longer sure that I always want the shortest syntax. Sometimes I feel more comfortable writing a longer LaTeX command than its much shorter Typst equivalent. There is something about the way LaTeX names the parts of a paper that agrees with how I think while writing. I have been trying to understand why that matters to me.
+The weirdest part? I’m no longer sure I even want the shortest syntax. Sometimes I’d rather type out a clunky LaTeX command than its sleek Typst equivalent.
 
-## Shorter syntax and the feeling of writing a paper
+## Shorter syntax isn't always better
 
-The simplest example is a heading. In LaTeX, I write:
+Take headings. In LaTeX, you write:
 
-~~~latex
+```latex
 \section{Results}
 \subsection{Electric field}
-~~~
+```
 
-In Typst, the corresponding markup is:
+In Typst, it’s just:
 
-~~~typst
+```typst
 = Results
 == Electric field
-~~~
+```
 
-Looking at those examples, the attraction of Typst is obvious. There is less to type and less syntax surrounding the words. For quickly getting something onto the page, I like that. Yet I still find `\section{}` and `\subsection{}` more comfortable in a way that I cannot explain entirely by counting characters.
+On paper, Typst wins easily. Fewer characters, less visual clutter. Great for getting words down fast. Yet I still prefer `\section{}` and `\subsection{}`, and it’s not just muscle memory.
 
-The words themselves help. When I read `\section{Results}`, the source explicitly tells me what part of the document I am writing. The command has a name that belongs to the organisation of a paper. I do not have to translate a symbol into that name in my head. The extra characters make the source more verbose, but the verbosity also carries information that I enjoy seeing.
+Having the actual word there helps. When I scan a LaTeX file and see `\section{Results}`, my brain immediately registers the structure of a paper. With `= Results`, it feels like I’m writing a Markdown README or taking quick notes in Obsidian. Both produce the exact same heading, sure, but one puts me in "writing a manuscript" mode and the other doesn't.
 
-Typst's equals signs [also create structural headings](https://typst.app/docs/reference/model/heading/), with levels that represent sections and subsections. I understand that. My preference is about how the notation feels while I am working. Typst's compact markup gives me the feeling of writing lightweight text; LaTeX's explicit commands give me the feeling of building a manuscript. Both can describe the same structure, but I respond to them differently.
+LaTeX’s generic document classes play a big role here, too. In LaTeX, one line gives you a full academic starting point—numbered sections, margins, title layout, and justified serif text:
 
-Perhaps some of this is habit. I am willing to admit that familiarity can make an awkward language feel natural. Still, familiarity is part of the experience of using a tool. A notation that I already recognise immediately has value, even if another notation is shorter. Starting again with fewer characters does not automatically reduce the amount of thought I put into writing.
+```latex
+\documentclass{article}
+\begin{document}
+\title{Electric Field Measurements}
+\maketitle
+\section{Results}
+...
+\end{document}
+```
 
-This is what I mean when I say that LaTeX feels as though it has a spirit inside it as a language for writing papers. That sounds a little sentimental, but it describes something real about my experience. Commands such as `\section`, `\subsection`, and the document class declaration make the source feel connected to a particular kind of writing. There is a vocabulary for the manuscript already waiting for me.
+With Typst, a blank file starts as a bare canvas. You don't get section numbering, a title block, or paragraph indentation unless you explicitly configure them (or hunt down a template):
 
-The document classes contribute to this feeling. For many ordinary documents, a generic LaTeX class gives me a starting point I find convincing. Choosing `article`, `report`, or `book` establishes a shape for the work. I can begin filling it with content and make adjustments as they become necessary. I appreciate having those decisions available before I start inventing my own arrangement.
+```typst
+#set page(paper: "a4", margin: 1in)
+#set text(font: "New Computer Modern", size: 11pt)
+#set par(justify: true, first-line-indent: 1.5em)
+#set heading(numbering: "1.1")
 
-With Typst, my reaction to the starting point is often just: meh. I can like the language and still feel less satisfied with the document I am starting from. The availability of templates is only part of that question. What I want is a starting point whose defaults I am happy to keep, so that writing does not immediately become a separate exercise in designing the document.
+#align(center, text(17pt)[*Electric Field Measurements*])
 
-The same preference helps explain my frustration with multiple files. When I split a long document into chapters or sections, I want those files to feel like parts of one manuscript. I want to organise the writing without constantly changing how I think about the document. With Typst, that experience has been more painful than the simplicity of the initial syntax led me to expect.
+= Results
+...
+```
 
-There is a rationale behind Typst's [file-local imports and module design](https://github.com/typst/typst/issues/595). Keeping definitions explicit makes it easier to understand a file on its own, and shared definitions can be collected into a utility file that the chapters import. I can appreciate that organisation as a programming model. While writing a paper, however, I am often thinking about one document distributed across files. Moving between those two ways of thinking takes effort.
+Yes, styling in Typst is way cleaner than fighting with LaTeX packages. But I don't *want* to design a document every time I start writing one. I just want sensible defaults I can ignore.
 
-That is a cost of simplicity that I did not appreciate enough at the beginning. The visible markup can become simpler while the organisational decisions remain, or become more noticeable elsewhere. My experience of convenience depends on the whole writing process: the source I read, the defaults I inherit, and the effort of keeping the document together.
+That same friction shows up when a project gets big enough to split into multiple files. In LaTeX, you dump your macros and packages in a preamble, throw `\input{chapter1}` into `main.tex`, and everything just works as one continuous document:
 
-## Maths, diagrams, and the pleasure of Lilaq
+```latex
+% main.tex
+\documentclass{report}
+\newcommand{\Efield}{\mathbf{E}}
+\begin{document}
+  \input{chapters/chapter1}
+\end{document}
 
-Mathematics is where that broader question becomes especially important for me. Writing a short expression and writing a complicated mathematical structure are different experiences. A language can make the first feel elegant while the second still demands a great deal of attention.
+% chapters/chapter1.tex
+% \Efield just works here without importing anything
+The measured field is $\Efield$.
+```
 
-Once an expression needs a particular arrangement, I am thinking about grouping, alignment, the relationships between its parts, and how it will read on the page. There is already plenty to keep in my head before the typesetting syntax enters the picture. When the source takes effort to organise as well, I feel that effort immediately. Typst has not made this part of mathematical writing as painless as I hoped it would.
+Typst treats every file like an isolated programming module. If you define custom math macros in one file, your chapter files can’t see them unless you explicitly `#import` a shared utility file at the top of every single chapter:
 
-I am certainly not remembering LaTeX as a system in which every complicated equation is easy. It has its own frustrations. But I judge a replacement against the problems I actually encounter, and complicated maths is one of those problems. The improvement in Typst's ordinary syntax has not carried over strongly enough here to settle the comparison for me.
+```typst
+// preamble.typ
+#let Efield = $bold(E)$
 
-Diagrams give me another reason to appreciate LaTeX. I still think TikZ is better for the diagram work I care about. It is a substantial part of what makes the LaTeX ecosystem useful to me. When I am deciding which environment I want to write in, the tools available for the figures belong in that decision alongside the syntax for the prose.
+// main.typ
+#include "chapters/chapter1.typ"
 
-This is also why I am reluctant to treat every kind of figure as one category. My preference for TikZ does not stop me from loving plotting in Typst. [Lilaq](https://typst.app/universe/package/lilaq/) is the part of the experience that makes me enthusiastic again. I really like it, and that deserves as much space in the comparison as the things that frustrate me.
+// chapters/chapter1.typ
+// You MUST import this in every chapter file that uses it
+#import "../preamble.typ": *
 
-For physics writing, plotting is important enough to affect my opinion of the whole system. I have [written about plotting Fresnel equations in Python]({{< relref "/posts/fresnel-plot-py" >}}), and figures are a substantial part of communicating mathematical ideas. A plotting tool that I enjoy using gives me a reason to spend time in the environment around it. My positive reaction to Lilaq is therefore a meaningful reason for me to keep using Typst.
+The measured field is #Efield.
+```
 
-I also like that this leaves my opinion somewhat uneven. I do not need one system to win every part of the comparison. I can prefer LaTeX's document structure, find complex maths difficult in Typst, think TikZ is stronger for diagrams, and still be very happy that Lilaq exists. That is closer to how using these tools actually feels than a simple verdict about which language is better.
+People have brought this up on GitHub and the Typst forums asking for global imports like LaTeX's `\usepackage`, and the Typst devs pushed back because global state breaks the module system. As a programming model, that makes total sense. As someone just trying to write a multi-chapter paper, it’s a constant reminder that I’m coding a document instead of just writing one.
 
-## The document eventually has to leave my editor
+## Complex math, silly numbering quirks, and the joy of Lilaq
 
-Academic support is another part of this comparison where I still find Typst lacking. For my own notes or a document whose final form I control, I can choose the tool according to my preferences. A paper intended for other people brings more requirements into the decision.
+Math is where the "simpler syntax" pitch really starts to crack for me. Typst is fantastic for quick inline equations—typing `1/x` instead of `\frac{1}{x}` and getting auto-scaling parentheses feels great.
 
-I have to think about the people who might need to edit the source, the template I am expected to use, and the format a submission or production system expects. A good-looking PDF is important, but the work around that PDF matters too. I want to know that the source can continue through the process without creating another conversion or maintenance task.
+The problem is that once you move past basic expressions into messy, multi-line derivations or heavily subscripted physics equations, the syntax stops saving you time. In LaTeX, explicit braces make grouping unambiguous. In Typst, spaces and multi-letter names have special meaning, so you end up juggling quotes and extra parentheses just to stop the compiler from misinterpreting your variables—like how typing `f_i(x)` accidentally puts the entire `i(x)` into the subscript unless you remember to add a space (`f_i (x)`):
 
-This is where LaTeX's established place in academic writing becomes valuable to me. It is a reasonable starting point for many of the mathematical documents I want to write. I do not have to be especially fond of every part of LaTeX to appreciate that practical advantage. A tool becomes more convenient when the surrounding workflow already has a place for it.
+**LaTeX:**
 
-The requirements are also more complicated than a choice between accepting or rejecting a PDF. For example, [Nature's formatting guide](https://www.nature.com/nature/for-authors/formatting-guide) encourages a combined Word or PDF file for an initial submission, while describing conversion of TeX/LaTeX manuscripts to Word after acceptance. That is one journal's workflow, and it illustrates why the file used for the first submission does not tell me everything about what happens later.
+```latex
+\begin{align}
+  E_{\text{kin}} &= \frac{1}{2} m v^2 \\
+  \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t}
+\end{align}
+```
 
-I therefore cannot assume that producing the right appearance is enough. A [Typst template matching a journal's style](https://typst.app/universe/package/stellar-springer-nature/) can be useful, but a matching layout and an officially supported source format are separate questions. I would still need to check the requirements of the particular venue. The existence of a template does not make that check disappear.
+**Typst:**
 
-There are also [production concerns around source processing and metadata](https://github.com/typst/typst/discussions/3799#discussioncomment-12211691) beyond the visible page. From the author's side, it is easy to concentrate on the document in front of me. For a paper to move through publication, the source may need to work within systems that have their own expectations. I feel more comfortable choosing a writing tool when I understand how it fits into that process.
+```typst
+$
+  E_"kin" &= 1/2 m v^2 \
+  nabla times bold(E) &= -(diff bold(B)) / (diff t)
+$
+```
 
-None of this requires me to believe that Typst cannot be used in academia. My concern is how much I can take for granted when choosing it. At the moment, I feel that I need to investigate and arrange more things myself. That additional uncertainty belongs in the comparison, just as much as the pleasant syntax does.
+Typst's version is shorter, sure. But if you forget the quotes around `"kin"`, Typst throws an error because it thinks `kin` is an unknown variable. If you forget the parentheses around `(diff bold(B))` or `(diff t)`, the fraction splits in the wrong place.
 
-For now, I remain interested in Typst, and Lilaq is a particularly good reason for that interest. But using it has also made me more aware of what I value in LaTeX: the explicit vocabulary, the reassuring starting point of a document class, the diagram tools, and the feeling that the language is built around the kind of paper I want to write.
+And then there’s the genuinely silly problem of **equation numbering**, which is one of the most common complaints I see from people coming over from LaTeX.
 
-I can enjoy typing fewer symbols and still feel more at home writing `\section{}`. That is probably the most honest description of my experience so far.
+In LaTeX, numbering equations by section—like `(1.1)`, `(1.2)`—is a single line with `amsmath`. Numbering specific lines in a derivation, or turning numbering off for just one equation, is built right into the workflow:
+
+**LaTeX:**
+
+```latex
+\numberwithin{equation}{section} % One line for (1.1), (1.2)...
+
+\begin{align}
+  a &= b + c \label{eq:first} \\
+  d &= e + f \nonumber % Easily skip numbering on this line
+\end{align}
+```
+
+In Typst, equations aren't numbered at all by default. Worse, if you want standard section-based `(1.1)` numbering, you can't just write `#set math.equation(numbering: "(1.1)")`—Typst doesn't automatically link that to your headings. You have to write a custom numbering function that manually queries the heading counter, *and* write a `#show` rule to manually reset the equation counter every time a new section starts:
+
+**Typst:**
+
+```typst
+// You actually have to write this just to get (1.1) numbering
+#show heading.where(level: 1): it => {
+  counter(math.equation).update(0)
+  it
+}
+#set math.equation(numbering: (..nums) => {
+  let section = counter(heading).get().first()
+  numbering("(1.1)", section, ..nums)
+})
+```
+
+On top of that, a multi-line `$ ... $` block in Typst only gets **one** number for the entire block. If you want to number individual lines of a derivation, skip a line like `\nonumber`, or toggle numbering for a single equation without breaking the rest of the document, you either have to wrap equations in verbose `#math.equation(block: true, numbering: none, ...)` calls or pull in a third-party package just to replicate what LaTeX’s `align` has done out of the box for decades. When you're already trying to keep a complicated derivation straight in your head, fighting those quirks gets old fast.
+
+Diagrams are another sticking point. I know Typst has CeTZ, and it’s impressive for how young it is, but I still prefer TikZ. It’s not just the syntax—it’s the sheer size of the ecosystem. If I need a specific physics diagram or a weird circuit layout, someone on TeX StackExchange probably solved it in TikZ ten years ago, or there’s already a dedicated package for it.
+
+That said, I don't want to lump all figures together, because plotting in Typst is a completely different story. **Lilaq** is the one thing that keeps pulling me back to Typst. If you write physics papers, plotting isn't an afterthought—I’ve written before about plotting Fresnel equations in Python, and good figures do half the heavy lifting when you’re explaining an idea. Having a native plotting library in Typst that actually feels good to use is a massive plus. It’s honestly good enough to keep me invested in the whole ecosystem, even with my other complaints.
+
+## Eventually, the paper has to leave your editor
+
+All of the above is fine if I’m just writing notes for myself. The moment a document has to go to a co-author, an advisor, or a journal, the calculus changes completely.
+
+A nice-looking PDF isn't the whole job. You have to think about who else needs to edit the source file and what the submission pipeline actually accepts. Most people in academia still live in Overleaf and LaTeX. Even when a journal’s workflow is messy—for example, *Nature* lets you submit a combined Word or PDF file initially, then converts LaTeX manuscripts to Word after acceptance—there is still a well-trodden path for `.tex` files.
+
+With Typst, even if you find a community template that mimics a journal's layout pixel-for-pixel, that doesn't mean the publisher's backend or arXiv knows what to do with your `.typ` source. Choosing Typst for a real submission right now means signing up to do extra legwork and figure out workarounds yourself. LaTeX is clunky, but it has the massive advantage of just being the default infrastructure.
+
+---
+
+So I’m left with a pretty uneven verdict, which I think is fine. I don’t need one tool to win at everything. I can think LaTeX has better structure, find complex math, equation numbering, and multi-file projects annoying in Typst, stick with TikZ for diagrams, and still be genuinely excited about Lilaq.
+
+I like typing fewer symbols, sure. I just didn't expect to still feel more at home typing `\section{}`.

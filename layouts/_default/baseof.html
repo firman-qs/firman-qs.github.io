@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="{{ .Params.lang | default .Language.Lang }}">
+<html lang="{{ .Params.content_language | default .Params.lang | default .Language.Lang }}">
   <head>
     {{ partial "head.html" . }}
   </head>
   <body id="top"{{ if .IsHome }} class="home-page"{{ end }}>
-    <header>{{ partial "header.html" . }}</header>
+    <header class="site-sidebar">{{ partial "header.html" . }}</header>
     {{ partial "notebook-wave.html" . }}
     {{ $docs := partial "docs/context.html" . }}
-    {{ $hasToc := and (or .IsPage $docs.project) (.Param "toc") (gt (len .Fragments.Identifiers) 0) }}
+    {{ $hasToc := and (or .IsPage .IsSection $docs.project) (.Param "toc") (gt (len .Fragments.Identifiers) 0) }}
     {{ $hasProgress := and .IsPage (eq .Section "posts") }}
     {{ if and $hasProgress (not $hasToc) }}{{ partial "reading-progress.html" . }}{{ end }}
     <main class="mt-10{{ if $hasToc }} reading-layout{{ end }}{{ if $docs.project }} docs-layout{{ end }}">

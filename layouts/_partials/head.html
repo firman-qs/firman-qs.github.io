@@ -12,12 +12,12 @@ humanize)) .Site.Title -}} {{- end -}} {{- $description := "" -}} {{- with
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta
     name="theme-color"
-    content="#ffffff"
+    content="#fffff8"
     media="(prefers-color-scheme: light)"
 />
 <meta
     name="theme-color"
-    content="#000000"
+    content="#211e1a"
     media="(prefers-color-scheme: dark)"
 />
 
@@ -68,3 +68,7 @@ hugo.IsProduction }} {{ template "_internal/google_analytics.html" . }} {{ end
 />
 
 <link rel="stylesheet" href="{{ "css/notebook.css" | relURL }}" />
+
+<link rel="stylesheet" href="{{ "css/tufte.css" | relURL }}?v={{ readFile "static/css/tufte.css" | sha256 | truncate 12 "" }}" />
+
+<link rel="stylesheet" href="{{ "css/sidebar.css" | relURL }}?v={{ readFile "static/css/sidebar.css" | sha256 | truncate 12 "" }}" />

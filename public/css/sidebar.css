@@ -1,0 +1,61 @@
+/* Navigation changes position; the warm reading system remains shared. */
+.sidebar-intro, .theme-label { display: none; }
+@media (min-width: 1100px) {
+  :root { --sidebar-width: 19rem; }
+  body { max-width: none; margin: 0; padding: 3rem 3.25rem 2rem calc(var(--sidebar-width) + 3.25rem); }
+  .site-sidebar { position: fixed; z-index: 3; inset: 0 auto 0 0; width: var(--sidebar-width); padding: 3rem 3.25rem 2rem; background: var(--paper); border-right: 0; box-shadow: inset -1px 0 0 var(--reading-rule); overflow-y: auto; scrollbar-width: none; }
+  .site-sidebar::-webkit-scrollbar { display: none; }
+  body:has(.wave-experiment:not([hidden])) .site-sidebar { box-shadow: none; }
+  .site-header { display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-height: calc(100dvh - 5rem); }
+  /* Align cap heights optically despite the different title sizes. */
+  .home-page .home-intro h1 { position: relative; top: -.075em; }
+  .site-header .navbar-brand { font-size: 1.7rem; white-space: normal; line-height: 1.2; }
+  .sidebar-intro { display: block; margin: 1.7rem 0 2.5rem; color: var(--reading-muted); font-size: 1.05rem; line-height: 1.5; }
+  .site-header nav { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: .85rem; width: 100%; }
+  .site-header nav a { font-size: 1.1rem; line-height: 1.4; white-space: nowrap; padding: .25rem 0; }
+  .theme-label { display: inline; font-size: 1rem; }
+  .site-header .theme-toggle { display: flex; gap: .65rem; width: auto; height: 44px; flex: 0 0 44px; padding: 0; margin-top: auto; padding-top: 1rem; }
+  .wave-sketch { position: fixed; z-index: 4; left: calc(var(--sidebar-width) - 20px); top: 0; bottom: 0; width: 40px; height: 100dvh; margin: 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); }
+  .wave-axis { stroke-width: .4; opacity: .5; }
+  .wave-experiment .em-electric { stroke-width: .55; opacity: .6; }
+  .wave-experiment .em-magnetic { stroke-width: .4; opacity: .4; }
+  .wave-experiment { height: 100%; width: 100%; cursor: crosshair; touch-action: none; }
+  /* Rotate the native horizontal SVG as a whole; keep its aspect and axes intact. */
+  .wave-experiment svg { position: absolute; left: 50%; top: 50%; width: 100vh; height: 40px; max-width: none; transform: translate(-50%, -50%) rotate(90deg); transform-origin: center; }
+  @supports (height: 100dvh) { .wave-experiment svg { width: 100dvh; } }
+  body > main { margin: 0; max-width: 71rem; }
+  body > footer { max-width: 71rem; margin: 3rem 0 0; }
+  .reading-layout:not(.docs-layout) { grid-template-columns: minmax(0, 1fr) 10rem; gap: 3rem; }
+  .reading-layout:not(.docs-layout) .reading-content { grid-column: 1; }
+  .reading-layout:not(.docs-layout) .page-toc { grid-column: 2; padding: 0 0 1.8rem 1rem; }
+  .reading-layout:not(.docs-layout) .page-toc .reading-instrument { inset: 0 auto 1.8rem 0; }
+  .reading-layout:not(.docs-layout) .page-toc [data-reading-progress] { left: 1rem; right: auto; }
+  .home-page main .reading-content { margin-left: 0; width: 100%; }
+  .page-toc { top: 3rem; max-height: calc(100dvh - 6rem); }
+  .reading-layout:not(.docs-layout) .page-toc details { max-height: calc(100dvh - 9rem); }
+}
+/* Keep the prose generous before there's room for both navigation rails and notes. */
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .reading-layout:not(.docs-layout) { grid-template-columns: minmax(0, 1fr) 8rem; gap: 2rem; }
+  .reading-layout:not(.docs-layout) article > * { width: 100%; }
+  .reading-layout:not(.docs-layout) article > figure:not(.tufte-wide) figcaption { position: static; width: auto; margin-top: .65rem; }
+  .reading-layout:not(.docs-layout) .sidenote { float: none; width: auto; margin: .75rem 0; border-left: 1px solid var(--reading-rule); padding-left: 1rem; }
+  .home-page main .reading-content { margin-left: 0; width: 100%; }
+  .project-entry-heading, .cv-entry-heading { grid-template-columns: 1fr; gap: .35rem; }
+  .docs-layout { --docs-nav-width: 9rem; }
+  .docs-layout.reading-layout { grid-template-columns: var(--docs-nav-width) minmax(0, 1fr); }
+  .docs-layout .page-toc { grid-column: 2; grid-row: 1; position: static; }
+  .docs-layout.reading-layout .reading-content { grid-row: 2; }
+}
+@media (max-width: 1099px) {
+  .site-sidebar { position: static; }
+  .site-header { flex-wrap: wrap; }
+  .site-header nav { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  .site-header .theme-toggle { margin-left: auto; }
+}
+@media print {
+  body { padding: 0; margin: 0; }
+  .site-sidebar, .wave-sketch { display: none; }
+  body > main, body > footer { max-width: none; margin-inline: 0; }
+  .home-page main .reading-content { margin-left: 0; width: 100%; }
+}

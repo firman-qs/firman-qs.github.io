@@ -1,0 +1,3 @@
+{{- $number := add .Ordinal 1 -}}
+{{- $id := printf "note-%d" $number -}}
+<a class="note-reference" id="ref-{{ $id }}" href="#{{ $id }}" role="doc-noteref" aria-label="Read note {{ $number }}">{{ $number }}</a><span class="sidenote" id="{{ $id }}" role="note"><a class="note-number" href="#ref-{{ $id }}" aria-label="Back to reference {{ $number }}">{{ $number }}</a>{{ .Inner | markdownify }}</span>

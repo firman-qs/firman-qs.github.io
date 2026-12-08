@@ -1,0 +1,1 @@
+<div class="epigraph"><blockquote>{{ .Inner | .Page.RenderString (dict "display" "block") }}{{ with .Get "author" }}<footer>— {{ . }}{{ with $.Get "work" }}, <cite>{{ . }}</cite>{{ end }}</footer>{{ end }}</blockquote></div>

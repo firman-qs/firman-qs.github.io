@@ -3,8 +3,8 @@
   {{ if $docs.project }}
     {{ partial "docs/article.html" . }}
   {{ else }}
-    <article>
-      <header class="article-heading"><h1>{{ .Title }}</h1></header>
+    <article class="projects-page">
+      <header class="article-heading page-heading"><p class="eyebrow">RESEARCH &amp; MAKING</p><h1>{{ .Title }}</h1>{{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}</header>
       {{ partial "headline-hash.html" .Content }}
       {{ if .Pages }}
         <section class="docs-directory" aria-label="Project documentation">

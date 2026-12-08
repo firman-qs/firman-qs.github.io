@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="title desc">
+<title id="title">Kurva dengan titik ujung tetap</title><desc id="desc">Tiga kurva menghubungkan dua titik ujung yang sama. Kurva tengah y dan kurva variasi y ditambah alpha eta.</desc>
+<rect width="800" height="360" fill="#fffff8"/>
+<g fill="none" stroke-linecap="round"><path d="M65 305H750M80 320V35" stroke="#74695d" stroke-width="1.5"/><path d="m742 300 8 5-8 5M75 43l5-8 5 8" stroke="#74695d" stroke-width="1.5"/>
+<path d="M110 270C260 80 470 75 710 85" stroke="#9b7044" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M110 270C260 280 480 205 710 85" stroke="#537579" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M110 270C280 160 480 135 710 85" stroke="#853b32" stroke-width="3"/>
+<path d="M110 270V305M710 85V305" stroke="#b4a793" stroke-width="1" stroke-dasharray="3 5"/>
+</g><g fill="#302b25" font-family="Georgia,serif" font-size="20"><text x="752" y="332">x</text><text x="52" y="38">y</text><text x="98" y="334">x₁</text><text x="698" y="334">x₂</text><text x="335" y="98" fill="#9b7044">y + αη</text><text x="398" y="149" fill="#853b32">y(x)</text><text x="284" y="284" fill="#537579">variasi lain</text></g>
+<g fill="#302b25"><circle cx="110" cy="270" r="5"/><circle cx="710" cy="85" r="5"/></g>
+</svg>

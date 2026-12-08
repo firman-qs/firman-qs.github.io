@@ -1,0 +1,4 @@
+<aside class="theorem-box"{{ with .Get "title" }} aria-label="{{ . }}"{{ end }}>
+  {{ with .Get "title" }}<strong class="theorem-title">{{ . }}:</strong>{{ end }}
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</aside>

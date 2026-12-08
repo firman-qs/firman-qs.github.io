@@ -1,97 +1,51 @@
 +++
 date = '2026-10-04T00:00:00+07:00'
 draft = false
-title = "Stubbornness, Open-mindedness, and Intellectual Arrogance"
+title = "Being Stubborn Doesn't Make You Arrogant (And Changing Your Mind Doesn't Make You Humble)"
 description = "A review of Laura Frances Callahan’s account of intellectual arrogance, belief revision, and the role of status in reasoning."
 tags = ["philosophy", "epistemology", "intellectual humility", "article review"]
 math = false
 toc = true
 +++
 
-Bob is discussing politics with his family over dinner. He makes a claim about the cost of a border wall. His nieces and nephews question it and offer reasons for thinking he is mistaken, but he dismisses them without listening. He regards them as people who do not know what they are talking about.
+We tend to treat open-mindedness as a simple scoreboard: if you dig your heels in during an argument, you’re arrogant; if you’re willing to change your mind, you’re humble.
 
-This is the opening case in Laura Frances Callahan’s [*Stubborn Fools and the Arrogantly Open-minded*](https://doi.org/10.1017/can.2025.10018), published in the *Canadian Journal of Philosophy* in 2025. Bob’s behaviour gives a familiar picture of intellectual arrogance: confidence in a belief, resistance to criticism, and contempt for those who disagree.
+It’s a neat, intuitive rule of thumb, and it shows up everywhere—from casual internet debates to the questionnaires psychologists use to measure intellectual humility. The problem is that it confuses a behavior with a motive.
 
-The paper asks whether confidence and resistance explain his arrogance. Someone might refuse to change a belief because they are confused, exhausted, or attached to a friend. Someone else might readily abandon a belief because the new position makes them feel intellectually superior. Callahan uses these possibilities to argue that holding firmly to a view and being intellectually arrogant are different characteristics.
+In a 2026 paper for the Canadian Journal of Philosophy, philosopher Laura Frances Callahan pushes back on this exact habit of equating intellectual arrogance with stubbornness. Once you look past the surface of whether someone changes their mind and ask why they’re doing it, the usual labels fall apart.
 
-## Confidence and disagreement
+## Stubbornness Without Ego
 
-Much of the background to this argument comes from the philosophy of disagreement. Suppose two people have considered the same evidence and reach different conclusions. Each has reason to regard the other as equally competent and well informed. Such a person is called an *epistemic peer*: a peer with respect to knowledge and reasoning about the particular question.
+Plenty of people refuse to budge on a belief for reasons that have nothing to do with thinking they’re smarter than everyone else.
 
-One response is to become less confident. The other person’s disagreement may indicate that one has overlooked something or assessed the evidence poorly. Philosophers call approaches favouring this response *conciliationist*. A *steadfast* response retains the original belief or confidence despite the disagreement.
+Think about a friend who refuses to believe a rumor about someone they love, even when the evidence looks pretty bad. You could call them biased, or even irrational, but you probably wouldn't call them arrogant. They aren't trying to win an intellectual status game; they’re just being loyal.
 
-Callahan observes that discussions of this problem often associate conciliation with humility and steadfastness with arrogance. Some psychological measures of intellectual humility also emphasise willingness to reconsider opinions, accept possible error, and change a view when new information arrives (2025, pp. 2–4).
+The same goes for plain old mental fatigue. Re-evaluating your worldview every time someone sends you a counterargument is exhausting. Sometimes people treat a question as settled simply because they need to get on with their lives. Other times, people are just stuck in a bad habit of reasoning—like someone who keeps doubling down on a losing bet because they’re convinced their luck has to turn around.
 
-She calls the underlying picture **Hold Fast**: intellectual arrogance consists in a tendency to be excessively confident or excessively resistant to changing one’s beliefs. It is a reconstruction of an influential assumption across these discussions, rather than a theory that all the philosophers and psychologists she cites have explicitly defended in that form.
+In all of these cases, the person is being rigid, and maybe even foolish. But being wrong and stubborn isn't the same thing as being arrogant.
 
-On this picture, refusing to revise a belief is evidence of arrogance because arrogance is understood in terms of excessive confidence or resistance. Callahan’s counterexamples challenge the proposed identification in both directions. Some stubborn believers need not be arrogant; some arrogant people display their arrogance while changing their minds.
+## The Ego Trip of "Changing Your Mind"
 
-## The stubborn believer who is not arrogant
+The flip side is even more interesting: ditching an old belief doesn't automatically make you humble. In fact, changing your mind can be one of the most egotistical moves a person can make.
 
-The first set of cases concerns people Callahan calls “stubborn fools.” They may reason badly or retain beliefs they ought to reconsider. Her claim is that these failures need not arise from intellectual arrogance.
+We’ve all seen this play out online. Someone grows up accepting a standard, mainstream view, falls down a late-night rabbit hole, and suddenly flips to a fringe theory. Technically, they were "open-minded"—they revised their beliefs! Yet the whole performance radiates superiority. They love the story of how they "woke up," saw through the consensus, and outsmarted the crowd.
 
-Jim, for example, believes that a roulette wheel must soon produce black because it has not done so for several spins. This is the *gambler’s fallacy*: treating a run of previous outcomes as making a particular result due on the next independent spin. Jim is too confident, and he may remain convinced even after someone explains the mistake.
+Notice how differently ego operates depending on where a belief came from:
 
-There are several possible explanations for his persistence. He might fail to understand the explanation, lack the relevant concepts, or be too tired to follow the reasoning. He might be preoccupied with the prospect of winning. The case does not require him to think himself superior to the person correcting him. Callahan therefore treats his mistake as a possible instance of irrationality without arrogance (pp. 5–6).
+- When you feel ownership over an idea, a challenge feels like a personal attack. Admitting you're wrong means losing face, so your ego tells you to defend your turf at all costs.
 
-A second case concerns someone who values acquiring true beliefs much more than avoiding false ones. Callahan imagines an extreme believer, Saf, who tries to believe almost everything. Saf would accumulate errors and show little concern about contrary evidence. That unusual attitude towards error would not, by itself, establish a concern with intellectual superiority.
+- When you merely inherited an idea, abandoning it costs your ego nothing. Better yet, rejecting what you were "fed" lets you cast yourself as a bold, independent thinker who is too sharp to be fooled like everyone else.
 
-Relationships provide another source of resistance. A person may be slow to accept evidence that a close friend has behaved dishonestly. The reluctance could arise from affection and loyalty. Callahan leaves open whether friendship justifies this partiality. Even if it is a failure to respond properly to evidence, it need not be a failure of arrogance (p. 6).
+In both cases, the driving force is the exact same thing: a desire to feel impressive. Sometimes pride makes you dig in; sometimes pride makes you pivot.
 
-Finally, people sometimes retain beliefs because reopening a question would consume time and attention needed elsewhere. Stable beliefs help organise decisions and action. Faith commitments are one example discussed in the paper, but the point extends to ordinary beliefs used to navigate daily life. Callahan does not claim that every such refusal to reconsider is reasonable. She argues that practical reasons for keeping a question closed are possible without a desire to defend one’s intellectual importance (pp. 6–7).
+## What Actually Separates Arrogance from Humility
 
-These cases separate the assessment of a belief from the assessment of the person’s intellectual character. A belief may be poorly supported; the believer may be careless or confused. Calling the failure arrogant adds a further claim about its source.
+If stubbornness isn't the real culprit, what is? Drawing on the idea of humility as freedom from self-obsession, Callahan argues that intellectual arrogance is really a form of ego-distraction.
 
-Callahan considers the objection that refusing to engage already treats other people’s views as unimportant. Her reply distinguishes avoidance from a judgment of superiority. Someone overwhelmed by a disagreement may set it aside without concluding that the other participants are inferior thinkers. Even a mistaken judgment that another person lacks relevant competence can arise from misleading information rather than pride (pp. 7–9).
+When you're intellectually arrogant, you aren't actually focused on what's true—you're focused on how you look. You can't listen to an argument properly because you're too busy thinking about how to sound clever, protect your reputation, or prove you're in the know. Intellectual humility is simply the opposite: being quiet enough inside your own head to actually look at the evidence without making it about yourself.
 
-## Arrogance in changing one’s mind
+Once you see it that way, a couple of things become clearer. First, we can stop assuming that every stubborn person has a superiority complex; sometimes they’re just tired, confused, or loyal. Second, you don't have to be wishy-washy to be humble. Holding firmly to your core convictions isn't a character flaw—and flipping your beliefs on a dime isn't automatically a virtue.
 
-In Callahan’s next case, Sam has accepted since childhood that fluoride benefits teeth. She follows online material claiming otherwise and quickly adopts a conspiracy explanation. She is attracted to the thought that she has independently uncovered something most people have missed.
+The real test isn't whether you hold on or let go. It's whether you're actually trying to see the truth, or just trying to look good in the mirror.
 
-Gio was raised in a nonreligious household. At university, he wants to distinguish himself from the secular crowd and becomes a Christian. He presents his conversion as having escaped the errors of his upbringing and regards himself as especially capable of answering opponents (pp. 9–10).
-
-Both characters abandon earlier beliefs. Their willingness to revise nevertheless serves a desire to see themselves as unusually perceptive or independent. Callahan locates the arrogance in that process of revision, as well as in any resistance they later display towards criticism.
-
-The comparison becomes clearer in the alternative versions she gives. Another Sam inherits a conspiracy belief in childhood and avoids examining it. Another Gio retains the Christianity in which he was raised because it structures his life and he cannot imagine giving it up. These characters may also resist evidence. But their descriptions do not contain the same attempt to gain intellectual distinction through rejecting a previous outlook.
-
-The resulting beliefs are the same in each pair. What differs is the importance the person attaches to having reached the conclusion independently.
-
-Callahan also qualifies the expression “open-minded.” Here it refers to readiness to abandon an existing belief. She does not commit herself to the claim that Sam and Gio possess open-mindedness as a genuine intellectual virtue (p. 9, note 16). A willingness to change a view is the behaviour being examined; whether that change is well motivated remains a separate question.
-
-## Attention to the intellectual ego
-
-Callahan’s alternative draws on her earlier *no-distraction account* of intellectual humility. On that account, humility involves freedom from prideful distraction by one’s intellectual ego. The person’s attention is available for the argument, evidence, or question, without repeatedly being diverted towards their own importance (2025, pp. 11–12).
-
-A person at a philosophy talk might spend so much effort devising an impressive question that they stop following the speaker. A researcher might be preoccupied with how intelligent their writing appears. A reader might assess an argument through its consequences for their reputation, giving less attention to the reasons it offers. These are examples of intellectual activity distorted by concern with the self.
-
-The distraction need not be deliberate or fully conscious. A person can seek confirmation of their intellectual standing without noticing how that concern shapes what they attend to or whom they dismiss.
-
-Within this account, intellectual arrogance is one form of distracting pride. Callahan associates it with an inflated assessment of one’s merits and a concern with intellectual status that obstructs worthwhile inquiry. She distinguishes it from other forms of pride, such as vanity. She also qualifies “inflated”: it means inflated relative to the evidence someone has about their merits. An innocent mistake caused by misleading information about one’s abilities is not automatically arrogant (p. 12, note 20).
-
-This account returns to Bob’s refusal to listen. His behaviour is arrogant because his concern with his own standing interferes with a fair response to his relatives. Jim’s misunderstanding of probability need not involve that concern. Sam and Gio, by contrast, can pursue intellectual importance through the very act of replacing their beliefs.
-
-## Losing status and acquiring it
-
-The paper explains these different responses through the significance a belief has for its holder. Some beliefs carry considerable personal investment. A scientist’s view after years of research may be closely connected with how she understands her intellectual achievement. A casually acquired belief about an unrelated subject may carry much less of that investment.
-
-Callahan calls attention to the sense of ownership people have over beliefs. Someone who regards a conclusion as the product of their own judgment may experience a challenge as a criticism of their competence. Retaining the conclusion can then become a way of protecting their standing (pp. 12–13).
-
-An inherited belief may offer a different opportunity. Giving it up can be represented as an achievement: the person has examined what they once accepted and reached a conclusion of their own. In Sam’s and Gio’s cases, this makes revision attractive to the intellectual ego. They can attribute the original mistake to their upbringing or information environment while claiming credit for overcoming it.
-
-Callahan notes that their new positions still depend on testimony from other people. They have not literally established everything alone. What matters to the explanation is the more active role they perceive themselves as taking in accepting the new sources (p. 14, note 23).
-
-A contrarian position may also offer membership in a supposedly discerning minority. A story about escaping deception can make the change feel like a victory over those who remain mistaken. This helps explain why a concern with intellectual status sometimes encourages revision rather than resistance (pp. 13–15).
-
-Callahan also discusses psychological research linking conspiracy beliefs with a desire for uniqueness, narcissism, and entitlement. These findings lend some support to her account of Sam, though she cautions against relying heavily on individual studies. Much of the evidence concerns associations; only some of it bears on causal relationships.
-
-## The scope of the argument
-
-Callahan’s conclusion is that confidence and belief revision do not, on their own, determine intellectual humility or arrogance. Bob’s stubbornness arises from his concern with intellectual standing. Sam and Gio pursue that standing by abandoning earlier beliefs. In each case, understanding the arrogance requires an account of why the person responds as they do.
-
-This leaves room for humility alongside firm commitments. In her conclusion, Callahan mentions the moral equality of persons as a belief one might have reason to retain resiliently. An account that equated humility with a general readiness to revise would have difficulty accommodating such commitments (p. 15).
-
-Her proposed alternative examines how a person conducts inquiry, including their attention, treatment of others, and interest in the status a conclusion offers. On this account, reconsideration can be distorted by pride just as persistence can. The difference between Bob and the arrogantly “open-minded” lies in the route each takes to intellectual importance.
-
-## References
-
-Callahan, L. F. (2025). Stubborn fools and the arrogantly open-minded. *Canadian Journal of Philosophy*. Advance online publication. [https://doi.org/10.1017/can.2025.10018](https://doi.org/10.1017/can.2025.10018)
+*Source: Laura Frances Callahan, ["Stubborn Fools and the Arrogantly Open-minded,"](https://doi.org/10.1017/can.2025.10018) Canadian Journal of Philosophy, Vol. 56 (2026), e43, 1–17.*

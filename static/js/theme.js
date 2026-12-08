@@ -18,7 +18,7 @@
       toggle.title = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
     }
     document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
-      meta.content = theme === 'dark' ? '#111111' : '#ffffff';
+      meta.content = theme === 'dark' ? '#211e1a' : '#fffff8';
     });
   }
   apply(explicit ? saved : system.matches ? 'dark' : 'light');
