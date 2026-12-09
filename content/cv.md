@@ -23,6 +23,12 @@ Graduated with a GPA of **3.91 / 4.00** as part of the Physics Learning Innovati
 
 ## Research & Software {#research}
 
+{{< cv-entry title="Development of an Electromagnetics Virtual Laboratory to Support Students’ Conceptual Understanding" context="Published article · Wahana Pendidikan Fisika, 11(2), 214–227" date="2026" url="https://ejournal-science.upi.edu/wapfi/article/view/1671" >}}
+**Firman Qashdus Sabil**, Khusaini, Nugroho Adi Pramono, Cahyo Aji Hapsoro, and Yap Wing Fen. Development and validation of Elm, a virtual electromagnetism laboratory with visualization and circuit-error feedback.
+
+[Read the paper](https://ejournal-science.upi.edu/wapfi/article/view/1671) · [DOI: 10.17509/wapfi.112.1671](https://doi.org/10.17509/wapfi.112.1671)
+{{< /cv-entry >}}
+
 {{< cv-entry title="Nonlinear 1D Time-Domain Electromagnetic Inversion using Adaptive Differential Evolution: Application to Volcanic-Hydrothermal System" context="Research preprint · Publication in progress" date="2026" url="https://doi.org/10.1007/s12145-026-02279-4" >}}
 One-dimensional TDEM inversion using adaptive differential evolution, applied to a volcanic-hydrothermal system.
 {{< /cv-entry >}}

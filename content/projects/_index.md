@@ -10,6 +10,13 @@ toc: false
 
 {{< project-grid >}}
 
+{{< project-entry title="Development of an Electromagnetics Virtual Laboratory to Support Students’ Conceptual Understanding" kind="Publication" url="https://ejournal-science.upi.edu/wapfi/article/view/1671" image="/images/projects/elm-publication.png" image_alt="Published electromagnetics virtual laboratory paper on the Wahana Pendidikan Fisika website" fit="contain" description="Development and validation of Elm, a virtual laboratory for electromagnetism." >}}
+
+*Wahana Pendidikan Fisika*, **11**(2), 214–227 (2026).
+
+[Read the paper](https://ejournal-science.upi.edu/wapfi/article/view/1671) · [DOI](https://doi.org/10.17509/wapfi.112.1671) · [Elm source & downloads](https://github.com/firman-qs/elm)
+{{< /project-entry >}}
+
 {{< project-entry title="Nonlinear 1D time-domain electromagnetic inversion using adaptive differential evolution: application to volcanic-hydrothermal system" kind="Publication" url="https://doi.org/10.1007/s12145-026-02279-4" image="/images/projects/tdem-publication.png" image_alt="Springer Nature page for the nonlinear 1D electromagnetic inversion paper" fit="contain" >}}
 
 [Read the paper](https://doi.org/10.1007/s12145-026-02279-4) · [Google Scholar](https://scholar.google.com/citations?user=CjFKELwAAAAJ&hl=en)
