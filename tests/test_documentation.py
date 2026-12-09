@@ -4,6 +4,7 @@ Run with: python3 -m unittest discover -s tests -v
 """
 from pathlib import Path
 import shutil
+import re
 import subprocess
 import tempfile
 import unittest
@@ -49,6 +50,26 @@ class DocumentationTests(unittest.TestCase):
 
     def html(self, path, mode="production"):
         return (self.site / mode / path / "index.html").read_text()
+
+    def test_font_stylesheet_changes_get_a_new_url_on_every_page(self):
+        def stylesheet(html):
+            return re.search(r'href="([^"]*/css/custom\.css[^"]*)"', html).group(1)
+
+        old_url = stylesheet(self.html(""))
+        css = self.site / "static/css/custom.css"
+        original = css.read_text()
+        try:
+            css.write_text(original + "\nbody { font-family: serif; }\n")
+            destination = self.site / "font-cache-check"
+            subprocess.run(
+                ["hugo", "--panicOnWarning", "--source", str(self.site),
+                 "--destination", str(destination)], check=True, capture_output=True,
+            )
+            for page in ("index.html", "cv/index.html", "posts/lol-license/index.html"):
+                new_url = stylesheet((destination / page).read_text())
+                self.assertNotEqual(old_url, new_url, page)
+        finally:
+            css.write_text(original)
 
     def test_nested_markdown_automatically_uses_docs_navigation(self):
         html = self.html("projects/test-kit/v1/guides/usage")

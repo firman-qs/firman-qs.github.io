@@ -64,10 +64,10 @@ hugo.IsProduction }} {{ template "_internal/google_analytics.html" . }} {{ end
 <!--custom themes-->
 <link
     rel="stylesheet"
-    href="{{ "css/custom.css" | relURL }}"
+    href="{{ "css/custom.css" | relURL }}?v={{ readFile "static/css/custom.css" | sha256 | truncate 12 "" }}"
 />
 
-<link rel="stylesheet" href="{{ "css/notebook.css" | relURL }}" />
+<link rel="stylesheet" href="{{ "css/notebook.css" | relURL }}?v={{ readFile "static/css/notebook.css" | sha256 | truncate 12 "" }}" />
 
 <link rel="stylesheet" href="{{ "css/tufte.css" | relURL }}?v={{ readFile "static/css/tufte.css" | sha256 | truncate 12 "" }}" />
 
