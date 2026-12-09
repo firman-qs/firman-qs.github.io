@@ -253,116 +253,71 @@ The comparison determines which end of the interval to remove. In the next panel
 
 ## Julia implementation
 
-The following functions use only Julia’s standard functionality. Both return the final bracket and its midpoint; neither spends an additional evaluation on that midpoint. The Fibonacci implementation uses integer arithmetic to form its sequence, then converts the required ratios to floating point. It checks that new trial points remain distinct.
+The functions below assume a valid interval and a strictly unimodal objective. They return the final endpoints `(a, b)`. Each comparison reuses one function value, so only one new evaluation is needed for the next comparison.
 
-The parameter `perturb_fraction` sets $\varepsilon$ relative to the nominal final Fibonacci length. For example, `1e-6` means $\varepsilon=10^{-6}L_0/F_n$. This is an implementation choice, not a new definition of the Fibonacci schedule.
+The array stores $F_k$ at Julia index `k+1`, with $F_0=F_1=1$. Here `n` is the total evaluation budget, not the number of interval reductions. We assume it is small enough for the Fibonacci numbers to fit in an `Int`. The final comparison uses $\varepsilon=10^{-6}L_0/F_n$ by default to separate the two trial points.
 
 [Download the Julia source](/code/optimization/interval_search.jl).
 
 ```julia
-# Both methods assume strict unimodality on the supplied interval.
-# The returned midpoint is not evaluated.
-function golden_search(f, a, b; tol=1e-6, maxiter=1000)
-    a, b = Float64(a), Float64(b)
-    isfinite(a) && isfinite(b) && a < b || error("Need finite a < b")
-    tol > 0 && maxiter >= 1 || error("Need tol > 0 and maxiter >= 1")
-    b - a <= tol && return (; a, b, midpoint=(a+b)/2,
-                            iterations=0, evaluations=0, converged=true)
-    r = (sqrt(5.0) - 1) / 2
+# Assume a < b and a strictly unimodal objective on [a, b].
+function golden_search(f, a, b; tol=1e-6)
+    r = (sqrt(5) - 1) / 2
     x1, x2 = b - r*(b-a), a + r*(b-a)
     f1, f2 = f(x1), f(x2)
-    isfinite(f1) && isfinite(f2) || error("Nonfinite objective value")
-    evaluations, j = 2, 0
-    while j < maxiter
-        left = f1 <= f2
-        if left
+    while b - a > tol
+        if f1 <= f2
             b = x2
-        else
-            a = x1
-        end
-        j += 1
-        # Stop before spending an unnecessary evaluation.
-        (b-a <= tol || j == maxiter) && break
-        if left
+            b - a <= tol && break
             x2, f2 = x1, f1
             x1 = b - r*(b-a)
-            a < x1 < x2 < b || error("Floating-point resolution exhausted")
             f1 = f(x1)
-            isfinite(f1) || error("Nonfinite objective value")
         else
+            a = x1
+            b - a <= tol && break
             x1, f1 = x2, f2
             x2 = a + r*(b-a)
-            a < x1 < x2 < b || error("Floating-point resolution exhausted")
             f2 = f(x2)
-            isfinite(f2) || error("Nonfinite objective value")
         end
-        evaluations += 1
     end
-    return (; a, b, midpoint=(a+b)/2, iterations=j,
-            evaluations, converged=b-a <= tol)
+    return a, b
 end
 
-function fibonacci_search(f, a, b, n::Integer; perturb_fraction=1e-6)
-    n >= 3 || error("Need an evaluation budget n >= 3")
-    0 < perturb_fraction < 1 || error("Need 0 < perturb_fraction < 1")
-    a, b = Float64(a), Float64(b)
-    isfinite(a) && isfinite(b) && a < b || error("Need finite a < b")
-    L0 = b-a
-    # F[k+1] stores F_k, with F_0 = F_1 = 1.
-    F = fill(big(1), n+1)
+# n is the total evaluation budget; F[k+1] stores F_k.
+function fibonacci_search(f, a, b, n; perturb_fraction=1e-6)
+    F = ones(Int, n+1)          # F_0 = F_1 = 1
     for k in 2:n
         F[k+1] = F[k] + F[k-1]
     end
-    length_after(j) = Float64(F[n-j+1] / F[n+1]) * L0
-    L1 = length_after(1)
-    x1, x2 = b-L1, a+L1
-    a < x1 < x2 < b || error("Floating-point resolution exhausted")
+    L0 = b-a
+    L(j) = F[n-j+1] / F[n+1] * L0
+    x1, x2 = b-L(1), a+L(1)
     f1, f2 = f(x1), f(x2)
-    isfinite(f1) && isfinite(f2) || error("Nonfinite objective value")
-    evaluations = 2
     c, fc = x1, f1
     for j in 1:n-2
-        left = f1 <= f2
-        if left
+        if f1 <= f2
             b = x2
             c, fc = x1, f1
+            j == n-2 && break
+            x2, f2 = x1, f1
+            x1 = b-L(j+1)
+            f1 = f(x1)
         else
             a = x1
             c, fc = x2, f2
-        end
-        j == n-2 && break
-        Lj = length_after(j+1)
-        if left
-            x2, f2 = x1, f1
-            x1 = b-Lj
-            a < x1 < x2 < b || error("Floating-point resolution exhausted")
-            f1 = f(x1)
-            isfinite(f1) || error("Nonfinite objective value")
-        else
+            j == n-2 && break
             x1, f1 = x2, f2
-            x2 = a+Lj
-            a < x1 < x2 < b || error("Floating-point resolution exhausted")
+            x2 = a+L(j+1)
             f2 = f(x2)
-            isfinite(f2) || error("Nonfinite objective value")
         end
-        evaluations += 1
     end
-    # One evaluation remains. The retained point c is nominally
-    # the midpoint of the current interval; sample just to its right.
-    nominal_length = length_after(n-1)
-    epsilon = perturb_fraction * nominal_length
-    xp = c + epsilon
-    c < xp < b || error("Perturbation is not resolvable; use a larger one")
-    fp = f(xp)
-    isfinite(fp) || error("Nonfinite objective value")
-    evaluations += 1
-    if fc <= fp
-        b = xp
+    epsilon = perturb_fraction * L(n-1)
+    if fc <= f(c + epsilon)
+        b = c + epsilon
     else
         a = c
     end
-    return (; a, b, midpoint=(a+b)/2, iterations=n-1,
-            evaluations, nominal_length, epsilon)
+    return a, b
 end
 ```
 
@@ -393,12 +348,10 @@ f(x) = (x - 1.3)^2 + 0.2exp(x)
 fib = fibonacci_search(f, 0, 3, 20)
 gold = golden_search(f, 0, 3; tol=1e-4)
 
-for (name, result) in (("Fibonacci", fib), ("Golden section", gold))
-    println(name)
-    println("  bracket: ", (result.a, result.b))
-    println("  midpoint: ", result.midpoint)
-    println("  evaluations: ", result.evaluations)
-end
+println("Fibonacci bracket: ", fib)
+println("Fibonacci midpoint: ", sum(fib)/2)
+println("Golden-section bracket: ", gold)
+println("Golden-section midpoint: ", sum(gold)/2)
 ```
 
 The results, rounded for display, are:
@@ -413,5 +366,7 @@ These runs use different stopping requirements. Fibonacci spends a fixed budget;
 The function values do not need to approach zero. What matters is their ordering, which tells us which part of the interval can be discarded. The final bracket, rather than a small value of $f$, is the measure of progress in these methods.
 
 For an objective with several local minima, neither method provides a global guarantee on an arbitrary initial interval. First identify an interval on which the unimodality assumption is justified. Once that interval is available, the choice is practical: Fibonacci search for a predetermined evaluation budget, or golden-section search for a search that can continue to a chosen tolerance.
+
+For interactive examples of other methods in this series, my [Geophysical Inversion Lab](https://github.com/firman-qs/geophysical-inversion-lab) explores least squares, gradient descent, conjugate gradients, and differential evolution. The repository includes the source and [desktop downloads](https://github.com/firman-qs/geophysical-inversion-lab/releases).
 
 **Reference:** Singiresu S. Rao, *Engineering Optimization: Theory and Practice*, 4th ed., Wiley, 2009.

@@ -219,4 +219,6 @@ The same equations apply to more general models. Any model that is linear in its
 
 The fitted line minimizes vertical squared errors in the observed data. Its coefficients are uniquely determined when the inputs are not all equal. The matrix formulation expresses the same calculation in a form that also applies to models with several unknown coefficients.
 
+You can explore regression lines, squared residuals, and objective contours interactively in my [Geophysical Inversion Lab](https://github.com/firman-qs/geophysical-inversion-lab). The repository includes the source and [desktop downloads](https://github.com/firman-qs/geophysical-inversion-lab/releases).
+
 **Reference:** Singiresu S. Rao, *Engineering Optimization: Theory and Practice*, 4th ed., Wiley, 2009.

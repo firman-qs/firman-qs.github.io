@@ -635,7 +635,7 @@ $$
 
 with $0\lt c_1\lt c_2\lt1$. For the Fletcher–Reeves implementation below we use $c_2=0.4\lt1/2$, the stricter range associated with its descent-direction guarantee under the usual exact-arithmetic assumptions. Armijo decrease alone does not provide the curvature control needed for that argument.
 
-Round-off and inaccurate searches can degrade the accumulated direction. Restarting periodically with $\mathbf S=-\nabla f$ limits that accumulation. The nonlinear code below restarts every $n+1$ steps by default, and also restarts if the computed direction ceases to be downhill.
+Round-off and inaccurate searches can degrade the accumulated direction. Restarting periodically with $\mathbf S=-\nabla f$ limits that accumulation. The nonlinear example below restarts every $n+1$ steps.
 
 The exact-arithmetic proof cannot simply be applied to computed directions. An error in a gradient or line minimizer enters the next coefficient and is carried into the new direction through $\beta_{i+1}\mathbf S_i$. Over many steps, the stored direction may lose its conjugacy with earlier ones. This is particularly noticeable for ill-conditioned problems. More than $n$ computed steps on an $n$-variable quadratic therefore do not contradict the exact-arithmetic theorem.
 
@@ -645,115 +645,80 @@ $$
 \mathbf S_{i+1}=-\nabla f_{i+1},
 $$
 
-rather than using the recurrence for that step. It may sacrifice useful information as well as remove errors, so a restart period is an algorithmic choice, not a theorem that every $n+1$ steps is universally best. The code also checks the sign of $\nabla f_i^{\mathsf T}\mathbf S_i$ before searching and resets to the negative gradient if that sign is nonnegative.
+rather than using the recurrence for that step. It may sacrifice useful information as well as remove errors, so a restart period is an algorithmic choice, not a theorem that every $n+1$ steps is universally best.
 
 We stop on a small gradient norm. Small changes in position or objective may be useful secondary tests, but can also indicate stagnation. For a nonconvex objective, a small gradient indicates approximate stationarity, not a proof of a global minimum.
 
 ## Julia code
 
-In the Julia source, `x`, `g`, `p`, and `alpha` represent $X_i$, $\nabla f_i$, $S_i$, and the accepted step length, respectively. The internal counter `k` counts completed steps from zero: `history[1]` holds $X_1$, `history[2]` holds $X_2$, and so on. These implementation names do not change the one-based mathematical indexing. A numerically accepted Wolfe step is an approximation, so it need not equal the exact $\lambda_i^\ast$.
+In the Julia source, `X`, `S`, `g`, and `lambda` represent the current point, search direction, gradient, and step length. The routines assume valid inputs: a positive-definite matrix for the quadratic example, or a smooth objective with accurate gradients and successful line searches for the nonlinear example. They return only the final point.
 
-The first routine is specifically for a symmetric positive-definite quadratic and uses its analytic line minimizer. The second pair of routines handles nonlinear functions using a strong Wolfe search: trial lengths are expanded until a suitable interval is found, then a bisection-based zoom seeks an acceptable step. Search failure raises an error; hitting the iteration limit returns `converged=false`.
-
-Only Julia’s standard `LinearAlgebra` library is needed. The code assumes finite, smooth objectives and valid gradients at all trial points. It does not handle domain constraints or noisy evaluations.
+The quadratic routine uses the exact line minimizer. The nonlinear routine uses the same Fletcher–Reeves update with a strong Wolfe search and a periodic restart. The line-search code first brackets an acceptable step, then bisects that bracket. These comparisons select the step; they are part of the algorithm rather than input validation. Only Julia’s standard `LinearAlgebra` library is needed.
 
 [Download the Julia source](/code/optimization/gradient_methods.jl).
 
 ```julia
 using LinearAlgebra
 
-# Exact line searches on a symmetric positive-definite quadratic.
-function quadratic_search(A, b, x0; method=:cg, tol=1e-10, maxiter=1000)
-    method in (:sd, :cg) || error("method must be :sd or :cg")
-    tol > 0 && maxiter >= 0 || error("Invalid stopping parameters")
-    A = Matrix{Float64}(A)
-    issymmetric(A) && isposdef(A) || error("A must be symmetric positive definite")
-    b, x = Float64.(b), Float64.(x0)
-    size(A, 1) == length(b) == length(x) || error("Dimension mismatch")
-    g = A*x + b
-    p = -g
-    history = [copy(x)]
-    for k in 0:maxiter
-        norm(g) <= tol && return (; x, iterations=k, converged=true, history)
-        k == maxiter && return (; x, iterations=k, converged=false, history)
-        Ap = A*p
-        alpha = -dot(g,p) / dot(p,Ap)
-        x += alpha*p
-        # Recompute the true gradient for the stopping test.
-        gnew = A*x + b
-        push!(history, copy(x))
-        beta = method == :cg ? dot(gnew,gnew)/dot(g,g) : 0.0
-        p = -gnew + beta*p
+# Assume A is symmetric positive definite.
+function quadratic_search(A, B, X; method=:cg, tol=1e-10)
+    g = A*X + B
+    S = -g
+    while norm(g) > tol
+        lambda = -dot(g, S) / dot(S, A*S)
+        X = X + lambda*S
+        gnew = A*X + B
+        beta = method == :cg ? dot(gnew, gnew) / dot(g, g) : 0.0
+        S = -gnew + beta*S
         g = gnew
     end
+    return X
 end
 
-# Strong Wolfe search: expansion followed by bisection zoom.
-# phi(alpha) = f(x + alpha*p), with phi'(alpha) = dot(grad, p).
-function strong_wolfe(f, grad, x, p, fx, g;
-                      c1=1e-4, c2=0.4, maxexpand=30, maxzoom=60)
-    0 < c1 < c2 < 0.5 || error("Use 0 < c1 < c2 < 1/2 for this FR solver")
-    slope0 = dot(g,p)
-    slope0 < 0 || error("Need a descent direction")
-    function sample(alpha)
-        z = x + alpha*p
-        value, gz = f(z), grad(z)
-        isfinite(value) && all(isfinite,gz) || error("Nonfinite line-search data")
-        return (; alpha, value, gz, slope=dot(gz,p))
-    end
-    function zoom(lo, hi, flo)
-        for _ in 1:maxzoom
-            alpha = (lo+hi)/2
-            (alpha == lo || alpha == hi) && error("Line-search stagnation")
-            t = sample(alpha)
-            if t.value > fx + c1*alpha*slope0 || t.value >= flo
-                hi = alpha
+# Strong Wolfe line search; assume a suitable step exists.
+function strong_wolfe(f, grad, X, S; c1=1e-4, c2=0.4)
+    phi(t) = f(X + t*S)
+    slope(t) = dot(grad(X + t*S), S)
+    f0, d0 = phi(0), slope(0)
+    function zoom(lo, hi)
+        while true
+            t = (lo+hi)/2
+            if phi(t) > f0+c1*t*d0 || phi(t) >= phi(lo)
+                hi = t
             else
-                abs(t.slope) <= -c2*slope0 && return t
-                t.slope*(hi-lo) >= 0 && (hi = lo)
-                lo, flo = alpha, t.value
+                abs(slope(t)) <= -c2*d0 && return t
+                slope(t)*(hi-lo) >= 0 && (hi = lo)
+                lo = t
             end
         end
-        error("Zoom did not satisfy strong Wolfe conditions")
     end
-    previous, fprevious, alpha = 0.0, fx, 1.0
-    for k in 1:maxexpand
-        t = sample(alpha)
-        if t.value > fx + c1*alpha*slope0 || (k > 1 && t.value >= fprevious)
-            return zoom(previous, alpha, fprevious)
+    previous, t = 0.0, 1.0
+    while true
+        if phi(t) > f0+c1*t*d0 || (previous > 0 && phi(t) >= phi(previous))
+            return zoom(previous, t)
         end
-        abs(t.slope) <= -c2*slope0 && return t
-        t.slope >= 0 && return zoom(alpha, previous, t.value)
-        previous, fprevious = alpha, t.value
-        alpha *= 2
+        abs(slope(t)) <= -c2*d0 && return t
+        slope(t) >= 0 && return zoom(t, previous)
+        previous, t = t, 2t
     end
-    error("Could not bracket a Wolfe step")
 end
 
-# Nonlinear steepest descent or Fletcher-Reeves, with periodic restarts.
-function gradient_search(f, grad, x0; method=:fr, gtol=1e-6,
-                         maxiter=10000, restart_every=length(x0)+1)
-    method in (:sd,:fr) || error("method must be :sd or :fr")
-    gtol > 0 && maxiter >= 0 && restart_every >= 1 || error("Invalid settings")
-    x = Float64.(x0)
-    fx, g = f(x), grad(x)
-    isfinite(fx) && all(isfinite,g) || error("Nonfinite initial data")
-    p = -g
-    history = [copy(x)]
-    for k in 0:maxiter
-        norm(g) <= gtol && return (; x, fx, iterations=k, converged=true, history)
-        k == maxiter && return (; x, fx, iterations=k, converged=false, history)
-        # Restart if rounding or accumulated error spoils descent.
-        dot(g,p) >= 0 && (p = -g)
-        t = strong_wolfe(f, grad, x, p, fx, g)
-        x += t.alpha*p
-        gnew = t.gz
-        beta = method == :fr ? dot(gnew,gnew)/dot(g,g) : 0.0
-        (k+1) % restart_every == 0 && (beta = 0.0)
-        p = -gnew + beta*p
-        fx, g = t.value, gnew
-        push!(history, copy(x))
+# Assume smooth f, an accurate gradient, and successful line searches.
+function gradient_search(f, grad, X; method=:fr, tol=1e-5)
+    g = grad(X)
+    S = -g
+    i = 1
+    while norm(g) > tol
+        lambda = strong_wolfe(f, grad, X, S)
+        X = X + lambda*S
+        gnew = grad(X)
+        beta = method == :fr ? dot(gnew, gnew) / dot(g, g) : 0.0
+        i % (length(X)+1) == 0 && (beta = 0.0)  # Periodic restart.
+        S = -gnew + beta*S
+        g = gnew
+        i += 1
     end
+    return X
 end
 ```
 
@@ -769,12 +734,12 @@ x0 = zeros(2)
 sd = quadratic_search(A, b, x0; method=:sd)
 cg = quadratic_search(A, b, x0; method=:cg)
 
-println("Steepest descent: ", sd.x, "; steps = ", sd.iterations)
-println("Conjugate gradient: ", cg.x, "; steps = ", cg.iterations)
+println("Steepest descent: ", sd)
+println("Conjugate gradient: ", cg)
 println("Direct linear solve: ", -(A \ b))
 ```
 
-With the default gradient tolerance $10^{-10}$, this gives 30 steepest-descent steps and two conjugate-gradient steps. Both reach $(-1,1.5)$ to the requested accuracy. The two-step result belongs to this quadratic with exact line minimization; it is not a general iteration bound for the nonlinear routine.
+Both methods approach $(-1,1.5)$. Conjugate gradients reaches it in two exact line searches for this quadratic. That finite-step result does not apply to the nonlinear example below.
 
 ### A nonlinear example
 
@@ -791,18 +756,18 @@ f(x) = 100(x[2]-x[1]^2)^2 + (1-x[1])^2
 grad(x) = [-400x[1]*(x[2]-x[1]^2) + 2(x[1]-1),
             200(x[2]-x[1]^2)]
 
-sd = gradient_search(f, grad, [-1.2, 1.0]; method=:sd, gtol=1e-5)
-fr = gradient_search(f, grad, [-1.2, 1.0]; method=:fr, gtol=1e-5)
+sd = gradient_search(f, grad, [-1.2, 1.0]; method=:sd, tol=1e-5)
+fr = gradient_search(f, grad, [-1.2, 1.0]; method=:fr, tol=1e-5)
 
 for (name, result) in (("Steepest descent", sd), ("Fletcher–Reeves", fr))
-    println(name, ": x = ", result.x,
-            ", f = ", result.fx, ", steps = ", result.iterations,
-            ", converged = ", result.converged)
+    println(name, ": X = ", result, ", f = ", f(result))
 end
 ```
 
-In a test run, steepest descent required 317 steps and restarted Fletcher–Reeves required 47. Both satisfied the gradient tolerance and approached $(1,1)$. These counts depend on the line-search constants, restart policy, starting point, and floating-point arithmetic; they illustrate this implementation rather than rank the methods for every problem.
+Both runs approach $(1,1)$, where the objective is zero. Their paths and iteration counts depend on the line search, restart interval, starting point, and stopping tolerance.
 
 The distinction between the methods is now precise. Steepest descent chooses the greatest local decrease per unit Euclidean distance. Conjugate gradients combines the new negative gradient with the preceding search direction. On a positive-definite quadratic with exact searches, that combination produces conjugate directions and finite termination. On nonlinear problems, line searches and restarts are essential parts of the algorithm rather than consequences of the quadratic theorem.
+
+To compare gradient-descent and conjugate-gradient paths interactively, try my [Geophysical Inversion Lab](https://github.com/firman-qs/geophysical-inversion-lab). It shows the search paths alongside their convergence history; [desktop downloads](https://github.com/firman-qs/geophysical-inversion-lab/releases) are available in the repository.
 
 **Reference:** Singiresu S. Rao, *Engineering Optimization: Theory and Practice*, 4th ed., Wiley, 2009.

@@ -127,7 +127,7 @@ $$
 
 The right side requests a decrease proportional to the initial directional slope. A typical small choice is $c_1=10^{-4}$. Near a regular minimum, the full step is usually accepted, allowing the fast local convergence of Newton’s method.
 
-Backtracking addresses a poor step length. It does not turn negative curvature into a suitable minimization model. More general algorithms modify the curvature, switch to a gradient direction, or use a trust region. The teaching implementation below instead stops with an explicit error when its curvature estimate is nonpositive.
+Backtracking addresses a poor step length. It does not turn negative curvature into a suitable minimization model. More general algorithms modify the curvature, switch to a gradient direction, or use a trust region. The examples below assume positive curvature and a starting point from which the full Newton steps converge.
 
 ## Finite-difference quasi-Newton iteration
 
@@ -237,70 +237,29 @@ The central-difference formula and BFGS both approximate curvature, but they obt
 
 ## Julia implementation
 
-We use the same backtracking routine for both methods. An `oracle` supplies the objective value, slope, and curvature at the current point. For Newton’s method these are supplied functions; for the finite-difference version the oracle evaluates the three-point stencil.
+The code follows the full-step formulas directly. Assume a smooth objective, positive curvature, and a suitable starting point. The first function uses analytic derivatives; the second estimates the slope and curvature from three function values. Both stop when the slope is sufficiently small and return the minimizing coordinate.
 
-The code assumes a smooth objective defined at all trial points. It handles an unconstrained problem and does not retain a bracket. Domain restrictions would require additional checks. The returned `converged` flag is based on the supplied or estimated slope, and the routine checks positive curvature before accepting that result.
+Backtracking was discussed above to explain how a full step can be shortened when necessary. It is omitted here so that the Newton update remains visible.
 
 [Download the Julia source](/code/optimization/newton_methods.jl).
 
 ```julia
-# Damped Newton iteration. The oracle returns (f, first derivative,
-# second derivative); the derivatives may be numerical approximations.
-function damped_newton(f, oracle, x0; gtol=1e-8, maxiter=100,
-                       maxbacktrack=50, c1=1e-4)
-    gtol > 0 && maxiter >= 0 || error("Invalid stopping parameters")
-    maxbacktrack >= 0 && 0 < c1 < 1 || error("Invalid line-search parameters")
-    x = Float64(x0)
-    isfinite(x) || error("Need a finite starting point")
-    for k in 0:maxiter
-        fx, g, curvature = oracle(x)
-        all(isfinite, (fx, g, curvature)) || error("Nonfinite model data")
-        # This teaching implementation requires positive local curvature.
-        curvature > 0 || error("Nonpositive curvature; choose another start or model")
-        abs(g) <= gtol && return (; x, fx, iterations=k,
-                                  converged=true, reason=:small_gradient)
-        k == maxiter && return (; x, fx, iterations=k,
-                                converged=false, reason=:iteration_limit)
-        p = -g / curvature
-        isfinite(p) && g*p < 0 || error("No usable descent direction")
-        alpha = 1.0
-        accepted = false
-        trial = x
-        for _ in 0:maxbacktrack
-            trial = x + alpha*p
-            trial == x && return (; x, fx, iterations=k,
-                                   converged=false, reason=:stagnation)
-            ft = f(trial)
-            if isfinite(ft) && ft <= fx + c1*alpha*g*p
-                accepted = true
-                break
-            end
-            alpha /= 2
-        end
-        accepted || return (; x, fx, iterations=k,
-                             converged=false, reason=:line_search_failed)
-        x = trial
+# Assume a smooth objective, positive curvature, and a suitable starting point.
+function newton_search(df, d2f, x; tol=1e-8)
+    while abs(df(x)) > tol
+        x -= df(x) / d2f(x)
     end
+    return x
 end
 
-function newton_search(f, df, d2f, x0; kwargs...)
-    oracle(x) = (f(x), df(x), d2f(x))
-    damped_newton(f, oracle, x0; kwargs...)
-end
-
-# One-dimensional finite-difference quasi-Newton method.
-function fd_newton_search(f, x0;
-                          hrel=eps(Float64)^(1/4), kwargs...)
-    hrel > 0 && isfinite(hrel) || error("Need a finite positive hrel")
-    function oracle(x)
-        h = hrel * max(1.0, abs(x))
-        x-h < x < x+h || error("Difference points are not distinguishable")
+function fd_newton_search(f, x; h=1e-4, tol=1e-7)
+    while true
         fm, fx, fp = f(x-h), f(x), f(x+h)
         g = (fp-fm) / (2h)
+        abs(g) <= tol && return x
         curvature = (fp-2fx+fm) / h^2
-        return fx, g, curvature
+        x -= g / curvature
     end
-    damped_newton(f, oracle, x0; kwargs...)
 end
 ```
 
@@ -328,15 +287,15 @@ f(x) = (x-1.3)^2 + 0.2exp(x)
 df(x) = 2(x-1.3) + 0.2exp(x)
 d2f(x) = 2 + 0.2exp(x)
 
-exact = newton_search(f, df, d2f, 3.0)
-numerical = fd_newton_search(f, 3.0; gtol=1e-7)
+exact = newton_search(df, d2f, 3.0)
+numerical = fd_newton_search(f, 3.0)
 
 println(exact)
 println(numerical)
 
 # Check against the analytic derivative for this example.
-println("Exact-derivative residual: ", abs(df(exact.x)))
-println("Finite-difference residual: ", abs(df(numerical.x)))
+println("Exact-derivative residual: ", abs(df(exact)))
+println("Finite-difference residual: ", abs(df(numerical)))
 ```
 
 Both methods give $x_\star\approx1.02209808$. The finite-difference run uses a looser slope tolerance because numerical differentiation introduces its own error. The analytic residual check is possible here because we know the derivative; for a black-box objective, that independent check would not be available.
@@ -355,12 +314,14 @@ $$
 
 Further steps refine the approximation as the local quadratic model becomes more accurate. Unlike interval elimination, these iterations do not provide a guaranteed interval containing the minimum. Their progress is assessed through stationarity, objective decrease, and the validity of the local curvature model.
 
-A small step alone is not a sufficient stopping test. It could mean convergence, but it could also result from a failed line search or floating-point stagnation. The implementation reports these outcomes separately rather than labeling every small displacement a success.
+A small step alone is not a sufficient stopping test. It could mean convergence, but it could also result from a failed line search or floating-point stagnation. This is why the examples stop on the slope rather than on the step length alone.
 
 ## Choosing a method
 
 Newton’s method is useful when accurate first and second derivatives are available and the cost of using them is justified. A finite-difference version can be convenient for a smooth scalar function when analytic differentiation is inconvenient, though it introduces a spacing choice and sensitivity to numerical noise. For larger parameter vectors, quasi-Newton updates such as BFGS avoid repeatedly constructing the full Hessian while retaining information about curvature.
 
 The interval methods remain useful when derivatives are unreliable and a unimodal bracket is available. Newton and quasi-Newton methods use stronger local information and can converge much faster near a regular minimum, but their step selection and stopping tests need corresponding care.
+
+For interactive examples of other methods in this series, my [Geophysical Inversion Lab](https://github.com/firman-qs/geophysical-inversion-lab) explores least squares, gradient descent, conjugate gradients, and differential evolution. The repository includes the source and [desktop downloads](https://github.com/firman-qs/geophysical-inversion-lab/releases).
 
 **Reference:** Singiresu S. Rao, *Engineering Optimization: Theory and Practice*, 4th ed., Wiley, 2009.
