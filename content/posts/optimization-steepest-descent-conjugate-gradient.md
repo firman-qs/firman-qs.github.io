@@ -1,6 +1,6 @@
 +++
-title = "Optimization Series: Steepest Descent and Conjugate Gradients"
-date = '2026-12-09T00:00:00+07:00'
+title = "Optimization Series 4: Steepest Descent and Conjugate Gradients"
+date = '2026-12-02T11:30:00+07:00'
 draft = false
 description = "The gradient, steepest-ascent theorems and proofs, exact line searches, and Fletcher–Reeves conjugate gradients, with contour diagrams and Julia implementations."
 series = ["Optimization"]
@@ -9,8 +9,9 @@ math = true
 toc = true
 +++
 
-For a function of several variables, minimizing along a line is only part of the problem. We must also choose the direction of that line. The gradient gives a natural first choice: move opposite to the direction in which the function increases most rapidly.
+> *Originally presented during weekly sessions with the [CAH Geophysics](https://www.instagram.com/cah_geophysicsresearch/) research group.*
 
+TLDR: For a function of several variables, minimizing along a line is only part of the problem. We must also choose the direction of that line. The gradient gives a natural first choice: move opposite to the direction in which the function increases most rapidly.
 This leads to steepest descent. Conjugate gradients modifies that direction using information from the previous step. On a positive-definite quadratic, the modification produces directions that do not undo the minimization already achieved along earlier directions.
 
 We begin with the gradient and its geometric properties, prove the relevant results, and then derive the two algorithms. The Julia examples distinguish exact quadratic searches from nonlinear searches with numerical line minimization.

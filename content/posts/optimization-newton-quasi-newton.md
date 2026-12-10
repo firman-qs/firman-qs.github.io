@@ -1,5 +1,5 @@
 +++
-title = "Optimization Series: Newton and Quasi-Newton Methods"
+title = "Optimization Series 3: Newton and Quasi-Newton Methods"
 date = '2026-12-02T11:00:00+07:00'
 draft = false
 description = "Deriving Newton’s minimization step, its finite-difference approximation, and the connection to secant and BFGS updates, with Julia examples."
@@ -8,6 +8,8 @@ tags = ["optimization", "mathematics", "numerical methods", "Julia"]
 math = true
 toc = true
 +++
+
+> *Originally presented during weekly sessions with the [CAH Geophysics](https://www.instagram.com/cah_geophysicsresearch/) research group.*
 
 [Fibonacci and golden-section search](/posts/optimization-fibonacci-golden-section/) locate a minimum by comparing function values and retaining a smaller interval. Newton’s method uses more local information: the slope and curvature of the objective. When these derivatives describe the function well near a minimum, a few iterations can give an accurate result.
 

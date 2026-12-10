@@ -1,6 +1,6 @@
 +++
-title = "Optimization Series: by Metaheuristic"
-date = '2026-12-09T09:00:00+07:00'
+title = "Optimization Series 5: by Metaheuristic"
+date = '2026-12-02T12:00:00+07:00'
 draft = false
 description = "Simulated annealing, differential evolution, particle swarm optimization, and ant colony optimization: their equations, search mechanisms, limitations, and essential Julia implementations."
 series = ["Optimization"]
@@ -9,8 +9,9 @@ math = true
 toc = true
 +++
 
-The methods discussed so far make fairly specific use of a function’s structure. A derivative tells Newton’s method where its local quadratic model is stationary. A gradient gives steepest descent a direction. Unimodality lets Fibonacci and golden-section search discard an interval without losing its minimum.
+> *Originally presented during weekly sessions with the [CAH Geophysics](https://www.instagram.com/cah_geophysicsresearch/) research group.*
 
+TLDR: The methods discussed so far make fairly specific use of a function’s structure. A derivative tells Newton’s method where its local quadratic model is stationary. A gradient gives steepest descent a direction. Unimodality lets Fibonacci and golden-section search discard an interval without losing its minimum.
 Now suppose the function has several minima, its derivatives are inconvenient to obtain, and we cannot justify unimodality over the region of interest. We can still evaluate a proposed solution, but the evaluation may tell us very little about a distant part of the search space. How should we decide what to try next?
 
 A metaheuristic supplies a search strategy for such a situation. It generates candidates, evaluates them, and uses some combination of memory and randomness to decide where the search should continue. The objective is still the same mathematical object. What changes is the way we obtain and use information about it.

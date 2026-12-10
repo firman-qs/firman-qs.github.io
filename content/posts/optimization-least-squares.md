@@ -1,6 +1,6 @@
 +++
-title = "Optimization Series: Least Squares"
-date = '2026-12-02T09:00:00+07:00'
+title = "Optimization Series 1: Least Squares"
+date = '2026-12-02T10:00:00+07:00'
 draft = false
 description = "Deriving the slope and intercept of a least-squares regression line, and showing why the solution is a minimum."
 series = ["Optimization"]
@@ -8,6 +8,8 @@ tags = ["mathematics", "optimization", "linear regression", "least squares"]
 math = true
 toc = true
 +++
+
+> *Originally presented during weekly sessions with the [CAH Geophysics](https://www.instagram.com/cah_geophysicsresearch/) research group.*
 
 Suppose a set of measurements suggests a linear relation between two quantities. Because of measurement error or variation in the data, the points generally do not lie exactly on a straight line. We would like to find a line that represents them as closely as possible.
 

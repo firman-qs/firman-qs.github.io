@@ -7,8 +7,7 @@ tags = ["projects", "physics", "education", "electromagnetism"]
 math = false
 +++
 
-My virtual laboratory, **Elm**, is now publicly available on [GitHub](https://github.com/firman-qs/elm). The first release, [v0.0.1-alpha](https://github.com/firman-qs/Elm/releases/tag/v0.0.1-alpha), includes downloads for **64-bit Windows and Linux**.
-
+**Elm**, is now publicly available on [GitHub](https://github.com/firman-qs/elm). The first release, [v0.0.1-alpha](https://github.com/firman-qs/Elm/releases/tag/v0.0.1-alpha), includes downloads for **64-bit Windows and Linux**.
 Elm is a 3D virtual laboratory for electricity and magnetism, built with Godot and C#. Its interface and experiment objectives are in Bahasa Indonesia.
 
 {{< figure src="/images/elm/elm-simulations.png" link="/images/elm/elm-simulations.png" alt="Montage of Elm's five simulations: a parallel-plate capacitor, transformer, AC/DC generator, Van de Graaff generator, and Earth's magnetic field experiment." caption="Figure 1. Elm's five electricity and magnetism simulations. Click to view at full size." width="827" height="334" >}}

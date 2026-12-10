@@ -8,11 +8,9 @@ math = true
 toc = true
 +++
 
-Ampère’s magnetostatic law relates magnetic circulation to electric current. It works for steady currents, but cannot describe charge accumulating on a capacitor plate. Taking its divergence reveals the restriction: the equation requires the current density to have zero divergence everywhere.
-
-Charge conservation provides a way forward. Combined with Gauss’s law, it identifies a changing electric field as the missing contribution. The result is displacement current and the Ampère–Maxwell law.
-
-I use SI units and total charge and current densities, $\rho$ and $\vec{\mathbf{J}}$. The surfaces and volumes in the derivation are fixed in time.
+TLDR: Ampère’s magnetostatic law works for steady currents, but breaks down when charge accumulates—such as on a capacitor plate. Taking its divergence shows why: the equation forces the current density to have zero divergence everywhere.
+Combining charge conservation with Gauss’s law supplies the missing term: a changing electric field, or displacement current. Adding it yields the Ampère–Maxwell law.
+I use SI units, total charge and current densities $\rho$ and $\vec{\mathbf{J}}$, and surfaces and volumes fixed in time.
 
 ## A curl cannot have a nonzero divergence
 
@@ -33,10 +31,9 @@ $$
 $$
 
 So the equation requires $\vec{\boldsymbol{\nabla}}\bullet\vec{\mathbf{J}}=0$. This is consistent with steady currents. It is not consistent with arbitrary currents: if more charge enters a small region than leaves, its charge density increases.
-
 A current may vary in time while still having zero divergence, so time dependence alone is not the precise contradiction. The problem is that the old law cannot accommodate local charge accumulation or depletion. It also omits the electric-field term required by the full electrodynamic theory.
 
-## Turning charge conservation into an equation
+## Wisdom of the elders
 
 {{< figure src="/images/maxwell/continuity.png" alt="Current flowing through a tube with a small volume element marked inside it" caption="Charge conservation relates the net outward current to the decrease of charge inside a fixed volume. Figure from my worked notes." >}}
 
@@ -64,7 +61,7 @@ $$
 
 This is the continuity equation. Charge is not created or destroyed locally: its density changes because charge flows in or out. The uncorrected Ampère law forces its first term to vanish and consequently forces $\partial\rho/\partial t=0$.
 
-## Asking what the missing term must do
+## What should I do now?
 
 Introduce an unknown correction $\vec{\mathbf{X}}$:
 
@@ -90,8 +87,8 @@ For sufficiently regular fields, spatial and time derivatives commute. Thus
 $$
 \begin{aligned}
 \frac{\partial\rho}{\partial t}
-&=\varepsilon_0\frac{\partial}{\partial t}(\vec{\boldsymbol{\nabla}}\bullet\vec{\mathbf{E}})\\
-&=\vec{\boldsymbol{\nabla}}\bullet\left(\varepsilon_0\frac{\partial\vec{\mathbf{E}}}{\partial t}\right).
+=\varepsilon_0\frac{\partial}{\partial t}(\vec{\boldsymbol{\nabla}}\bullet\vec{\mathbf{E}})
+=\vec{\boldsymbol{\nabla}}\bullet\left(\varepsilon_0\frac{\partial\vec{\mathbf{E}}}{\partial t}\right).
 \end{aligned}
 $$
 
@@ -120,7 +117,7 @@ $$
 
 The corrected law is compatible with charge conservation even when the local charge density changes.
 
-## From a local correction to a loop law
+## The integral form
 
 Integrate over a fixed surface $S$, bounded by the oriented loop $C$. Stokes’ theorem gives
 
@@ -140,7 +137,7 @@ The displacement current through the surface is $I_{\mathrm d}=\varepsilon_0\,d\
 
 In matter, a common macroscopic version uses $\vec{\mathbf{H}}$, free current, and $\partial\vec{\mathbf{D}}/\partial t$. That is a different bookkeeping convention. Here the $\vec{\mathbf{E}},\vec{\mathbf{B}}$ equations retain total charge and current explicitly.
 
-## The charging capacitor: one loop, two surfaces
+## In the case of capacitor charging
 
 Imagine a parallel-plate capacitor being charged through wires. Draw a loop around one wire. A flat surface spanning that loop cuts through the wire and intercepts conduction current. Another surface with the same boundary can bulge outward and pass through the capacitor gap, avoiding the wire entirely.
 
@@ -169,10 +166,6 @@ $$
 
 Join two spanning surfaces along their common boundary, reversing the orientation of one to form a closed surface. The divergence theorem then says the net effective current through that closed surface is zero. Consequently, both original surfaces give the same total contribution. The capacitor illustrates a general consistency condition rather than an isolated trick.
 
-## What the correction changes
-
 Maxwell’s addition lets current flow and charge accumulation coexist in a consistent field equation. It also places a time derivative of the electric field alongside current in the law for magnetic circulation, just as Faraday’s law connects electric circulation to a changing magnetic field.
-
 In a source-free vacuum, that pair of time-dependent curl equations leads to electromagnetic waves with speed $1/\sqrt{\mu_0\varepsilon_0}$. That is a further consequence, rather than a premise of the charge-conservation argument here.
-
 For the physical interpretation and integral forms of the other equations, see [What Do Maxwell’s Equations Actually Mean?](/posts/what-maxwells-equations-mean/).

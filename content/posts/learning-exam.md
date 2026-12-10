@@ -5,25 +5,20 @@ title = "Learning the Subject or Learning the Exam?"
 tags = ["education", "learning"]
 +++
 
-I used to get excited whenever a friend asked to study together before an exam. I’d picture us sitting down with math or physics, starting from the core concepts, and building our way up to the formulas.
+I used to look forward to studying with friends before an exam. I would picture us sitting down with mathematics or physics, working from first principles up to the formulas. Rarely did a session unfold that way. Within five minutes, someone would usually interrupt: 
 
-It almost never went that way.
+*"Can we skip this part? Will this even be on the test?"* {{< marginnote >}}(*As I write this word—good grief, it’s just like that one song—but never mind, I’ll write it down anyway.*){{< /marginnote >}} or *"Just show me the steps to solve it."*
 
-Five minutes in, they’d cut me off: *"Can we skip this part? Is this even going to be on the test?"* or *"Just show me the steps to solve it."*
+At first, that impatience frustrated me, since the objective was clearly to secure the highest score for the least effort. Over time, though, the pragmatism became easier to understand. Students are pressed for time, juggling competing coursework, navigating curved grading, or simply trying to get through the semester with minimal friction.
+Cramming for an exam is hardly devoid of skill. Identifying patterns across past papers, recognizing recurring problem types, and selecting the quickest path to a solution require genuine analytical ability. Many students become remarkably adept at reading the architecture of a test. Yet fluency with an exam format does not guarantee comprehension of the underlying subject.
 
-At first, it annoyed me. The goal was obvious: get the highest score possible with the least amount of effort. Still, I get it. People are short on time, juggling other classes, dealing with competitive grading—or, honestly, just feeling lazy.
+Education researchers have documented this divergence for decades. Alfie Kohn notes that grading systems reorient students from inquiry toward performance, replacing the question of whether an idea makes sense with whether it will be tested. Likewise, Dong and Liu’s research on high-stakes testing illustrates how assessments shape both the content students prioritize and the habits they develop around studying.
+Students who anticipate exam patterns and reproduce familiar solution templates can earn top marks while retaining only a fragmented grasp of the discipline. Conversely, those who spend their time wrestling with foundational concepts occasionally receive lower grades simply because their preparation does not align cleanly with the rubric.
 
-And to be fair, cramming for a test isn't completely brainless. Spotting patterns in past papers, recognizing recurring question types, and picking the fastest way to solve them takes real analytical skill. Plenty of students become genuinely great at reading an exam's structure. The problem is that getting good at the test doesn't automatically mean you understand the subject.
+That arrangement creates a quiet contradiction. Formal education claims to cultivate understanding, yet its evaluation metrics frequently reward gaming the assessment over mastering the material.
+None of this is an argument for abolishing exams. Assessments serve a purpose, and strategic pattern recognition is a valuable capability in its own right. The trouble begins when test-taking strategy ceases to be a vehicle for demonstrating knowledge and becomes a substitute for acquiring it. Once that substitution takes hold, high grades measure familiarity with institutional rules rather than intellectual command.
 
-Education researchers have been pointing this out for years. Alfie Kohn argues that grading systems shift students' focus from learning to performance—so instead of asking whether an idea makes sense, students just ask if it's going to be on the test. Similarly, Dong and Liu’s research on high-stakes testing shows how exams don't just dictate *what* students study, but *how* and *why* they study it.
-
-I see this play out all the time. Some students can predict exam patterns and reproduce familiar solutions well enough to ace a class while only having a shaky, fragmented grasp of the actual material. Meanwhile, students who spend time digging into the underlying ideas sometimes get lower marks simply because their studying doesn't line up neatly with the test format.
-
-It’s a strange setup: school is supposed to build understanding, yet the grading system often rewards people for gaming the measurement instead of mastering the knowledge.
-
-I’m not saying we should get rid of exams. Tests have their place, and knowing how to spot patterns and strategize is a useful skill on its own. There’s just a big difference between using strategy to *show* what you know, and using strategy to *replace* knowing it. When the second one takes over, a good grade stops reflecting what you understand and starts reflecting how well you know the rules of the game.
-
-The real question isn't whether exams work—it's what they're actually training us to do. Because if we spend years getting better at passing tests while getting worse at actually learning, the system isn't measuring what it thinks it is.
+Exams inevitably shape the habits of the people who take them. If years of schooling train students to optimize for test performance at the expense of genuine understanding, our grades end up certifying something far narrower than we like to believe.
 
 ## References
 

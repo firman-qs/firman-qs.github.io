@@ -8,15 +8,12 @@ math = true
 toc = true
 +++
 
-Maxwell’s equations describe how electric and magnetic fields relate to charge, current, and each other. Their differential forms state what happens locally; their integral forms describe flux through surfaces and circulation around loops. Moving between the two makes their physical meaning clearer.
-
+TLDR: Maxwell’s equations describe how electric and magnetic fields relate to charge, current, and each other. Their differential forms state what happens locally; their integral forms describe flux through surfaces and circulation around loops. Moving between the two makes their physical meaning clearer.
 I use SI units and the microscopic equations, with charge density $\rho$ and current density $\vec{\mathbf{J}}$ representing total charge and current, including any bound contributions in matter. All integration surfaces and loops below are fixed in time.
 
 ## Two ways of looking at a field
 
-The divergence of a vector field measures its local net outward flux per unit volume. A positive divergence means that a sufficiently small volume has more field leaving than entering. Curl measures local circulation: how strongly a field winds around a small oriented loop.
-
-Those local quantities connect to extended regions through two theorems.
+The divergence of a vector field measures its local net outward flux per unit volume. A positive divergence means that a sufficiently small volume has more field leaving than entering. Curl measures local circulation: how strongly a field winds around a small oriented loop. Those local quantities connect to extended regions through two theorems.
 
 {{< theorem title="Divergence theorem" >}}
 for a volume $V$ with closed boundary $\partial V$,
@@ -52,8 +49,8 @@ Electric charge is a source of electric flux. Positive charge contributes outwar
 $$
 \begin{aligned}
 \oint_{\partial V}\vec{\mathbf{E}}\bullet d\vec{\mathbf{a}}
-&=\int_V\vec{\boldsymbol{\nabla}}\bullet\vec{\mathbf{E}}\,dV\\
-&=\frac{1}{\varepsilon_0}\int_V\rho\,dV
+&=\int_V\vec{\boldsymbol{\nabla}}\bullet\vec{\mathbf{E}}\,dV
+=\frac{1}{\varepsilon_0}\int_V\rho\,dV
 =\frac{Q_{\mathrm{enc}}}{\varepsilon_0}.
 \end{aligned}
 $$
@@ -62,7 +59,7 @@ The net electric flux through a closed surface depends only on the net charge in
 
 Zero enclosed charge therefore means zero *net flux*, not necessarily zero field. A uniform electric field passing through an empty box is a simple example: it enters through one side and leaves through another. Gauss’s law holds for any closed surface; choosing a highly symmetric one merely makes it useful for calculating the field.
 
-## Gauss’s law for magnetism: no magnetic sources or sinks
+## Gauss’s law for magnetism: no magnetic monopole
 
 The magnetic counterpart is
 
@@ -78,7 +75,6 @@ $$
 $$
 
 In classical electromagnetism without magnetic monopoles, a closed surface never encloses a net magnetic charge. Whatever magnetic flux enters must also leave.
-
 This does not mean magnetic fields vanish or that they cannot vary in space. It means they have no local sources or sinks. The familiar field of a bar magnet continues through the magnet rather than beginning at one pole and ending at the other. More generally, magnetic field lines need not all be closed loops; the precise statement is that they do not begin or end at isolated magnetic charges in this theory.
 
 ## Faraday’s law: an electric field can circulate
@@ -94,9 +90,9 @@ A changing magnetic field is associated with a circulating electric field. This 
 $$
 \begin{aligned}
 \oint_C\vec{\mathbf{E}}\bullet d\vec{\boldsymbol{\ell}}
-&=\int_S(\vec{\boldsymbol{\nabla}}\times\vec{\mathbf{E}})\bullet d\vec{\mathbf{a}}\\
-&=-\int_S\frac{\partial\vec{\mathbf{B}}}{\partial t}\bullet d\vec{\mathbf{a}}\\
-&=-\frac{d}{dt}\int_S\vec{\mathbf{B}}\bullet d\vec{\mathbf{a}}.
+=\int_S(\vec{\boldsymbol{\nabla}}\times\vec{\mathbf{E}})\bullet d\vec{\mathbf{a}}
+=-\int_S\frac{\partial\vec{\mathbf{B}}}{\partial t}\bullet d\vec{\mathbf{a}}
+=-\frac{d}{dt}\int_S\vec{\mathbf{B}}\bullet d\vec{\mathbf{a}}.
 \end{aligned}
 $$
 
@@ -106,9 +102,7 @@ $$
 \boxed{\oint_C\vec{\mathbf{E}}\bullet d\vec{\boldsymbol{\ell}}=-\frac{d\Phi_B}{dt}.}
 $$
 
-The left side is the induced electromotive force around a stationary loop. Despite the name, electromotive force is measured in volts: it is work per unit charge around the loop, not a mechanical force.
-
-The minus sign expresses Lenz’s law. If a conducting loop responds with an induced current, the magnetic field associated with that current opposes the *change* in flux. It does not necessarily oppose the original magnetic field. If the original flux is decreasing, the induced response tends to sustain it.
+The left side is the induced electromotive force around a stationary loop. Despite the name, electromotive force is measured in volts: it is work per unit charge around the loop, not a mechanical force. The minus sign expresses Lenz’s law. If a conducting loop responds with an induced current, the magnetic field associated with that current opposes the *change* in flux. It does not necessarily oppose the original magnetic field. If the original flux is decreasing, the induced response tends to sustain it.
 
 No wire is required for Faraday’s law to hold. The electric field can circulate in empty space. A wire simply gives charges a path along which that field can drive a current. For a moving circuit, the emf must also include the magnetic force contribution $\vec{\mathbf{v}}\times\vec{\mathbf{B}}$; the fixed-loop derivation above deliberately avoids that extra complication.
 
@@ -125,8 +119,8 @@ It says that steady current is associated with the circulation of the magnetic f
 $$
 \begin{aligned}
 \oint_C\vec{\mathbf{B}}\bullet d\vec{\boldsymbol{\ell}}
-&=\mu_0\int_S\vec{\mathbf{J}}\bullet d\vec{\mathbf{a}}\\
-&=\mu_0 I_S.
+&=\mu_0\int_S\vec{\mathbf{J}}\bullet d\vec{\mathbf{a}}
+=\mu_0 I_S.
 \end{aligned}
 $$
 
@@ -150,8 +144,5 @@ where $\Phi_E=\int_S\vec{\mathbf{E}}\bullet d\vec{\mathbf{a}}$. Both electric cu
 
 Why must that extra term be there? Taking the divergence of the uncorrected law forces $\vec{\boldsymbol{\nabla}}\bullet\vec{\mathbf{J}}=0$, which fails when charge accumulates. That inconsistency is the starting point of [the companion post on Maxwell’s correction](/posts/how-maxwell-fixed-amperes-law/).
 
-## Reading the four equations together
-
 The two divergence equations constrain electric and magnetic flux through closed surfaces. The two curl equations relate circulation to currents and time-dependent fields. Together, they describe both how fields respond to sources and how electric and magnetic fields participate in time-dependent electromagnetic behavior.
-
-The differential and integral forms are two descriptions of the same laws, assuming the fields are sufficiently regular for the calculus used here. One zooms in on a point; the other accounts for a region. Learning to move between them makes the equations much easier to read as physical statements rather than four expressions to memorize.
+The differential and integral forms are two descriptions of the same laws, assuming the fields are sufficiently regular for the calculus used here. One zooms in on a point; the other accounts for a region. 

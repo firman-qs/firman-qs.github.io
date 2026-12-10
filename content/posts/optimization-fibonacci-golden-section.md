@@ -1,6 +1,6 @@
 +++
-title = "Optimization Series: Fibonacci and Golden-Section Search"
-date = '2026-12-02T10:00:00+07:00'
+title = "Optimization Series 2: Fibonacci and Golden-Section Search"
+date = '2026-12-02T10:30:00+07:00'
 draft = false
 description = "Deriving interval reduction for one-dimensional unimodal minimization, with Fibonacci and golden-section searches implemented in Julia."
 series = ["Optimization"]
@@ -8,6 +8,8 @@ tags = ["optimization", "mathematics", "numerical methods", "Julia"]
 math = true
 toc = true
 +++
+
+> *Originally presented during weekly sessions with the [CAH Geophysics](https://www.instagram.com/cah_geophysicsresearch/) research group.*
 
 In [least squares](/posts/optimization-least-squares/), differentiation gave equations for the minimizing parameters. A general nonlinear objective need not be so convenient. Its derivative may be difficult to calculate, or the function may be available only as the output of a numerical model.
 

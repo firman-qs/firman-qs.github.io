@@ -6,10 +6,12 @@ math: false
 draft: false
 cv_name: "Firman Qashdus Sabil"
 cv_subtitle: "Master’s student in Physics Education"
-cv_location: "Probolinggo, East Java, Indonesia"
+cv_location: "East Java, Indonesia"
 cv_email: "firman.qashdus.2503218@students.um.ac.id"
-cv_scholar: "https://scholar.google.com/citations?user=CjFKELwAAAAJ&hl=en"
+cv_scholar: "https://orcid.org/0009-0009-4334-2506"
 ---
+
+> *An investigation by SAR team into the wreckage resulting from my activities is currently underway; it appears that only the following findings have been obtained so far.*
 
 ## Education {#education}
 
