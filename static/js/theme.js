@@ -34,4 +34,10 @@
   system.addEventListener('change', event => {
     if (!explicit) apply(event.matches ? 'dark' : 'light');
   });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    try { saved = localStorage.getItem('notebook-theme'); } catch (_) { saved = undefined; }
+    explicit = saved === 'light' || saved === 'dark';
+    apply(explicit ? saved : system.matches ? 'dark' : 'light');
+  });
 })();

@@ -1,4 +1,4 @@
 <figure class="tufte-wide">
-  <a href="{{ .Get "src" | relURL }}"><img src="{{ .Get "src" | relURL }}" alt="{{ .Get "alt" }}" loading="lazy" /></a>
+  <a href="{{ .Get "src" | relURL }}">{{ partial "responsive-image.html" (dict "src" (.Get "src") "alt" (.Get "alt" | default "") "widths" (slice 640 960 1400) "sizes" "(max-width: 1099px) calc(100vw - 2.6rem), 928px" "loading" (.Get "loading" | default "lazy") "width" (.Get "width") "height" (.Get "height")) }}</a>
   <figcaption>{{ with .Get "title" }}<strong>{{ . }}</strong> {{ end }}{{ .Get "caption" | markdownify }}{{ with .Get "attribution" }} <a href="{{ $.Get "source" }}">{{ . }}</a>{{ end }}</figcaption>
 </figure>

@@ -8,7 +8,7 @@ humanize)) .Site.Title -}} {{- end -}} {{- $description := "" -}} {{- with
 {{- end -}}
 
 <meta charset="utf-8" />
-<script src="{{ "js/theme.js" | relURL }}"></script>
+<script src="{{ "js/theme.js" | relURL }}?v={{ readFile "static/js/theme.js" | sha256 | truncate 12 "" }}"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta
     name="theme-color"
@@ -27,7 +27,10 @@ humanize)) .Site.Title -}} {{- end -}} {{- $description := "" -}} {{- with
 {{ template "_internal/opengraph.html" . }}
 
 <link rel="canonical" href="{{ .Permalink }}" />
-{{ partial "favicon.html" . }} {{ $style := resources.Get "css/dist/main.css" |
+{{ partial "favicon.html" . }}
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/eb-garamond/roman.woff2" | relURL }}" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/eb-garamond/italic.woff2" | relURL }}" crossorigin />
+{{ $style := resources.Get "css/dist/main.css" |
 minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
 
@@ -50,16 +53,16 @@ fingerprint }}
 />
 
 {{ with .OutputFormats.Get "rss" -}} {{ printf `<link
-    rel="%q"
-    type="%q"
-    href="%q"
-    title="%q"
+    rel=%q
+    type=%q
+    href=%q
+    title=%q
 />` .Rel .MediaType.Type .Permalink site.Title | safeHTML }} {{ end }} {{ if
 hugo.IsProduction }} {{ template "_internal/google_analytics.html" . }} {{ end
 }}
 
 <!-- Add katex if math enabled -->
-{{ if .Param "math" }} {{ partialCached "math.html" . }} {{ end }}
+{{ if and (or .IsPage .Params.math) (.Param "math") }} {{ partialCached "math.html" . }} {{ end }}
 
 <!--custom themes-->
 <link

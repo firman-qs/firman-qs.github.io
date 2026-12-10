@@ -1,8 +1,26 @@
-{{ $art := .Get "art" | default (add (mod .Ordinal 6) 1) }}
+{{- $art := .Get "art" | default (add (mod .Ordinal 6) 1) -}}
+{{- $image := .Get "image" -}}
+{{- $loading := cond (lt .Ordinal 3) "eager" "lazy" -}}
+{{- $fetchpriority := cond (lt .Ordinal 3) "high" "" -}}
+{{- $showPattern := true -}}
+{{- if $image -}}
+  {{- $res := resources.Get (strings.TrimPrefix "/" $image) -}}
+  {{- if and $res (gt $res.Height 0) -}}
+    {{- $aspect := div (float $res.Width) (float $res.Height) -}}
+    {{- if lt (math.Abs (sub $aspect 1.6)) 0.02 -}}
+      {{- $showPattern = false -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 <section class="project-entry">
   <a class="project-image" href="{{ .Get "url" }}" tabindex="-1" aria-hidden="true">
-    <img class="project-pattern" src="{{ printf "/images/projects/field-%v.svg" $art | relURL }}" alt="" loading="lazy" />
-    {{ with .Get "image" }}<img class="project-feature{{ if eq ($.Get "fit") "contain" }} fit-contain{{ end }}" src="{{ . | relURL }}" alt="{{ $.Get "image_alt" | default "" }}" loading="lazy" />{{ end }}
+    {{- if $showPattern }}
+      <img class="project-pattern" src="{{ printf "/images/projects/field-%v.svg" $art | relURL }}" alt="" width="320" height="320" loading="{{ $loading }}" decoding="async" />
+    {{- end }}
+    {{- with $image }}
+      {{- $class := cond (eq ($.Get "fit") "contain") "project-feature fit-contain" "project-feature" -}}
+      {{ partial "responsive-image.html" (dict "src" . "alt" ($.Get "image_alt" | default "") "class" $class "widths" (slice 480 800) "sizes" "(max-width: 767px) calc(100vw - 2.6rem), 360px" "loading" $loading "fetchpriority" $fetchpriority) }}
+    {{- end }}
   </a>
   <div class="project-entry-heading"><div class="project-summary"><h2><a href="{{ .Get "url" }}">{{ .Get "title" }}</a></h2>{{ with .Get "description" }}<span class="project-summary-description"> — {{ . }}</span>{{ end }}</div>{{ with .Get "kind" }}<span class="entry-kind">{{ . }}</span>{{ end }}</div>
   <div class="project-description">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>

@@ -14,15 +14,14 @@
     let releasedAt = 0;
     let releasedGain = 1;
     let ignoreClick = false;
+    const baseSamples = Array.from({ length: 551 }, (_, index) => index * 2);
     // A quiet standing shape is visible immediately; interaction adds a travelling pulse.
     function baseline(x) { return 9 * Math.sin(x / 1100 * Math.PI * 7); }
     function paint(pulse) {
       const e = [];
       const b = [];
       particle.setAttribute('cy', (55 - baseline(origin) - pulse(0)).toFixed(2));
-      const samples = Array.from({ length: 551 }, (_, index) => index * 2);
-      if (!samples.includes(origin)) samples.push(origin);
-      samples.sort((a, b) => a - b);
+      const samples = origin % 2 === 0 && origin >= 0 && origin <= 1100 ? baseSamples : [...baseSamples, origin].sort((a, b) => a - b);
       for (const x of samples) {
         const amplitude = baseline(x) + pulse(x - origin);
         e.push(`${x ? 'L' : 'M'}${x},${(55 - amplitude).toFixed(2)}`);
@@ -126,6 +125,8 @@
   if (flow) {
     const ns = 'http://www.w3.org/2000/svg';
     const group = flow.querySelector('[data-flow-lines]');
+    const defsFragment = document.createDocumentFragment();
+    const groupFragment = document.createDocumentFragment();
     const lines = Array.from({ length: 12 }, (_, index) => {
       const path = document.createElementNS(ns, 'path');
       path.style.opacity = String(0.45 + Math.pow(Math.sin(index / 11 * Math.PI), 0.8) * 0.35);
@@ -142,11 +143,13 @@
         stop.setAttribute('stop-opacity', opacity);
         gradient.append(stop);
       }
-      flow.querySelector('defs').append(gradient);
+      defsFragment.append(gradient);
       path.style.stroke = `url(#${gradientId})`;
-      group.append(path);
+      groupFragment.append(path);
       return path;
     });
+    flow.querySelector('defs').append(defsFragment);
+    group.append(groupFragment);
     const stir = { x: 550, y: 115 };
     let lastInput = 0;
     let frame;
@@ -202,6 +205,7 @@
       else frame = undefined;
     }
     function disturb(event) {
+      flowRendered = true;
       const bounds = flow.getBoundingClientRect();
       stir.x = event?.clientX === undefined ? 550 : Math.max(0, Math.min(1100, (event.clientX - bounds.left) / bounds.width * 1100));
       stir.y = event?.clientY === undefined ? 115 : Math.max(0, Math.min(230, (event.clientY - bounds.top) / bounds.height * 230));
@@ -209,8 +213,23 @@
       if (reduced.matches) { render(0.8); return; }
       if (frame === undefined) frame = requestAnimationFrame(animate);
     }
+    let flowRendered = false;
+    function ensureFlowRendered() {
+      if (flowRendered) return;
+      flowRendered = true;
+      render(0);
+    }
     flow.hidden = false;
-    render(0);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        ensureFlowRendered();
+        observer.disconnect();
+      }, { rootMargin: '300px 0px' });
+      observer.observe(flow);
+    } else {
+      ensureFlowRendered();
+    }
     flow.addEventListener('pointermove', disturb, { passive: true });
     flow.addEventListener('click', event => disturb(event.detail ? event : undefined));
   }

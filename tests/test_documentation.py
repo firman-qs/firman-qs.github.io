@@ -71,6 +71,36 @@ class DocumentationTests(unittest.TestCase):
         finally:
             css.write_text(original)
 
+    def test_static_assets_are_versioned_and_rss_head_is_valid(self):
+        home = self.html("")
+        self.assertNotIn('rel=""alternate""', home)
+        self.assertRegex(home, r'rel="alternate"\s+type="application/rss\+xml"')
+        for asset in ("js/theme.js", "js/toc.js", "js/notebook.js",
+                      "css/custom.css", "css/notebook.css", "css/tufte.css", "css/sidebar.css"):
+            self.assertRegex(home, rf'{re.escape(asset)}\?v=[0-9a-f]{{12}}')
+        projects = self.html("projects")
+        self.assertRegex(projects, r'js/docs\.js\?v=[0-9a-f]{12}')
+        self.assertIn('rel="preload" as="font" type="font/woff2" href="/fonts/eb-garamond/roman.woff2" crossorigin', home)
+        css = (self.site / "static/css/custom.css").read_text()
+        self.assertIn('font-family: "Source Code Pro"', css)
+
+    def test_project_and_figure_images_are_optimized_and_mathjax_is_scoped(self):
+        projects = self.html("projects")
+        self.assertNotIn("MathJax-script", projects)
+        self.assertNotIn("MathJax-script", self.html(""))
+        self.assertIn('srcset="/images/projects/geophysical-inversion-lab', projects)
+        self.assertIn('decoding="async"', projects)
+        self.assertIn('fetchpriority="high"', projects)
+        self.assertIn('loading="lazy"', projects)
+        # Opaque 16:10 cards skip the occluded SVG pattern, while transparent/non-16:10 cards keep it.
+        self.assertIn('/images/projects/field-5.svg', projects)
+        self.assertNotIn('/images/projects/field-2.svg', projects)
+
+        post = self.html("posts/griffiths-electrostatics-questions")
+        self.assertIn("MathJax-script", post)
+        self.assertRegex(post, r'src="/images/griffiths-electrostatics/capacitor-problem_hu_[^"]+\.webp"')
+        self.assertIn('href="/images/griffiths-electrostatics/capacitor-problem.webp"', post)
+
     def test_nested_markdown_automatically_uses_docs_navigation(self):
         html = self.html("projects/test-kit/v1/guides/usage")
         self.assertIn('aria-label="Documentation navigation"', html)

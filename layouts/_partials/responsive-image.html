@@ -1,0 +1,40 @@
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $class := .class | default "" -}}
+{{- $widths := .widths | default (slice 480 800 1200) -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $fetchpriority := .fetchpriority | default "" -}}
+{{- $fallbackWidth := .width | default "" -}}
+{{- $fallbackHeight := .height | default "" -}}
+{{- $res := "" -}}
+{{- if and $src (not (hasPrefix $src "http")) (not (hasPrefix $src "//")) -}}
+  {{- $res = resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- end -}}
+{{- $rasterTypes := slice "png" "jpeg" "webp" "gif" "tiff" "bmp" -}}
+{{- if and $res (in $rasterTypes $res.MediaType.SubType) -}}
+  {{- $variants := slice -}}
+  {{- $maxRequested := 0 -}}
+  {{- range $widths -}}
+    {{- if gt . $maxRequested }}{{ $maxRequested = . }}{{ end -}}
+    {{- if lt . $res.Width -}}
+      {{- $variants = $variants | append ($res.Resize (printf "%dx webp q82" .)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if or (eq (len $variants) 0) (le $res.Width $maxRequested) -}}
+    {{- $native := $res.Resize (printf "%dx webp q82" $res.Width) -}}
+    {{- $variants = $variants | append $native -}}
+  {{- end -}}
+  {{- $default := index $variants (sub (len $variants) 1) -}}
+  {{- $srcset := slice -}}
+  {{- range $variants -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) -}}
+  {{- end -}}
+  <img{{ with $class }} class="{{ . }}"{{ end }} src="{{ $default.RelPermalink }}"{{ if gt (len $srcset) 1 }} srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}"{{ end }} alt="{{ $alt }}" width="{{ $default.Width }}" height="{{ $default.Height }}" loading="{{ $loading }}" decoding="async"{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }} />
+{{- else -}}
+  {{- $url := $src -}}
+  {{- if and $src (not (hasPrefix $src "http")) (not (hasPrefix $src "//")) -}}
+    {{- $url = $src | relURL -}}
+  {{- end -}}
+  <img{{ with $class }} class="{{ . }}"{{ end }} src="{{ $url }}" alt="{{ $alt }}"{{ with $fallbackWidth }} width="{{ . }}"{{ end }}{{ with $fallbackHeight }} height="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async"{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }} />
+{{- end -}}
