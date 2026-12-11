@@ -1,6 +1,6 @@
 +++
 title = "Kapan Data Pengukuran Boleh Dibuang?"
-date = '2026-12-12T14:43:00+07:00'
+date = '2026-12-12T04:00:00+07:00'
 draft = false
 description = "Membahas penolakan data pengukuran, kriteria Chauvenet, dasar statistiknya, serta keterbatasannya dalam analisis data eksperimen fisika."
 tags = ["physics", "measurement", "error analysis", "statistics", "experimental physics"]
