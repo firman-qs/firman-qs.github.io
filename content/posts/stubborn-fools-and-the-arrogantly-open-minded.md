@@ -1,6 +1,6 @@
 +++
 date = '2026-10-04T00:00:00+07:00'
-draft = false
+draft = true
 title = "Review Series: The Vanity of Changing Your Mind"
 description = "A review of Laura Frances Callahan’s account of intellectual arrogance, belief revision, and the role of status in reasoning."
 tags = ["philosophy", "epistemology", "intellectual humility", "article review"]
