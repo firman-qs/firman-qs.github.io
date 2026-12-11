@@ -243,8 +243,8 @@ body > main:has(.projects-page) .reading-content { max-width: none; }
 }
 
 /* Project names and descriptions share one continuous text line. */
-.project-grid .project-summary { font-size: 1.05rem; line-height: 1.45; }
-.project-grid .project-summary h2 { display: inline; font-size: inherit; line-height: inherit; font-weight: 600; }
+.project-grid .project-summary { font-size: 1.05rem; line-height: 1.45;  font-style: italic }
+.project-grid .project-summary h2 { display: inline; font-size: inherit; line-height: inherit; }
 .project-grid .project-summary-description { font-weight: 400; }
 
 /* Standalone notes already float against the full article canvas. */

@@ -66,7 +66,6 @@ memeriksa $\mathrm{d}S/\mathrm{d}\alpha = 0$ ketika $\alpha=0$.
 
 Secara detail, integral $S(\alpha)$ adalah sebagai berikut:
 
-{{< wide label="Derivasi Euler–Lagrange" >}}
 $$
 \begin{aligned}
 S(\alpha) &= \int_{x_1}^{x_2}\mathrm{d}x\ f(Y, Y', x) \\
@@ -74,7 +73,6 @@ S(\alpha) &= \int_{x_1}^{x_2}\mathrm{d}x\ f(Y, Y', x) \\
 \end{aligned}
 \tag{6}
 $$
-{{< /wide >}}
 
 Untuk mendiferensialkan Persamaan (6) terhadap $\alpha$, kita harus melakukan
 $\partial f/\partial \alpha$. Karena $\alpha$ muncul pada dua argumen dari $f$,
@@ -98,14 +96,12 @@ Kondisi ini harus benar, untuk sembarang $\eta(x)$ yang memenuhi Persamaan (4).
 
 Jika kita menuliskan suku kedua pada ruas kanan dengan integrasi parsial maka,
 
-{{< wide label="Derivasi Euler–Lagrange" >}}
 $$
 \int_{x_1}^{x_2}\mathrm{d}x\ \eta'(x)\frac{\partial f}{\partial y'} =
 \left[\eta(x)\frac{\partial f}{\partial y'}\right]_{x_1}^{x_2} - \int_{x_1}^{x_2}\mathrm{d}x\ \eta(x)\frac{\mathrm{d}}{\mathrm{d}x}
 \left(\frac{\partial f}{\partial y'}\right)
 $$
-{{< /wide >}}
-
+    
 Karena kondisi Persamaan (4), suku pertama pada ruas kanan sama dengan nol, sehingga
 
 $$

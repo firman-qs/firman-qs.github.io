@@ -1,6 +1,6 @@
 <div class="site-header">
   <a href="{{ .Site.Home.RelPermalink }}" class="navbar-brand">{{ .Site.Title }}</a>
-  <p class="sidebar-intro">Physics education, scientific computing, and the occasional side quest.</p>
+  <p class="sidebar-intro">Kael’vorn thra’xen, vesh’ka nul</p>
   <nav aria-label="Main navigation"><a href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>{{ partial "navigation.html" . }}<a href="{{ "index.xml" | relURL }}">RSS</a></nav>
   <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" hidden><svg class="theme-symbol" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4 A8 8 0 0 0 12 20 Z" fill="currentColor" stroke="none"/></svg><span class="theme-label">Theme</span></button>
 </div>

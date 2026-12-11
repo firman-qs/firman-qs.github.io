@@ -5,7 +5,7 @@ layout: "cv"
 math: false
 draft: false
 cv_name: "Firman Qashdus Sabil"
-cv_subtitle: "Master’s student in Physics Education"
+cv_subtitle: "Student in Physics Education"
 cv_location: "East Java, Indonesia"
 cv_email: "firman.qashdus.2503218@students.um.ac.id"
 cv_scholar: "https://orcid.org/0009-0009-4334-2506"
