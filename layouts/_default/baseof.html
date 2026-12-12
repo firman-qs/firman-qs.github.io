@@ -23,12 +23,13 @@
           {{ if $hasProgress }}{{ partial "reading-progress.html" . }}{{ end }}
         </aside>
       {{ end }}
-      <div class="reading-content">
+      <div class="reading-content{{ if and .IsSection (eq .Section "posts") }} posts-index{{ end }}">
         {{ block "main" . }}{{ end }}
       </div>
     </main>
     <footer class="mt-10">{{ partial "footer.html" . }}</footer>
     {{ partial "search.html" . }}
+    {{ partial "font-picker.html" . }}
     {{ partial "scripts.html" . }}
   </body>
 </html>

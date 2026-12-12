@@ -1,4 +1,4 @@
-<article>
+<article{{ if eq .Section "posts" }} class="post-essay{{ if eq .Params.dropcap false }} dropcap-disabled{{ end }}"{{ end }}>
   <header class="article-heading">
     {{ partial "state.html" . }}
     <h1 class="mt-1">{{ .Title }}</h1>

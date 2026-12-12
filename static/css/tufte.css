@@ -30,6 +30,26 @@ main h3 { font-size: 1.55rem; font-weight: 400; font-style: italic; }
 .article-heading p { font-size: 1rem; font-style: normal; letter-spacing: .025em; }
 article { gap: 1.35rem; }
 article :is(p,li,blockquote) { line-height: 1.6; }
+/* A three-line initial on the first prose paragraph, after any opening note. */
+.post-essay:not(.dropcap-disabled) > p:first-of-type::first-letter {
+  float: left; font-family: var(--reading-font); font-size: 3.6em;
+  line-height: .8; font-style: normal; font-weight: 400;
+  margin: .08em .12em 0 0; color: var(--reading-link);
+}
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .post-essay:not(.dropcap-disabled) > p:first-of-type::first-letter {
+    float: none; -webkit-initial-letter: 3; initial-letter: 3;
+    font-size: inherit; line-height: inherit; margin: 0 .15em 0 0;
+  }
+}
+@media (max-width: 767px) {
+  .post-essay:not(.dropcap-disabled) > p:first-of-type::first-letter { font-size: 3em; }
+  @supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+    .post-essay:not(.dropcap-disabled) > p:first-of-type::first-letter {
+      font-size: inherit; -webkit-initial-letter: 2; initial-letter: 2;
+    }
+  }
+}
 article blockquote { border: 0; border-left: 2px solid var(--reading-rule); background: transparent; padding: .2rem 0 .2rem 1.5rem; font-size: 1.2rem; }
 article blockquote p { margin: 0; }
 article figure { position: relative; margin-block: 1rem; }
@@ -272,3 +292,13 @@ body > main:has(.projects-page) .reading-content { max-width: none; }
 /* Add visual weight without changing text metrics or inserting hidden labels. */
 .page-toc a[aria-current="location"] { color: var(--reading-link); font-weight: 400; text-shadow: -.2px 0 currentColor, .2px 0 currentColor; }
 .page-toc a:focus-visible { outline: 2px solid var(--reading-link); outline-offset: 2px; }
+.page-toc .toc-enhanced a { opacity: .55; transition: opacity 120ms ease-out, color 120ms ease-out; }
+.page-toc .toc-enhanced a[data-section-active] { opacity: .85; }
+.page-toc .toc-enhanced a[aria-current="location"], .page-toc .toc-enhanced a:hover,
+.page-toc .toc-enhanced a:focus-visible { opacity: 1; }
+.toc-subsections { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: opacity 100ms ease-out; }
+.toc-subsections > ul { min-height: 0; overflow: hidden; }
+.toc-subsections.is-expanded { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .page-toc .toc-enhanced a, .toc-subsections { transition: none; }
+}

@@ -18,6 +18,7 @@ humanize)) .Site.Title -}} {{- end -}} {{- $description := "" -}} {{- with
   }, 15000);
 </script>
 <script src="{{ "js/theme.js" | relURL }}?v={{ readFile "static/js/theme.js" | sha256 | truncate 12 "" }}"></script>
+<script src="{{ "js/typography.js" | relURL }}?v={{ readFile "static/js/typography.js" | sha256 | truncate 12 "" }}"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta
     name="theme-color"
@@ -88,3 +89,5 @@ hugo.IsProduction }} {{ template "_internal/google_analytics.html" . }} {{ end
 <link rel="stylesheet" href="{{ "css/theme.css" | relURL }}?v={{ readFile "static/css/theme.css" | sha256 | truncate 12 "" }}" />
 <link rel="stylesheet" href="{{ "css/motion.css" | relURL }}?v={{ readFile "static/css/motion.css" | sha256 | truncate 12 "" }}" />
 <link rel="stylesheet" href="{{ "css/search.css" | relURL }}?v={{ readFile "static/css/search.css" | sha256 | truncate 12 "" }}" />
+
+<link rel="stylesheet" href="{{ "css/typography.css" | relURL }}?v={{ readFile "static/css/typography.css" | sha256 | truncate 12 "" }}" />

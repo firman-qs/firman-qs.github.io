@@ -31,7 +31,8 @@
       let script = document.getElementById('MathJax-script');
       const ready = () => Promise.resolve(window.MathJax?.startup?.promise).then(resolve, reject);
       if (!script) {
-        window.MathJax = {...JSON.parse(next.config), startup: {typeset: false}};
+        const config = JSON.parse(next.config);
+        window.MathJax = {...(window.NotebookTypography?.configure(config) || config), startup: {typeset: false}};
         script = document.createElement('script');script.id = 'MathJax-script';script.src = next.math;script.async = true;
         script.addEventListener('load', ready, {once: true});
         script.addEventListener('error', reject, {once: true});document.head.append(script);
@@ -44,7 +45,10 @@
   async function prepare(next, initial = false) {
     if (next.prepared) return;
     await mathReady(next);
-    if (!initial && next.math) await window.MathJax.typesetPromise([next.main]);
+    if (next.math) {
+      await window.NotebookTypography?.ensureMath();
+      if (!initial || document.documentElement.dataset.typography === 'iwona') await window.MathJax.typesetPromise([next.main]);
+    }
     const images = [...next.main.querySelectorAll('img')]
       .filter(image => image.loading !== 'lazy' || image.getBoundingClientRect().top < innerHeight)
       .map(async image => {
@@ -156,5 +160,10 @@
     else navigate(url, false, event.state?.notebookScroll);
   });
   history.scrollRestoration = 'manual';
+  document.addEventListener('typography:changing', () => cache.retain(activeKey));
+  document.addEventListener('typography:changed', () => {
+    cache.set(activeKey, active);
+    document.dispatchEvent(new Event('page:ready'));
+  });
   window.addEventListener('pageshow', event => {if (event.persisted) reveal();});
 })();

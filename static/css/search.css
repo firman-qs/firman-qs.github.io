@@ -1,5 +1,5 @@
 .search-open[hidden] { display: none; }
-.search-open { display: flex; align-items: center; gap: .45rem; width: 100%; margin: 0 0 1rem; padding: .3rem .5rem; border: 1px solid var(--reading-rule); border-radius: 3px; background: transparent; color: var(--reading-muted); font: inherit; font-size: .95rem; line-height: 1.3; text-align: left; cursor: pointer; }
+.search-open { display: flex; align-items: center; gap: .45rem; width: 100%; margin: 0 0 1rem; padding: .3rem .15rem; border: 0; border-bottom: 1px solid var(--reading-rule); border-radius: 0; background: transparent; color: var(--reading-muted); font: inherit; font-size: .95rem; line-height: 1.3; text-align: left; cursor: pointer; }
 .search-open:hover { border-color: var(--reading-link); color: var(--reading-link); }
 .search-open svg { flex: 0 0 auto; }
 .search-open kbd { margin-left: auto; font: inherit; font-size: .85rem; opacity: .7; }

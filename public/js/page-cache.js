@@ -15,6 +15,11 @@
         this.dispose(this.entries.get(oldest));this.entries.delete(oldest);
       }
     }
+    retain(key) {
+      for (const [name, value] of this.entries) {
+        if (name !== key) {this.dispose(value);this.entries.delete(name);}
+      }
+    }
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = PageCache;
   else scope.NotebookPageCache = PageCache;

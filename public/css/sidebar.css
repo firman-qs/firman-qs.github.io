@@ -30,7 +30,8 @@
   .reading-layout:not(.docs-layout) .page-toc { grid-column: 2; padding: 0 0 1.8rem 1rem; }
   .reading-layout:not(.docs-layout) .page-toc .reading-instrument { inset: 0 auto 1.8rem 0; }
   .reading-layout:not(.docs-layout) .page-toc [data-reading-progress] { left: 1rem; right: auto; }
-  .home-page main .reading-content { margin-left: 0; width: 100%; }
+  /* Both post indexes share the same canvas; neither reserves an article margin. */
+  .home-page main .reading-content, .reading-content.posts-index { margin-left: 0; width: 100%; max-width: 58rem; }
   .page-toc { top: 3rem; max-height: calc(100dvh - 6rem); }
   .reading-layout:not(.docs-layout) .page-toc details { max-height: calc(100dvh - 9rem); }
 }

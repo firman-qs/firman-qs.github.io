@@ -22,13 +22,45 @@ function initialize() {
       }))
       .filter(({ heading }) => heading);
 
+    const branchLevel = sections.some(({heading}) => heading.tagName === 'H2') ? 2 :
+      Math.min(...sections.map(({heading}) => Number(heading.tagName.slice(1))));
+    const branches = [];
+    let parentSection = null;
+    for (const section of sections) {
+      const level = Number(section.heading.tagName.slice(1));
+      if (level <= branchLevel) parentSection = level === branchLevel ? section : null;
+      section.parentSection = parentSection;
+      if (section !== parentSection) continue;
+      const item = section.link.parentElement;
+      let group = item.querySelector(':scope > .toc-subsections');
+      const list = item.querySelector(':scope > ul');
+      if (!group && list) {
+        group = document.createElement('div');group.className = 'toc-subsections';
+        list.before(group);group.append(list);
+      }
+      if (group) branches.push({section, group});
+    }
+    contents.classList.add('toc-enhanced');
+
     let requestedSection = null;
     let settleTimer;
+    let pointerWithin = false;
+    contents.addEventListener('pointerenter', () => {pointerWithin = true;}, {signal});
+    contents.addEventListener('pointerleave', () => {pointerWithin = false;scheduleUpdate();}, {signal});
 
-    const selectSection = (selected) => {
+    const selectSection = (selected, expand = false) => {
+      const parent = sections.find(({link}) => link === selected)?.parentSection;
       for (const { link } of sections) {
         if (link === selected) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
+        link.toggleAttribute('data-section-active', link === parent?.link);
+      }
+      // Do not move links beneath a pointer while scroll tracking updates.
+      if (pointerWithin && !expand) return;
+      for (const {section, group} of branches) {
+        const expanded = section === parent;
+        group.classList.toggle('is-expanded', expanded);
+        group.inert = !expanded;
       }
     };
     const updateSection = () => {
@@ -62,7 +94,7 @@ function initialize() {
       link.addEventListener("click", event => {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         requestedSection = link;
-        selectSection(link);
+        selectSection(link, true);
         window.clearTimeout(settleTimer);
         settleTimer = window.setTimeout(releaseSection, 1500);
       }, {signal});
@@ -74,7 +106,9 @@ function initialize() {
       }
       scheduleUpdate();
     }, { passive: true, signal });
-    window.addEventListener("scrollend", releaseSection, {signal});
+    window.addEventListener("scrollend", event => {
+      if (event.target === document) releaseSection();
+    }, {signal});
     window.addEventListener("wheel", releaseSection, { passive: true, signal });
     window.addEventListener("touchstart", releaseSection, { passive: true, signal });
     window.addEventListener("keydown", event => {
