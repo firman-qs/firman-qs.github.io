@@ -11,6 +11,7 @@
     {{ $hasProgress := and .IsPage (eq .Section "posts") }}
     {{ if and $hasProgress (not $hasToc) }}{{ partial "reading-progress.html" . }}{{ end }}
     <main class="mt-10{{ if $hasToc }} reading-layout{{ end }}{{ if $docs.project }} docs-layout{{ end }}">
+      {{ partial "loading.html" . }}
       {{ if $docs.project }}
         <aside class="docs-sidebar">
           {{ partial "docs/sidebar.html" (dict "page" . "context" $docs) }}
@@ -27,7 +28,7 @@
       </div>
     </main>
     <footer class="mt-10">{{ partial "footer.html" . }}</footer>
-    {{ partial "loading.html" . }}
+    {{ partial "search.html" . }}
     {{ partial "scripts.html" . }}
   </body>
 </html>

@@ -216,7 +216,7 @@ body > main:has(.projects-page) .reading-content { max-width: none; }
 .projects-page > .project-grid { display: grid; width: 100%; max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 2.5rem; align-items: stretch; }
 .project-grid .project-entry { display: flex; flex-direction: column; min-width: 0; border: 0; margin: 0; padding: 0 0 1.2rem; border-bottom: 1px solid var(--reading-rule); }
 .project-image { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; flex-shrink: 0; background: var(--reading-wash); }
-.project-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+.project-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .12s ease-out; }
 .project-image .project-pattern { position: absolute; inset: 0; object-fit: cover; }
 .project-image .project-feature { position: relative; }
 .project-image img.fit-contain { object-fit: contain; }

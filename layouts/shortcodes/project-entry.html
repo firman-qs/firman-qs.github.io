@@ -12,7 +12,7 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-<section class="project-entry">
+<section class="project-entry" id="{{ .Get "title" | anchorize }}">
   <a class="project-image" href="{{ .Get "url" }}" tabindex="-1" aria-hidden="true">
     {{- if $showPattern }}
       <img class="project-pattern" src="{{ printf "/images/projects/field-%v.svg" $art | relURL }}" alt="" width="320" height="320" loading="{{ $loading }}" decoding="async" />

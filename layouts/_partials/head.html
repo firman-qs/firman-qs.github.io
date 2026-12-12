@@ -8,6 +8,15 @@ humanize)) .Site.Title -}} {{- end -}} {{- $description := "" -}} {{- with
 {{- end -}}
 
 <meta charset="utf-8" />
+<script>
+  document.documentElement.classList.add('page-preparing');
+  // Fail open if a script or external resource never becomes available.
+  window.pageLoadTimeout = setTimeout(() => {
+    document.documentElement.classList.remove('page-preparing');
+    const main = document.querySelector('body > main');
+    if (main) { main.inert = false; main.removeAttribute('aria-busy'); }
+  }, 15000);
+</script>
 <script src="{{ "js/theme.js" | relURL }}?v={{ readFile "static/js/theme.js" | sha256 | truncate 12 "" }}"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta
@@ -78,3 +87,4 @@ hugo.IsProduction }} {{ template "_internal/google_analytics.html" . }} {{ end
 
 <link rel="stylesheet" href="{{ "css/theme.css" | relURL }}?v={{ readFile "static/css/theme.css" | sha256 | truncate 12 "" }}" />
 <link rel="stylesheet" href="{{ "css/motion.css" | relURL }}?v={{ readFile "static/css/motion.css" | sha256 | truncate 12 "" }}" />
+<link rel="stylesheet" href="{{ "css/search.css" | relURL }}?v={{ readFile "static/css/search.css" | sha256 | truncate 12 "" }}" />

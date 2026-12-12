@@ -4,6 +4,7 @@ Run with: python3 -m unittest discover -s tests -v
 """
 from pathlib import Path
 import shutil
+import json
 import re
 import subprocess
 import tempfile
@@ -31,6 +32,8 @@ class DocumentationTests(unittest.TestCase):
             "projects/test-kit/v2/_index.md": '---\ntitle: v2\nweight: 20\n---\n',
             "projects/test-kit/v2/install.md": '---\ntitle: Install v2\n---\n',
             "projects/test-kit/v2/secret.md": '---\ntitle: Secret\ndraft: true\n---\n',
+            "projects/draft-kit/_index.md": '---\ntitle: Draft Kit\ndraft: true\n---\n',
+            "projects/draft-kit/child.md": '---\ntitle: Child of Draft Kit\n---\n',
         }
         for name, body in fixtures.items():
             target = cls.site / "content" / name
@@ -50,6 +53,14 @@ class DocumentationTests(unittest.TestCase):
 
     def html(self, path, mode="production"):
         return (self.site / mode / path / "index.html").read_text()
+
+    def test_search_indexes_public_content_and_individual_projects(self):
+        for mode in ("production", "preview"):
+            entries = json.loads((self.site / mode / "index.json").read_text())
+            self.assertTrue(any(e["title"] == "Ferron" and e["url"].endswith("/projects/#ferron") for e in entries))
+            self.assertTrue(any("Fibonacci" in e["title"] for e in entries))
+            self.assertFalse(any(e["title"] in ("Secret", "Child of Draft Kit", "A Field Guide to the Tufte Theme") for e in entries))
+            self.assertIn('id="ferron"', self.html("projects", mode))
 
     def test_font_stylesheet_changes_get_a_new_url_on_every_page(self):
         def stylesheet(html):

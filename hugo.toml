@@ -4,6 +4,9 @@ title = "Firman Q. S."
 theme = "hugo-modus"
 copyright = "&copy; 2026"
 
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
 [caches]
   [caches.images]
     dir = ':cacheDir/images'

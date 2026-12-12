@@ -1,0 +1,23 @@
+{{- $entries := slice -}}
+{{- range .Site.RegularPages -}}
+  {{- if and (not .Draft) (eq (len (where .Ancestors "Draft" true)) 0) -}}
+    {{- $kind := cond (eq .Section "posts") "Post" "Page" -}}
+    {{- if eq .Section "projects" }}{{ $kind = "Documentation" }}{{ end -}}
+    {{- $entries = $entries | append (dict "title" .Title "url" .RelPermalink "kind" $kind "text" (.Plain | htmlUnescape) "description" (.Description | default (.Plain | htmlUnescape | truncate 170))) -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Site.GetPage "/projects" -}}
+  {{- $projectsURL := .RelPermalink -}}
+  {{- range findRESubmatch `(?s)\{\{<\s*project-entry\s+(.*?)>\}\}` .RawContent -}}
+    {{- $attributes := index . 1 -}}
+    {{- $titles := findRESubmatch `title="([^"]+)"` $attributes -}}
+    {{- $descriptions := findRESubmatch `description="([^"]+)"` $attributes -}}
+    {{- if $titles -}}
+      {{- $title := index (index $titles 0) 1 -}}
+      {{- $description := "" -}}
+      {{- with $descriptions }}{{ $description = index (index . 0) 1 }}{{ end -}}
+      {{- $entries = $entries | append (dict "title" $title "url" (printf "%s#%s" $projectsURL ($title | anchorize)) "kind" "Project & publication" "description" $description "text" $description) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $entries | jsonify -}}

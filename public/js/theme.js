@@ -52,7 +52,7 @@
     } else {
       root.classList.add('theme-fading');
       apply(mode);
-      window.setTimeout(() => root.classList.remove('theme-fading'), 300);
+      window.setTimeout(() => root.classList.remove('theme-fading'), 160);
     }
   }
   // Apply before the first paint, including on browsers that block storage.
@@ -66,11 +66,6 @@
       try { localStorage.setItem('notebook-theme', next); } catch (_) {}
       change(next);
     });
-    // Cross-document transitions are progressive enhancement. Other browsers
-    // get a small entrance animation without intercepting links or navigation.
-    if (!('onpagereveal' in window) && !reducedMotion.matches) {
-      document.querySelector('body > main')?.classList.add('page-arriving');
-    }
   });
   system.addEventListener('change', event => {
     if (!explicit) change(event.matches ? 'dark' : 'light');
