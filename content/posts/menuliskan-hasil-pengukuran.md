@@ -619,4 +619,247 @@ Perhatikan pula penulisan $13{,}0\pm0{,}6$. Meskipun secara matematis 13,0 sama 
 
 Kembali pada pertanyaan di awal tulisan, apakah semakin banyak angka yang kita tuliskan membuat hasil pengukuran semakin presisi? Banyaknya digit yang digunakan selama perhitungan memang dapat membantu mengurangi galat pembulatan. Namun, banyaknya digit yang layak dituliskan pada hasil akhir tetap ditentukan oleh ketidakpastian pengukuran. Jika kita ingin memperoleh lebih banyak angka penting, kita perlu memperkecil ketidakpastian melalui perbaikan instrumen atau metode pengukuran, bukan sekadar menambahkan digit pada hasil perhitungannya.
 
+## Kontraargumen terhadap aturan angka penting yang keliru
+
+Dalam praktikum fisika, terdapat beberapa aturan penulisan hasil pengukuran yang sering digunakan tanpa penjelasan mengenai dasar atau batas keberlakuannya. Kita dapat menguji aturan-aturan tersebut secara matematis tanpa harus bergantung pada suatu referensi. Apabila suatu aturan diklaim berlaku secara umum, cukup diberikan satu kontracontoh (*counterexample*) untuk menunjukkan bahwa aturan tersebut tidak selalu berlaku.
+
+### Aturan 1: Jumlah angka penting ditentukan berdasarkan persentase ralat
+
+Salah satu aturan yang sering digunakan dalam praktikum adalah menentukan jumlah angka penting (AP) berdasarkan persentase ralat relatif (RR) sebagai berikut.
+
+| Ralat relatif | Jumlah angka penting |
+|---:|:---:|
+| $\mathrm{RR}\lt1\%$ | 4 |
+| $1\%\leq\mathrm{RR}\lt10\%$ | 3 |
+| $10\%\leq\mathrm{RR}\lt100\%$ | 2 |
+
+Setelah estimasi terbaik dibulatkan sesuai dengan jumlah angka penting tersebut, ketidakpastian absolut dibulatkan hingga posisi desimal yang sama.
+
+Sekilas, aturan ini terlihat masuk akal karena semakin kecil ketidakpastian relatif, semakin banyak angka penting yang dipertahankan. Namun, apakah aturan tersebut berlaku untuk semua hasil pengukuran?
+
+Misalkan dari suatu analisis data diperoleh
+
+$$
+x_{\mathrm{best}}=1{,}234567,\qquad\delta x=0{,}0001234567.
+$$
+
+Persentase ralat relatifnya adalah
+
+$$
+\mathrm{RR}=\frac{0{,}0001234567}{1{,}234567}\times100\%=0{,}01\%.
+$$
+
+Karena $\mathrm{RR}\lt1\%$, menurut aturan tersebut estimasi terbaik harus dibulatkan menjadi empat angka penting,
+
+$$
+x_{\mathrm{best}}\longrightarrow1{,}235.
+$$
+
+Ketidakpastian absolut kemudian dibulatkan hingga tiga angka di belakang koma agar sesuai dengan estimasi terbaiknya,
+
+$$
+\delta x\longrightarrow0{,}000.
+$$
+
+Hasil pengukuran yang diperoleh adalah
+
+$$
+\boxed{x=1{,}235\pm0{,}000.}
+$$
+
+Ketidakpastian yang semula tidak nol menjadi nol hanya karena pembulatan, padahal tidak ada perubahan apa pun pada eksperimen yang dilakukan. Bahkan, perubahan estimasi terbaik akibat pembulatan adalah
+
+$$
+\lvert1{,}235-1{,}234567\rvert=0{,}000433,
+$$
+
+yang lebih besar daripada ketidakpastian awal pengukuran itu sendiri. Dengan demikian, estimasi terbaik yang telah dibulatkan justru berada di luar rentang ketidakpastian awalnya.
+
+Sebaliknya, apabila pembulatan dimulai dari ketidakpastian absolut, diperoleh
+
+$$
+\delta x\longrightarrow0{,}0001,
+$$
+
+kemudian estimasi terbaik dibulatkan mengikuti posisi digit terakhir ketidakpastiannya, sehingga
+
+$$
+\boxed{x=1{,}2346\pm0{,}0001.}
+$$
+
+Kontracontoh ini menunjukkan bahwa aturan penentuan angka penting berdasarkan batas persentase tersebut tidak berlaku secara umum.
+
+#### Pembuktian secara umum
+
+Kegagalan aturan tersebut bukan hanya terjadi pada contoh numerik di atas. Kita dapat menunjukkan secara matematis kondisi ketika aturan semacam ini menghasilkan ketidakpastian nol.
+
+Misalkan magnitudo estimasi terbaik suatu besaran dinyatakan dalam notasi ilmiah,
+
+$$
+\lvert x_{\mathrm{best}}\rvert=a\times10^k,\qquad1\leq a\lt10.
+$$
+
+Jika kita menetapkan bahwa estimasi terbaik harus memiliki $N$ angka penting, posisi angka penting terakhirnya adalah
+
+$$
+h=10^{k-N+1}.
+$$
+
+Besaran $h$ merupakan selang terkecil antara dua bilangan berurutan pada skala pembulatan tersebut. Sebagai contoh, apabila $h=0{,}001$, bilangan dibulatkan ke kelipatan 0,001 terdekat.
+
+Dengan aturan pembulatan ke nilai terdekat, setiap ketidakpastian yang memenuhi
+
+$$
+0\lt\delta x\lt\frac{h}{2}
+$$
+
+akan dibulatkan menjadi nol. Substitusi nilai $h$ memberikan
+
+$$
+0\lt\delta x\lt\frac{1}{2}10^{k-N+1}.
+$$
+
+Jika kedua ruas dibagi dengan magnitudo estimasi terbaik, diperoleh
+
+$$
+\frac{\delta x}{\lvert x_{\mathrm{best}}\rvert}\lt\frac{10^{k-N+1}}{2a\times10^k}=\frac{10^{1-N}}{2a}.
+$$
+
+Dengan menyatakannya dalam persen, kita memperoleh kondisi
+
+$$
+\boxed{0\lt\mathrm{RR}\lt\frac{50}{a}10^{1-N}\%.}
+$$
+
+Artinya, apabila jumlah angka penting $N$ ditetapkan terlebih dahulu, kemudian ketidakpastian dibulatkan mengikuti posisi angka penting terakhir estimasi terbaik, seluruh ketidakpastian yang memenuhi kondisi tersebut akan dibulatkan menjadi nol.
+
+Untuk aturan empat angka penting, yaitu $N=4$, kondisi tersebut menjadi
+
+$$
+\boxed{0\lt\mathrm{RR}\lt\frac{0{,}05}{a}\%.}
+$$
+
+Karena $1\leq a\lt10$, selalu terdapat nilai ralat relatif di bawah 1% yang menyebabkan aturan empat angka penting tersebut gagal.
+
+{{< theorem title="Keterbatasan aturan jumlah angka penting tetap" >}}
+Menetapkan jumlah angka penting estimasi terbaik terlebih dahulu, kemudian membulatkan ketidakpastian mengikuti posisi digit terakhirnya, dapat menyebabkan ketidakpastian yang tidak nol dibulatkan menjadi nol. Oleh karena itu, aturan tersebut tidak dapat diberlakukan secara umum.
+{{< /theorem >}}
+
+### Aturan 2: Ralat relatif yang sama menghasilkan jumlah angka penting yang sama
+
+Misalkan terdapat dua hasil pengukuran dengan estimasi terbaik
+
+$$
+x_{\mathrm{best}}=1{,}2346,\qquad y_{\mathrm{best}}=5{,}4321,
+$$
+
+yang masing-masing memiliki ralat relatif sebesar 2%. Ketidakpastian absolut keduanya adalah
+
+$$
+\begin{aligned}
+\delta x&=0{,}02(1{,}2346)=0{,}024692,\\
+\delta y&=0{,}02(5{,}4321)=0{,}108642.
+\end{aligned}
+$$
+
+Apabila kedua ketidakpastian dibulatkan menjadi satu angka penting, kemudian estimasi terbaiknya disesuaikan, diperoleh
+
+$$
+\boxed{x=1{,}23\pm0{,}02,}
+$$
+
+dan
+
+$$
+\boxed{y=5{,}4\pm0{,}1.}
+$$
+
+Estimasi terbaik pertama memiliki tiga angka penting, sedangkan estimasi terbaik kedua memiliki dua angka penting. Keduanya memiliki ralat relatif awal yang sama.
+
+Perbedaan tersebut muncul karena ketidakpastian absolut kedua pengukuran berada pada posisi desimal yang berbeda. Jumlah angka penting yang dipertahankan juga dapat berubah apabila kita menggunakan kelonggaran untuk mempertahankan dua angka penting pada ketidakpastian.
+
+Dengan demikian, ralat relatif saja tidak cukup untuk menentukan secara pasti jumlah angka penting yang harus dipertahankan. Hubungan antara angka penting dan ralat relatif yang telah diturunkan sebelumnya merupakan hubungan pendekatan, bukan aturan pembulatan.
+
+### Aturan 3: Estimasi terbaik dan ketidakpastian harus memiliki jumlah angka penting yang sama
+
+Misalkan suatu pengukuran percepatan gravitasi memberikan hasil
+
+$$
+g_{\mathrm{best}}=9{,}812536\;\mathrm{m/s^2},\qquad\delta g=0{,}037821\;\mathrm{m/s^2}.
+$$
+
+Ketidakpastian dapat dibulatkan menjadi satu angka penting,
+
+$$
+\delta g=0{,}04\;\mathrm{m/s^2}.
+$$
+
+Jika estimasi terbaik juga diwajibkan memiliki satu angka penting, hasilnya menjadi
+
+$$
+g_{\mathrm{best}}=10\;\mathrm{m/s^2},
+$$
+
+sehingga diperoleh
+
+$$
+g=(10\pm0{,}04)\;\mathrm{m/s^2}.
+$$
+
+Perubahan estimasi terbaik akibat pembulatan adalah
+
+$$
+\lvert10-9{,}812536\rvert=0{,}187464\;\mathrm{m/s^2}.
+$$
+
+Perubahan tersebut hampir lima kali ketidakpastian awal pengukuran. Pembulatan yang dilakukan justru menghasilkan penyimpangan yang jauh lebih besar daripada ketidakpastian yang hendak dilaporkan.
+
+Hasil yang lebih tepat adalah
+
+$$
+\boxed{g=(9{,}81\pm0{,}04)\;\mathrm{m/s^2}.}
+$$
+
+Estimasi terbaik memiliki tiga angka penting, sedangkan ketidakpastiannya memiliki satu angka penting. Yang perlu disamakan bukan jumlah angka penting kedua bilangan tersebut, melainkan posisi angka penting terakhirnya.
+
+### Aturan 4: Semakin banyak angka di belakang koma, semakin presisi pengukurannya
+
+Untuk menguji pernyataan ini, cukup kita perhatikan apa yang terjadi ketika satuan suatu hasil pengukuran diubah.
+
+Misalkan hasil pengukuran panjang adalah
+
+$$
+L=(1{,}23\pm0{,}01)\;\mathrm{m}.
+$$
+
+Hasil tersebut dapat dinyatakan dalam beberapa satuan yang berbeda.
+
+| Satuan | Hasil pengukuran | Digit di belakang koma pada estimasi terbaik |
+|---|---:|:---:|
+| Meter | $1{,}23\pm0{,}01$ | 2 |
+| Desimeter | $12{,}3\pm0{,}1$ | 1 |
+| Sentimeter | $123\pm1$ | 0 |
+| Kilometer | $0{,}00123\pm0{,}00001$ | 5 |
+
+Keempat penulisan tersebut menyatakan hasil pengukuran yang sama. Jumlah digit di belakang koma berubah, tetapi tidak ada perubahan pada presisi pengukurannya. Bahkan, jumlah angka penting estimasi terbaik pada keempat penulisan tersebut tetap sama, yaitu tiga.
+
+Ketidakpastian relatifnya juga tidak berubah. Jika suatu perubahan satuan dinyatakan dengan faktor konversi positif $c$, maka
+
+$$
+x'=cx,\qquad\delta x'=c\,\delta x.
+$$
+
+Dengan demikian,
+
+$$
+\frac{\delta x'}{\lvert x'\rvert}=\frac{c\,\delta x}{c\lvert x\rvert}=\frac{\delta x}{\lvert x\rvert}.
+$$
+
+Oleh karena itu, jumlah digit di belakang koma tidak dapat digunakan sebagai ukuran presisi pengukuran. Jumlah tersebut bergantung pada satuan yang digunakan, sedangkan ketidakpastian relatif tidak berubah akibat konversi satuan yang bersifat perkalian.
+
+## Implikasi terhadap penulisan hasil pengukuran
+
+Kontracontoh di atas tidak berarti bahwa setiap hasil yang diperoleh menggunakan aturan-aturan tersebut pasti salah. Dalam beberapa kasus, hasilnya mungkin sama dengan hasil yang diperoleh melalui aturan pembulatan ketidakpastian. Namun, kesesuaian pada beberapa contoh tidak cukup untuk membuktikan bahwa suatu aturan berlaku secara umum.
+Apabila estimasi terbaik dan ketidakpastian absolut sudah diketahui, kita tidak perlu menetapkan jumlah angka penting terlebih dahulu. Cukup bulatkan ketidakpastian menjadi satu angka penting, atau dua apabila diperlukan, kemudian bulatkan estimasi terbaik mengikuti posisi angka penting terakhir ketidakpastiannya.
+
 **Referensi:** John R. Taylor, *An Introduction to Error Analysis: The Study of Uncertainties in Physical Measurements*, 2nd ed., University Science Books, 1997. Sections 2.1, 2.2, 2.7, 2.8, and 3.11.
