@@ -43,7 +43,7 @@ url="https://github.com/firman-qs/geophysical-inversion-lab"
 description="An interactive lab for least squares, gradient descent, conjugate gradients, and differential evolution." >}}
 
 [Source](https://github.com/firman-qs/geophysical-inversion-lab) - 
-[Prebuilt Bn](https://github.com/firman-qs/geophysical-inversion-lab/releases) - [Read Optimization Series](/series/optimization/)
+[Downloads](https://github.com/firman-qs/geophysical-inversion-lab/releases) - [Read Optimization Series](/series/optimization/)
 {{< /project-entry >}}
 
 {{< project-entry title="Atlas" image="/images/atlas/atlas-homepage.png" image_alt="ATLAS learning platform" fit="contain" kind="Software" url="https://atlaslearn.web.id/" description="An adaptive formative assessment platform for conceptual learning." >}}

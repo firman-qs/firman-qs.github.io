@@ -17,7 +17,7 @@ humanize)) .Site.Title -}} {{- end -}} {{- $description := "" -}} {{- with
 />
 <meta
     name="theme-color"
-    content="#211e1a"
+    content="#282c34"
     media="(prefers-color-scheme: dark)"
 />
 
@@ -75,3 +75,6 @@ hugo.IsProduction }} {{ template "_internal/google_analytics.html" . }} {{ end
 <link rel="stylesheet" href="{{ "css/tufte.css" | relURL }}?v={{ readFile "static/css/tufte.css" | sha256 | truncate 12 "" }}" />
 
 <link rel="stylesheet" href="{{ "css/sidebar.css" | relURL }}?v={{ readFile "static/css/sidebar.css" | sha256 | truncate 12 "" }}" />
+
+<link rel="stylesheet" href="{{ "css/theme.css" | relURL }}?v={{ readFile "static/css/theme.css" | sha256 | truncate 12 "" }}" />
+<link rel="stylesheet" href="{{ "css/motion.css" | relURL }}?v={{ readFile "static/css/motion.css" | sha256 | truncate 12 "" }}" />

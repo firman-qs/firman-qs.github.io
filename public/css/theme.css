@@ -1,0 +1,59 @@
+/* Warm paper in daylight; One Dark after dark. */
+@media screen {
+  :root[data-theme="light"] {
+    --paper: #fffff8;
+    --ink: #302b25;
+    --reading-muted: #74695d;
+    --reading-rule: #d9d1c2;
+    --reading-wash: #f1ede3;
+    --reading-link: #853b32;
+    --reading-accent: #853b32;
+    --reading-hover: #eee5d6;
+    --code-inline: #753651;
+    --sketch: #8b7960;
+    --sketch-faint: #c8bcaa;
+    --code-paper: #f3f0e8;
+    --code-ink: #302b25;
+    --code-keyword: #714183;
+    --code-string: #49622e;
+    --code-number: #97491f;
+    --code-function: #315e80;
+    --code-comment: #6b675e;
+    --code-rule: #d9d1c2;
+    --code-type: #97491f;
+    --code-operator: #315e80;
+    --heading-ink: #302b25;
+  }
+  :root[data-theme="dark"] {
+    --paper: #282c34;
+    --ink: #abb2bf;
+    --reading-muted: #9da5b4;
+    --reading-rule: #454c59;
+    --reading-wash: #21252b;
+    --reading-link: #61afef;
+    --reading-accent: #61afef;
+    --reading-hover: #21252b;
+    --code-inline: #d19a66;
+    --sketch: #61afef;
+    --sketch-faint: #454c59;
+    --code-paper: #21252b;
+    --code-ink: #abb2bf;
+    --code-keyword: #c678dd;
+    --code-string: #98c379;
+    --code-number: #d19a66;
+    --code-function: #61afef;
+    --code-comment: #9099a8;
+    --code-rule: #454c59;
+    --code-type: #d19a66;
+    --code-operator: #56b6c2;
+    --heading-ink: #d7dae0;
+  }
+  main :is(h1, h2, h3, h4, h5, h6), .navbar-brand { color: var(--heading-ink); }
+  article .chroma :is(.kt, .nc) { color: var(--code-type); }
+  article .chroma :is(.o, .ow) { color: var(--code-operator); }
+  :root[data-theme="dark"] .project-pattern {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+    opacity: .65;
+  }
+}

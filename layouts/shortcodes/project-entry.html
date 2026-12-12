@@ -22,6 +22,10 @@
       {{ partial "responsive-image.html" (dict "src" . "alt" ($.Get "image_alt" | default "") "class" $class "widths" (slice 480 800) "sizes" "(max-width: 767px) calc(100vw - 2.6rem), 360px" "loading" $loading "fetchpriority" $fetchpriority) }}
     {{- end }}
   </a>
-  <div class="project-entry-heading"><div class="project-summary"><h2><a href="{{ .Get "url" }}">{{ .Get "title" }}</a></h2>{{ with .Get "description" }}<span class="project-summary-description"> — {{ . }}</span>{{ end }}</div>{{ with .Get "kind" }}<span class="entry-kind">{{ . }}</span>{{ end }}</div>
+  <div class="project-entry-heading">
+    {{ with .Get "kind" }}<span class="entry-kind">{{ . }}</span>{{ end }}
+    <h2><a href="{{ .Get "url" }}">{{ .Get "title" }}</a></h2>
+    {{ with .Get "description" }}<p class="project-summary-description">{{ . }}</p>{{ end }}
+  </div>
   <div class="project-description">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
 </section>
