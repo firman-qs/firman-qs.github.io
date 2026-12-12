@@ -54,6 +54,7 @@
     loadIndex().catch(() => {});
     update();
   }
+  document.addEventListener('page:changed', () => {indexPromise = null;dialog.close();});
   opener.hidden = false;
   opener.addEventListener('click', open);
   input.addEventListener('input', update);

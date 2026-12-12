@@ -233,25 +233,34 @@
     flow.addEventListener('pointermove', disturb, { passive: true });
     flow.addEventListener('click', event => disturb(event.detail ? event : undefined));
   }
-  const instrument = document.querySelector('.reading-instrument');
-  if (instrument) {
-    instrument.hidden = false;
-    let scheduled = false;
-    function update() {
-      const article = document.querySelector('.reading-content');
-      const top = article.getBoundingClientRect().top + window.scrollY;
-      const length = Math.max(1, article.offsetHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, (window.scrollY - top) / length));
-      instrument.style.setProperty('--progress', progress * 100);
-      instrument.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
-      instrument.querySelector('[data-reading-progress]').textContent = `${Math.round(progress * 100)}%`;
-      scheduled = false;
+  let progressController;
+  function initializeProgress() {
+    progressController?.abort();progressController = new AbortController();
+    const signal = progressController.signal;
+    const instrument = document.querySelector('.reading-instrument');
+    if (instrument) {
+      instrument.hidden = false;
+      let scheduled = false;
+      function update() {
+        if (signal.aborted) return;
+        const article = document.querySelector('.reading-content');
+        const top = article.getBoundingClientRect().top + window.scrollY;
+        const length = Math.max(1, article.offsetHeight - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, (window.scrollY - top) / length));
+        instrument.style.setProperty('--progress', progress * 100);
+        instrument.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+        instrument.querySelector('[data-reading-progress]').textContent = `${Math.round(progress * 100)}%`;
+        scheduled = false;
+      }
+      function schedule() { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', schedule, { passive: true, signal });
+      window.addEventListener('resize', schedule, {signal});
+      window.addEventListener('load', schedule, {signal});
+      document.addEventListener('page:ready', schedule, {signal});
+      document.fonts?.ready.then(schedule);
+      update();
     }
-    function schedule() { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } }
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    window.addEventListener('load', schedule);
-    document.fonts?.ready.then(schedule);
-    update();
   }
+  initializeProgress();
+  document.addEventListener("page:changed", initializeProgress);
 })();

@@ -1,24 +1,16 @@
 /* Page entrance waits for resource preparation; theme changes stay radial. */
-@view-transition { navigation: auto; }
+@view-transition { navigation: none; }
 :root { view-transition-name: none; }
-body > main { position: relative; view-transition-name: page-content; }
-.site-sidebar { view-transition-name: navigation; }
-.wave-sketch { view-transition-name: navigation-divider; }
-::view-transition-group(navigation), ::view-transition-group(navigation-divider) { animation: none; }
-::view-transition-old(navigation), ::view-transition-old(navigation-divider) { display: none; }
-::view-transition-new(navigation), ::view-transition-new(navigation-divider) { animation: none; }
-::view-transition-old(page-content), ::view-transition-new(page-content) { animation: none; }
+body > main { position: relative; view-transition-name: none; }
 :root.theme-changing { view-transition-name: theme-page; }
 .theme-changing :is(body > main, .site-sidebar, .wave-sketch) { view-transition-name: none; }
 ::view-transition-group(theme-page) { animation: none; }
 ::view-transition-image-pair(theme-page) { isolation: isolate; }
 ::view-transition-old(theme-page) { animation: none; mix-blend-mode: normal; z-index: 1; }
 ::view-transition-new(theme-page) { animation: theme-reveal 220ms cubic-bezier(.22, .61, .36, 1) both; mix-blend-mode: normal; z-index: 2; }
-.page-arriving { animation: page-arrive 120ms ease-out both; }
 .theme-fading, .theme-fading :is(body, .site-sidebar, pre, .highlight, .project-image) {
   transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
-@keyframes page-arrive { from { opacity: 0; } to { opacity: 1; } }
 @keyframes theme-reveal {
   from { clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y)); }
   to { clip-path: circle(var(--theme-radius) at var(--theme-origin-x) var(--theme-origin-y)); }
@@ -27,7 +19,7 @@ body > main { position: relative; view-transition-name: page-content; }
   @view-transition { navigation: none; }
   ::view-transition-group(*) { animation: none !important; }
   ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .page-arriving, .project-image img { animation: none; transition: none; }
+  .project-image img { animation: none; transition: none; }
   .theme-fading, .theme-fading * { transition: none !important; }
 }
 
@@ -54,3 +46,6 @@ html { scrollbar-gutter: stable; }
   .page-loading { display: none !important; }
   .page-preparing main > :not(.page-loading), .page-preparing body > footer { visibility: visible; }
 }
+
+.page-fetching .page-loading { display: flex; position: fixed; right: 1rem; bottom: 1rem; z-index: 20; align-items: center; gap: .5rem; padding: .4rem .65rem; background: var(--paper); color: var(--reading-muted); border: 1px solid var(--reading-rule); border-radius: 3px; font-size: .9rem; }
+.page-fetching .page-loading-spinner { width: .8rem; height: .8rem; }

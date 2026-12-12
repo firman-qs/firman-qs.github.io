@@ -9,9 +9,9 @@
     {{ $docs := partial "docs/context.html" . }}
     {{ $hasToc := and (or .IsPage .IsSection $docs.project) (.Param "toc") (gt (len .Fragments.Identifiers) 0) }}
     {{ $hasProgress := and .IsPage (eq .Section "posts") }}
-    {{ if and $hasProgress (not $hasToc) }}{{ partial "reading-progress.html" . }}{{ end }}
-    <main class="mt-10{{ if $hasToc }} reading-layout{{ end }}{{ if $docs.project }} docs-layout{{ end }}">
+    <main data-page-version="{{ printf "%s%s" (.Params | jsonify) .Content | sha256 }}" class="mt-10{{ if $hasToc }} reading-layout{{ end }}{{ if $docs.project }} docs-layout{{ end }}">
       {{ partial "loading.html" . }}
+      {{ if and $hasProgress (not $hasToc) }}{{ partial "reading-progress.html" . }}{{ end }}
       {{ if $docs.project }}
         <aside class="docs-sidebar">
           {{ partial "docs/sidebar.html" (dict "page" . "context" $docs) }}
