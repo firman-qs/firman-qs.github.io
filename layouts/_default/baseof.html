@@ -4,6 +4,7 @@
     {{ partial "head.html" . }}
   </head>
   <body id="top"{{ if .IsHome }} class="home-page"{{ end }}>
+    <button class="navigation-toggle" type="button" aria-label="Keep navigation visible" aria-pressed="false" aria-expanded="false" aria-controls="site-navigation" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
     <header class="site-sidebar">{{ partial "header.html" . }}</header>
     {{ partial "notebook-wave.html" . }}
     {{ $docs := partial "docs/context.html" . }}

@@ -64,7 +64,7 @@ class DocumentationTests(unittest.TestCase):
 
     def test_font_stylesheet_changes_get_a_new_url_on_every_page(self):
         def stylesheet(html):
-            return re.search(r'href="([^"]*/css/reading\.min\.[^"]+\.css)"', html).group(1)
+            return re.search(r'href="([^"]*/css/reading-[0-9a-f]+\.min\.[^"]+\.css)"', html).group(1)
 
         old_url = stylesheet(self.html(""))
         css = self.site / "static/css/custom.css"
@@ -90,7 +90,7 @@ class DocumentationTests(unittest.TestCase):
             self.assertRegex(home, rf'{re.escape(asset)}\?v=[0-9a-f]{{12}}')
         projects = self.html("projects")
         self.assertRegex(projects, r'js/docs\.js\?v=[0-9a-f]{12}')
-        self.assertRegex(home, r'/css/reading\.min\.[0-9a-f]+\.css')
+        self.assertRegex(home, r'/css/reading-[0-9a-f]+\.min\.[0-9a-f]+\.css')
         self.assertNotIn('href="/css/custom.css', home)
         # Only the selected family's fonts are preloaded, before CSS is parsed.
         self.assertIn("dataset.typography === 'iwona'", home)

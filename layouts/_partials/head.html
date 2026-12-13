@@ -19,6 +19,7 @@ humanize)) .Site.Title -}} {{- end -}} {{- $description := "" -}} {{- with
 </script>
 <script src="{{ "js/theme.js" | relURL }}?v={{ readFile "static/js/theme.js" | sha256 | truncate 12 "" }}"></script>
 <script src="{{ "js/typography.js" | relURL }}?v={{ readFile "static/js/typography.js" | sha256 | truncate 12 "" }}"></script>
+<script src="{{ "js/navigation.js" | relURL }}?v={{ readFile "static/js/navigation.js" | sha256 | truncate 12 "" }}"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta
     name="theme-color"
@@ -86,10 +87,10 @@ hugo.IsProduction }} {{ template "_internal/google_analytics.html" . }} {{ end
 
 <!-- Preserve the cascade in one content-addressed stylesheet. Relative font
      URLs continue to resolve from /css/, including on nested article routes. -->
-{{ $readingStyles := slice }}
-{{ range slice "custom" "notebook" "tufte" "sidebar" "theme" "motion" "search" "typography" }}
-  {{ $path := printf "css/%s.css" . }}
-  {{ $readingStyles = $readingStyles | append (resources.FromString $path (readFile (printf "static/%s" $path))) }}
+{{ $readingSource := "" }}
+{{ range slice "custom" "notebook" "tufte" "sidebar" "theme" "motion" "search" "typography" "interface" "navigation" }}
+  {{ $readingSource = printf "%s\n%s" $readingSource (readFile (printf "static/css/%s.css" .)) }}
 {{ end }}
-{{ $readingStyle := $readingStyles | resources.Concat "css/reading.css" | minify | fingerprint }}
+{{ $readingName := printf "css/reading-%s.css" (substr (sha256 $readingSource) 0 12) }}
+{{ $readingStyle := resources.FromString $readingName $readingSource | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $readingStyle.RelPermalink }}" />

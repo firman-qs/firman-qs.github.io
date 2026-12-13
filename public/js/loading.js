@@ -128,9 +128,9 @@
     }
     main.replaceWith(next.main);main = next.main;active = next;activeKey = key(url);
     metadata(next);
-    // Restore the position before announcing the new content to scroll tracking.
-    position(url, scroll);
+    // Let responsive navigation close before measuring an anchor's position.
     document.dispatchEvent(new Event('page:changed'));
+    position(url, scroll);
     cache.set(activeKey, next);
     reveal();
   }

@@ -1,0 +1,58 @@
+/* A few softer edges around the controls; the page remains a reading surface. */
+:root {
+  --control-surface: color-mix(in srgb, var(--reading-wash) 72%, var(--paper));
+  --control-border: color-mix(in srgb, var(--reading-rule) 72%, var(--paper));
+}
+.appearance-controls {
+  position: relative;
+  width: fit-content;
+  gap: .3rem;
+  padding: .25rem;
+  border: 1px solid var(--control-border);
+  border-radius: 15px;
+  background: var(--control-surface);
+  box-shadow: 0 1px 2px #00000004;
+}
+.appearance-controls::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: .8rem; bottom: .8rem;
+  width: 1px;
+  background: var(--control-border);
+  pointer-events: none;
+}
+.site-header .appearance-controls :is(.theme-toggle, .font-toggle) {
+  border-radius: 10px;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+.site-header .appearance-controls button:hover {
+  background: var(--paper);
+  color: var(--reading-link);
+}
+.appearance-controls button:focus-visible { outline-offset: 0; }
+.font-picker {
+  border-radius: 15px;
+  border-color: var(--control-border);
+  box-shadow: 0 8px 30px #00000012, 0 1px 4px #00000008;
+}
+.font-option { border-radius: 9px; padding: .6rem; }
+.font-close, .search-close { border-radius: 8px; }
+.font-close:hover, .search-close:hover { background: var(--reading-wash); }
+.site-search { border-radius: 16px; border-color: var(--control-border); }
+.search-input { border-radius: 8px; }
+.search-results a { border-radius: 8px; }
+.project-image { border-radius: 8px; }
+article pre, article .highlight { border-radius: 6px; }
+@media (min-width: 1100px) {
+  .font-picker { bottom: 5.5rem; }
+  .site-header nav a {
+    border-radius: 7px;
+    padding-inline: .5rem;
+    margin-left: -.5rem;
+    transition: background-color 100ms ease;
+  }
+  .site-header nav a:hover { background: var(--control-surface); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .appearance-controls button, .site-header nav a { transition: none; }
+}
