@@ -63,12 +63,19 @@ function initialize() {
         group.inert = !expanded;
       }
     };
+    let positionsDirty = true;
+    let positions = [];
+    const refreshPositions = () => {positionsDirty = true;scheduleUpdate();};
     const updateSection = () => {
+      if (positionsDirty) {
+        positions = sections.map(({heading}) => heading.getBoundingClientRect().top + window.scrollY);
+        positionsDirty = false;
+      }
       if (requestedSection) { selectSection(requestedSection); return; }
       let selected = null;
-      for (const { link, heading } of sections) {
-        if (heading.getBoundingClientRect().top > 48) break;
-        selected = link;
+      for (let i = 0; i < sections.length; i++) {
+        if (positions[i] > window.scrollY + 48) break;
+        selected = sections[i].link;
       }
       // The final section may be too short to reach the top of the viewport.
       if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
@@ -114,16 +121,16 @@ function initialize() {
     window.addEventListener("keydown", event => {
       if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) releaseSection();
     }, {signal});
-    window.addEventListener("resize", scheduleUpdate, {signal});
+    window.addEventListener("resize", refreshPositions, {signal});
     window.addEventListener("hashchange", scheduleUpdate, {signal});
-    window.addEventListener("load", scheduleUpdate, {signal});
-    document.addEventListener("page:ready", scheduleUpdate, {signal});
+    window.addEventListener("load", refreshPositions, {signal});
+    document.addEventListener("page:ready", refreshPositions, {signal});
     signal.addEventListener("abort", () => window.clearTimeout(settleTimer));
     // Typesetting and image decoding can move headings after the initial load.
     if (window.ResizeObserver) {
       const article = document.querySelector(".reading-content");
       if (article) {
-        const observer = new ResizeObserver(scheduleUpdate);observer.observe(article);
+        const observer = new ResizeObserver(refreshPositions);observer.observe(article);
         signal.addEventListener("abort", () => observer.disconnect());
       }
     }

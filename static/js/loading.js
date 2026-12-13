@@ -3,6 +3,8 @@
   let main = document.querySelector('body > main');
   if (!main) return;
   let request = 0, controller, mathLoader;
+  const prefetches = new Map();
+  let prefetching = 0;
   const cache = new window.NotebookPageCache(8, record => {
     if (!record.main.isConnected) window.MathJax?.typesetClear?.([record.main]);
   });
@@ -44,20 +46,24 @@
   }
   async function prepare(next, initial = false) {
     if (next.prepared) return;
-    await mathReady(next);
-    if (next.math) {
+    // Fonts, images, and the equation renderer load together rather than in a waterfall.
+    const math = mathReady(next).then(async () => {
+      if (!next.math) return;
       await window.NotebookTypography?.ensureMath();
-      if (!initial || document.documentElement.dataset.typography === 'iwona') await window.MathJax.typesetPromise([next.main]);
-    }
+      if (!initial || root.dataset.typography === 'iwona') await window.MathJax.typesetPromise([next.main]);
+    });
     const images = [...next.main.querySelectorAll('img')]
-      .filter(image => image.loading !== 'lazy' || image.getBoundingClientRect().top < innerHeight)
+      .filter(image => image.getBoundingClientRect().top < innerHeight && image.getBoundingClientRect().bottom > 0)
       .map(async image => {
+        // Explicitly start visible lazy images in the hidden preparation area.
+        image.loading = 'eager';
         if (!image.complete) await new Promise(resolve => {
-          image.addEventListener('load', resolve, {once: true});image.addEventListener('error', resolve, {once: true});
+          const done = () => {image.removeEventListener('load', done);image.removeEventListener('error', done);resolve();};
+          image.addEventListener('load', done, {once: true});image.addEventListener('error', done, {once: true});
         });
         try {await image.decode?.();} catch (_) {}
       });
-    await Promise.allSettled([document.fonts?.ready, ...images]);
+    await Promise.all([math, document.fonts?.ready, ...images]);
     next.prepared = true;
   }
   function reveal() {
@@ -92,8 +98,8 @@
       else link.removeAttribute('aria-current');
     }
   }
-  async function fetchPage(url, signal) {
-    const response = await fetch(url.pathname + url.search, {signal, cache: 'no-cache'});
+  async function fetchPage(url, signal, revalidate = false) {
+    const response = await fetch(url.pathname + url.search, {signal, cache: revalidate ? 'no-cache' : 'default'});
     if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) throw Error('Not a page');
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
     const next = record(page);
@@ -105,15 +111,47 @@
   }
   async function show(next, url, token, scroll) {
     if (token !== request) return;
-    root.classList.remove('page-fetching');
-    if (!next.prepared) root.classList.add('page-preparing');
+    if (!next.prepared) {
+      // A connected, invisible canvas gives MathJax the final reading width.
+      // The current article and navigation remain visible until the swap.
+      const stage = document.createElement('div');
+      stage.className = `navigation-stage ${next.bodyClass}`;
+      stage.inert = true;stage.setAttribute('aria-hidden', 'true');
+      stage.style.width = `${main.getBoundingClientRect().width}px`;
+      stage.append(next.main);document.body.append(stage);
+      try {await ready(next);}
+      finally {stage.remove();}
+      if (token !== request) {
+        window.MathJax?.typesetClear?.([next.main]);
+        return;
+      }
+    }
     main.replaceWith(next.main);main = next.main;active = next;activeKey = key(url);
     metadata(next);
+    // Restore the position before announcing the new content to scroll tracking.
+    position(url, scroll);
     document.dispatchEvent(new Event('page:changed'));
-    if (!next.prepared) {main.setAttribute('aria-busy', 'true');await ready(next);}
-    if (token !== request) return;
     cache.set(activeKey, next);
-    reveal();position(url, scroll);
+    reveal();
+  }
+  function eligibleLink(event) {
+    const link = event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || !/(?:\/|\.html)$/.test(url.pathname) || (key(url) === activeKey && key(url) === key(new URL(location.href)))) return;
+    return url;
+  }
+  function prefetch(event) {
+    const connection = navigator.connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '')) return;
+    const url = eligibleLink(event);
+    if (!url || cache.get(key(url)) || prefetches.has(key(url)) || prefetching >= 2) return;
+    // Fetch HTML only, on pointer/keyboard intent; never scan every link or
+    // typeset speculative articles. Bound memory and allow failed fetches to retry.
+    prefetching++;
+    const promise = fetchPage(url).catch(() => {prefetches.delete(key(url));return null;}).finally(() => {prefetching--;});
+    prefetches.set(key(url), promise);
+    if (prefetches.size > 4) prefetches.delete(prefetches.keys().next().value);
   }
   async function navigate(url, push = true, scroll) {
     const token = ++request;
@@ -128,7 +166,7 @@
       await show(cached, url, token, scroll);
       // Display the prepared DOM immediately; revalidate without re-typesetting
       // unchanged content. A new build or changed article is never pinned forever.
-      fetchPage(url, controller.signal).then(async fresh => {
+      fetchPage(url, controller.signal, true).then(async fresh => {
         if (token === request && fresh.version !== cached.version) await show(fresh, url, token, [scrollX, scrollY]);
       }).catch(error => {
         if (token === request && error.reload) location.assign(url.href);
@@ -136,29 +174,36 @@
       return;
     }
     root.classList.add('page-fetching');
-    try {await show(await fetchPage(url, controller.signal), url, token, scroll);}
+    try {
+      const pending = prefetches.get(key(url));prefetches.delete(key(url));
+      const next = (pending && await pending) || await fetchPage(url, controller.signal);
+      await show(next, url, token, scroll);
+    }
     catch (error) {if (token === request && error.name !== 'AbortError') location.assign(url.href);}
   }
   main.setAttribute('aria-busy', 'true');
   const initial = active, initialKey = activeKey;
   ready(initial, true).then(() => {
     cache.set(initialKey, initial);
-    if (request !== 0) return;
+    if (active !== initial) return;
     reveal();if (location.hash) position(new URL(location.href));
   });
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[href]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
-        link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-    const url = new URL(link.href);
-    if (url.origin !== location.origin || !/(?:\/|\.html)$/.test(url.pathname) || key(url) === activeKey) return;
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const url = eligibleLink(event);
+    if (!url) return;
     event.preventDefault();navigate(url);
   });
   window.addEventListener('popstate', event => {
     const url = new URL(location.href);
-    if (key(url) === activeKey) position(url, event.state?.notebookScroll);
-    else navigate(url, false, event.state?.notebookScroll);
+    if (key(url) === activeKey) {
+      ++request;controller?.abort();
+      root.classList.remove('page-fetching');
+      position(url, event.state?.notebookScroll);
+    } else navigate(url, false, event.state?.notebookScroll);
   });
+  document.addEventListener('pointerover', prefetch, {passive: true});
+  document.addEventListener('focusin', prefetch);
   history.scrollRestoration = 'manual';
   document.addEventListener('typography:changing', () => cache.retain(activeKey));
   document.addEventListener('typography:changed', () => {

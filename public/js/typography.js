@@ -32,14 +32,14 @@
     if (!output) {
       // Font data and metrics must change together; CSS font replacement alone
       // would position fractions, accents, and large operators incorrectly.
-      mj.config.loader.paths[base] = `https://cdn.jsdelivr.net/npm/@mathjax/${base}-font@4`;
+      mj.config.loader.paths[base] = `https://cdn.jsdelivr.net/npm/@mathjax/${base}-font@4.1.3`;
       await mj.loader.load(`[${base}]/${jax}`);
       const fontData = Object.values(mj._.output.fonts[base][`${jax}_ts`])[0];
       const options = {...mj.config[jax], fontData, dynamicPrefix: `[${base}]/${jax}/dynamic`};
-      if (jax === 'chtml') options.fontURL = `https://cdn.jsdelivr.net/npm/@mathjax/${base}-font@4/chtml/woff2`;
+      if (jax === 'chtml') options.fontURL = `https://cdn.jsdelivr.net/npm/@mathjax/${base}-font@4.1.3/chtml/woff2`;
       const Constructor = doc.outputJax.constructor;
       if (style === 'iwona') {
-        mj.config.loader.paths['mathjax-euler-extension'] = 'https://cdn.jsdelivr.net/npm/@mathjax/mathjax-euler-font-extension@4';
+        mj.config.loader.paths['mathjax-euler-extension'] = 'https://cdn.jsdelivr.net/npm/@mathjax/mathjax-euler-font-extension@4.1.3';
         // Install into the new font class before constructing its instance.
         // Applying it to an existing instance gives dynamic ranges the wrong
         // prefix in MathJax 4.1 (e.g. Euler Greek requested from the base font).
@@ -53,7 +53,11 @@
     }
     doc.outputJax = output;mj.startup.output = output;
     if (doc.menu?.jax) doc.menu.jax[renderer] = output;
-    await doc.rerenderPromise(mj._.core.MathItem.STATE.METRICS);
+    // A saved font can be selected before the first typeset pass. Rerendering
+    // an uncompiled document skips compilation and leaves MathItem roots null.
+    if (doc.math && [...doc.math].some(math => math.root)) {
+      await doc.rerenderPromise(mj._.core.MathItem.STATE.METRICS);
+    }
   }
   async function ensureMath() {
     const mj = window.MathJax;
@@ -89,7 +93,8 @@
       document.dispatchEvent(new Event('typography:changed'));
       document.getElementById('font-picker')?.close();
       if (status) status.textContent = '';
-    } catch (_) {
+    } catch (error) {
+      console.error('Typography change failed:', error);
       root.dataset.typography = previous;
       // Keep the last working output available if a font download fails.
       const mj = window.MathJax;

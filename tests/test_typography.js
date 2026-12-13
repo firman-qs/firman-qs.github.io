@@ -13,7 +13,7 @@ function page(saved, math=false, blocked=false){
     setAdaptor(){}
   }
   const original=new Output();let renders=0;
-  const doc={outputJax:original,adaptor:{},menu:{jax:{CHTML:original}},rerenderPromise:async()=>{renders++;}};
+  const doc={math:[{root:{}}],outputJax:original,adaptor:{},menu:{jax:{CHTML:original}},rerenderPromise:async()=>{renders++;}};
   const mj={startup:{promise:Promise.resolve(),document:doc,output:original},config:{output:{},chtml:{},loader:{paths:{}}},
     _:{output:{fonts:{'mathjax-modern':{chtml_ts:{EulerFont}},'mathjax-newcm':{chtml_ts:{DefaultFont}}}},core:{MathItem:{STATE:{METRICS:110}}}},
     loader:{load:async path=>{
@@ -63,4 +63,14 @@ test('saved Euler selection initializes the correct renderer when math loads lat
   const p=page('iwona',true);await p.api.ensureMath();
   assert.equal(p.doc.outputJax.font.constructor.NAME,'MathJaxModern');
   const requests=p.loads.length;await p.api.ensureMath();assert.equal(p.loads.length,requests);
+});
+
+
+test('saved Euler is installed without rerendering uncompiled math',async()=>{
+  const p=page('iwona',true);p.doc.math=[];
+  await p.api.ensureMath();
+  assert.equal(p.doc.outputJax.font.constructor.NAME,'MathJaxModern');
+  assert.equal(p.renders(),0);
+  p.doc.math=[{root:{}}];
+  await p.api.select('current');assert.equal(p.renders(),1);
 });

@@ -240,12 +240,16 @@
     const instrument = document.querySelector('.reading-instrument');
     if (instrument) {
       instrument.hidden = false;
-      let scheduled = false;
+      let scheduled = false, geometryDirty = true, top = 0, length = 1;
+      const article = document.querySelector('.reading-content');
+      function refreshGeometry() {geometryDirty = true;schedule();}
       function update() {
         if (signal.aborted) return;
-        const article = document.querySelector('.reading-content');
-        const top = article.getBoundingClientRect().top + window.scrollY;
-        const length = Math.max(1, article.offsetHeight - window.innerHeight);
+        if (geometryDirty) {
+          top = article.getBoundingClientRect().top + window.scrollY;
+          length = Math.max(1, article.offsetHeight - window.innerHeight);
+          geometryDirty = false;
+        }
         const progress = Math.max(0, Math.min(1, (window.scrollY - top) / length));
         instrument.style.setProperty('--progress', progress * 100);
         instrument.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
@@ -254,10 +258,14 @@
       }
       function schedule() { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } }
       window.addEventListener('scroll', schedule, { passive: true, signal });
-      window.addEventListener('resize', schedule, {signal});
-      window.addEventListener('load', schedule, {signal});
-      document.addEventListener('page:ready', schedule, {signal});
-      document.fonts?.ready.then(schedule);
+      window.addEventListener('resize', refreshGeometry, {signal});
+      window.addEventListener('load', refreshGeometry, {signal});
+      document.addEventListener('page:ready', refreshGeometry, {signal});
+      document.fonts?.ready.then(refreshGeometry);
+      if (window.ResizeObserver) {
+        const observer = new ResizeObserver(refreshGeometry);observer.observe(article);
+        signal.addEventListener('abort', () => observer.disconnect());
+      }
       update();
     }
   }

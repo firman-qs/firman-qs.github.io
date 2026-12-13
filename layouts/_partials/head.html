@@ -38,8 +38,18 @@ humanize)) .Site.Title -}} {{- end -}} {{- $description := "" -}} {{- with
 
 <link rel="canonical" href="{{ .Permalink }}" />
 {{ partial "favicon.html" . }}
-<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/eb-garamond/roman.woff2" | relURL }}" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/eb-garamond/italic.woff2" | relURL }}" crossorigin />
+<script>
+  (() => {
+    const fonts = document.documentElement.dataset.typography === 'iwona'
+      ? [{{ "fonts/iwona/regular.woff2" | relURL }}, {{ "fonts/iwona/italic.woff2" | relURL }}]
+      : [{{ "fonts/eb-garamond/roman.woff2" | relURL }}, {{ "fonts/eb-garamond/italic.woff2" | relURL }}];
+    for (const href of fonts) {
+      const link = document.createElement('link');
+      link.rel = 'preload';link.as = 'font';link.type = 'font/woff2';link.crossOrigin = 'anonymous';link.href = href;
+      document.head.append(link);
+    }
+  })();
+</script>
 {{ $style := resources.Get "css/dist/main.css" |
 minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
@@ -74,20 +84,12 @@ hugo.IsProduction }} {{ template "_internal/google_analytics.html" . }} {{ end
 <!-- Add katex if math enabled -->
 {{ if and (or .IsPage .Params.math) (.Param "math") }} {{ partialCached "math.html" . }} {{ end }}
 
-<!--custom themes-->
-<link
-    rel="stylesheet"
-    href="{{ "css/custom.css" | relURL }}?v={{ readFile "static/css/custom.css" | sha256 | truncate 12 "" }}"
-/>
-
-<link rel="stylesheet" href="{{ "css/notebook.css" | relURL }}?v={{ readFile "static/css/notebook.css" | sha256 | truncate 12 "" }}" />
-
-<link rel="stylesheet" href="{{ "css/tufte.css" | relURL }}?v={{ readFile "static/css/tufte.css" | sha256 | truncate 12 "" }}" />
-
-<link rel="stylesheet" href="{{ "css/sidebar.css" | relURL }}?v={{ readFile "static/css/sidebar.css" | sha256 | truncate 12 "" }}" />
-
-<link rel="stylesheet" href="{{ "css/theme.css" | relURL }}?v={{ readFile "static/css/theme.css" | sha256 | truncate 12 "" }}" />
-<link rel="stylesheet" href="{{ "css/motion.css" | relURL }}?v={{ readFile "static/css/motion.css" | sha256 | truncate 12 "" }}" />
-<link rel="stylesheet" href="{{ "css/search.css" | relURL }}?v={{ readFile "static/css/search.css" | sha256 | truncate 12 "" }}" />
-
-<link rel="stylesheet" href="{{ "css/typography.css" | relURL }}?v={{ readFile "static/css/typography.css" | sha256 | truncate 12 "" }}" />
+<!-- Preserve the cascade in one content-addressed stylesheet. Relative font
+     URLs continue to resolve from /css/, including on nested article routes. -->
+{{ $readingStyles := slice }}
+{{ range slice "custom" "notebook" "tufte" "sidebar" "theme" "motion" "search" "typography" }}
+  {{ $path := printf "css/%s.css" . }}
+  {{ $readingStyles = $readingStyles | append (resources.FromString $path (readFile (printf "static/%s" $path))) }}
+{{ end }}
+{{ $readingStyle := $readingStyles | resources.Concat "css/reading.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $readingStyle.RelPermalink }}" />

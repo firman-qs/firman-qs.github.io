@@ -14,7 +14,7 @@
     }
   }
   function loadIndex() {
-    if (!indexPromise) indexPromise = fetch(dialog.dataset.index, {cache: 'no-cache'})
+    if (!indexPromise) indexPromise = fetch(dialog.dataset.index, {cache: 'default'})
       .then(response => {if (!response.ok) throw Error('Search unavailable'); return response.json();})
       .then(window.NotebookSearch.prepare).catch(error => {indexPromise = null; throw error;});
     return indexPromise;
@@ -54,7 +54,7 @@
     loadIndex().catch(() => {});
     update();
   }
-  document.addEventListener('page:changed', () => {indexPromise = null;dialog.close();});
+  document.addEventListener('page:changed', () => {dialog.close();});
   opener.hidden = false;
   opener.addEventListener('click', open);
   input.addEventListener('input', update);
