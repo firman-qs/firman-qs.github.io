@@ -1,0 +1,26 @@
+<details class="appearance dropdown" data-appearance hidden>
+  <summary title="{{ T "appearance" }}">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5 0 0 0 0 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>{{ T "appearance" }}</span>
+  </summary>
+  <form class="menu-popup appearance-options">
+    <strong>{{ T "appearance" }}</strong>
+    <fieldset>
+      <legend>{{ T "textSize" }}</legend>
+      <label><input type="radio" name="text" value="small">{{ T "textSmall" }}</label>
+      <label><input type="radio" name="text" value="standard" checked>{{ T "textStandard" }}</label>
+      <label><input type="radio" name="text" value="large">{{ T "textLarge" }}</label>
+    </fieldset>
+    <fieldset>
+      <legend>{{ T "width" }}</legend>
+      <label><input type="radio" name="width" value="standard" checked>{{ T "textStandard" }}</label>
+      <label><input type="radio" name="width" value="wide">{{ T "widthWide" }}</label>
+    </fieldset>
+    <fieldset>
+      <legend>{{ T "theme" }}</legend>
+      <label><input type="radio" name="theme" value="auto" checked>{{ T "automatic" }}</label>
+      <label><input type="radio" name="theme" value="light">{{ T "light" }}</label>
+      <label><input type="radio" name="theme" value="dark">{{ T "dark" }}</label>
+    </fieldset>
+  </form>
+</details>

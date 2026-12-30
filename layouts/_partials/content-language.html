@@ -1,0 +1,8 @@
+{{- $language := .Language.Lang -}}
+{{- with .File -}}
+  {{- $filename := replace .Filename "\\" "/" -}}
+  {{- with findRESubmatch "(?:^|/)content/(en|id)/" $filename 1 -}}
+    {{- $language = index (index . 0) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- return $language -}}

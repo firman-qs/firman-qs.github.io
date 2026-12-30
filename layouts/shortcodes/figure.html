@@ -1,7 +1,7 @@
-<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
-  {{- with .Get "link" }}<a href="{{ . }}"{{ with $.Get "target" }} target="{{ . }}"{{ end }}{{ with $.Get "rel" }} rel="{{ . }}"{{ end }}>{{ end -}}
-  {{ partial "responsive-image.html" (dict "src" (.Get "src") "alt" (.Get "alt" | default (.Get "caption" | default "")) "widths" (slice 480 800 1200) "sizes" "(max-width: 767px) calc(100vw - 2.6rem), 640px" "loading" (.Get "loading" | default "lazy") "width" (.Get "width") "height" (.Get "height")) }}
-  {{- if .Get "link" }}</a>{{ end -}}
+{{- $display := .Get "display" -}}
+{{- $class := .Get "class" | default "" -}}
+<figure{{ if or $class $display }} class="{{ if $display }}article-figure{{ end }}{{ if and $class $display }} {{ end }}{{ $class }}"{{ end }}{{ with $display }} style="--figure-size: {{ int . }}em"{{ end }}>
+  {{ partial "article-figure-media.html" (dict "src" (.Get "src") "alt" (.Get "alt" | default (.Get "caption" | default "")) "link" (.Get "link") "target" (.Get "target") "rel" (.Get "rel") "display" $display "widths" (slice 480 800 1200) "sizes" "(max-width: 767px) calc(100vw - 2.6rem), 640px" "loading" (.Get "loading" | default "lazy") "width" (.Get "width") "height" (.Get "height")) }}
   {{- if or (.Get "title") (.Get "caption") (.Get "attr") -}}
     <figcaption>
       {{- with .Get "title" }}<h4>{{ . }}</h4>{{ end -}}

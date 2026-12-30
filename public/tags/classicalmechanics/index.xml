@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Classicalmechanics on Firman Q. S.</title><link>https://firman-qs.github.io/tags/classicalmechanics/</link><description>Recent content in Classicalmechanics on Firman Q. S.</description><generator>Hugo</generator><language>en</language><lastBuildDate>Mon, 11 Dec 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://firman-qs.github.io/tags/classicalmechanics/index.xml" rel="self" type="application/rss+xml"/><item><title>Euler–Lagrange Equation</title><link>https://firman-qs.github.io/posts/euler-lagrange-equation/</link><pubDate>Mon, 11 Dec 2023 00:00:00 +0000</pubDate><guid>https://firman-qs.github.io/posts/euler-lagrange-equation/</guid><description>&lt;h2 id="the-functional-and-its-endpoints" tabindex="-1"&gt;The functional and its endpoints &lt;a class="heading-link" href="#the-functional-and-its-endpoints" aria-label="The functional and its endpoints"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Start with a functional $S$ defined by the integral&lt;/p&gt;
+$$
+S = \int_{x_1}^{x_2} f(y(x), y'(x), x)\,\mathrm{d}x.
+\tag{1}
+$$&lt;p&gt;The unknown curve $y(x)$ connects $(x_1,y_1)$ and $(x_2,y_2)$, so&lt;/p&gt;
+$$
+y(x_1)=y_1,\qquad y(x_2)=y_2.
+\tag{2}
+$$&lt;p&gt;Among the curves that satisfy (2), we seek one for which $S$ is stationary. The function $f$ has three arguments, but once we choose a curve, the integrand depends only on $x$.&lt;/p&gt;</description></item></channel></rss>

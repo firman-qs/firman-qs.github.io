@@ -1,0 +1,7 @@
+<footer class="site-footer">
+  <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+  <div>
+    <a href="https://github.com/firman-qs">GitHub</a>
+    {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">{{ T "rss" }}</a>{{ end }}
+  </div>
+</footer>

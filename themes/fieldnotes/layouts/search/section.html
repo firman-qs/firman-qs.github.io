@@ -1,0 +1,14 @@
+{{ define "main" }}
+  {{ partial "fieldnotes/heading.html" . }}
+  <p>{{ T "searchIntro" }}</p>
+  {{ partial "fieldnotes/search-form.html" (dict "page" . "id" "page-query") }}
+  {{ $index := .Site.Home.OutputFormats.Get "json" }}
+  <div class="search-results" data-search-results data-index="{{ $index.RelPermalink }}" data-loading="{{ T "searchLoading" }}" data-empty="{{ T "noResults" }}" data-failed="{{ T "searchFailed" }}">
+    <p role="status"></p>
+    <ul class="post-list"></ul>
+  </div>
+  <p>{{ with .Site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">{{ T "searchBrowse" }}</a>{{ end }}</p>
+  {{ $engine := resources.FromString "fieldnotes/search-engine.js" (readFile "static/js/search-engine.js") }}
+  {{ $script := slice $engine (resources.Get "fieldnotes/search.js") | resources.Concat "fieldnotes/find.js" | minify | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{ end }}

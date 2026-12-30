@@ -1,0 +1,7 @@
+{{- $entries := slice -}}
+{{- range .Site.RegularPages -}}
+    {{- if and (not .Draft) (eq (len (where .Ancestors "Draft" true)) 0) -}}
+      {{- $entries = $entries | append (dict "title" .Title "url" .RelPermalink "lang" (partial "content-language.html" .) "description" .Description) -}}
+    {{- end -}}
+{{- end -}}
+{{- $entries | jsonify -}}

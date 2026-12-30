@@ -1,4 +1,5 @@
-<figure class="tufte-wide">
-  <a href="{{ .Get "src" | relURL }}">{{ partial "responsive-image.html" (dict "src" (.Get "src") "alt" (.Get "alt" | default "") "widths" (slice 640 960 1400) "sizes" "(max-width: 1099px) calc(100vw - 2.6rem), 928px" "loading" (.Get "loading" | default "lazy") "width" (.Get "width") "height" (.Get "height")) }}</a>
+{{- $display := .Get "display" -}}
+<figure class="tufte-wide{{ if $display }} article-figure{{ end }}"{{ with $display }} style="--figure-size: {{ int . }}em"{{ end }}>
+  {{ partial "article-figure-media.html" (dict "src" (.Get "src") "alt" (.Get "alt" | default "") "link" (.Get "link" | default (.Get "src" | relURL)) "display" $display "widths" (slice 640 960 1400) "sizes" "(max-width: 1099px) calc(100vw - 2.6rem), 928px" "loading" (.Get "loading" | default "lazy") "width" (.Get "width") "height" (.Get "height")) }}
   <figcaption>{{ with .Get "title" }}<strong>{{ . }}</strong> {{ end }}{{ .Get "caption" | markdownify }}{{ with .Get "attribution" }} <a href="{{ $.Get "source" }}">{{ . }}</a>{{ end }}</figcaption>
 </figure>

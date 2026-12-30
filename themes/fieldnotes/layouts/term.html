@@ -1,0 +1,7 @@
+{{ define "main" }}
+  {{ partial "fieldnotes/heading.html" . }}
+  <div class="prose">{{ .Content }}</div>
+  {{ $pages := .RegularPages.ByDate.Reverse }}
+  {{ if eq .Type "series" }}{{ $pages = .RegularPages.ByDate }}{{ end }}
+  {{ partial "fieldnotes/post-list.html" $pages }}
+{{ end }}

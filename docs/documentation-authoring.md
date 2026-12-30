@@ -1,6 +1,6 @@
 # Writing project documentation
 
-Documentation lives in `content/projects/<project>/<version>/`. Hugo automatically
+Documentation lives in `content/en/projects/<project>/<version>/`. Hugo automatically
 uses the documentation layout for this section; no `layout` or `type` setting is
 needed. The site's existing project and publication links remain at `/projects/`.
 Documentation is kept out of the homepage's post list.
@@ -23,7 +23,7 @@ for production deployment.
 Use this structure (Hugo's directory is singular `content`, not `contents`):
 
 ```text
-content/projects/my-project/
+content/en/projects/my-project/
 ├── _index.md
 └── v1/
     ├── _index.md

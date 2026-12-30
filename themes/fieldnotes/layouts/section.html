@@ -1,0 +1,23 @@
+{{ define "main" }}
+  {{ $docs := partial "docs/context.html" . }}
+  {{ if $docs.project }}
+    {{ partial "fieldnotes/article.html" . }}
+  {{ else if eq .Section "posts" }}
+    {{ partial "fieldnotes/heading.html" . }}
+    {{ range (partial "writing.html" .).GroupByDate "2006" }}
+      <section class="year-group">
+        <h2>{{ .Key }}</h2>
+        {{ partial "fieldnotes/post-list.html" .Pages }}
+      </section>
+    {{ end }}
+  {{ else }}
+    {{ partial "fieldnotes/heading.html" . }}
+    <div class="prose" lang="{{ partial "content-language.html" . }}">{{ .Content }}</div>
+    {{ with .Pages }}
+      <section class="year-group">
+        <h2>{{ if eq $.Section "projects" }}Project documentation{{ else }}{{ T "explore" }}{{ end }}</h2>
+        {{ partial "docs/cards.html" $ }}
+      </section>
+    {{ end }}
+  {{ end }}
+{{ end }}

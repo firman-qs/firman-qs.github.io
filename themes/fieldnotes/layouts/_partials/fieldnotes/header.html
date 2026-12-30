@@ -1,0 +1,58 @@
+{{ $site := .Site }}
+{{ $primary := index site.Sites 0 }}
+<header class="site-header">
+  <div class="masthead">
+    <div class="site-identity">
+      <details class="site-menu dropdown">
+        <summary class="icon-button" aria-label="{{ T "mainMenu" }}" title="{{ T "mainMenu" }}">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </summary>
+        <div class="menu-popup">
+          <nav aria-label="{{ T "siteNav" }}">
+            <strong>{{ T "mainMenu" }}</strong>
+            <a href="{{ $site.Home.RelPermalink }}">{{ T "home" }}</a>
+            {{ $items := slice (dict "key" "writing" "path" "/posts") (dict "key" "topics" "path" "/tags") (dict "key" "series" "path" "/series") (dict "key" "projects" "path" "/projects") (dict "key" "CV" "path" "/cv") }}
+            {{ range $items }}
+              {{ $label := .key }}
+              {{ $fallback := $primary.GetPage .path }}
+              {{ $page := $site.GetPage .path | default $fallback }}
+              {{ if and (eq $label "series") $page (not $page.Pages) }}{{ $page = $fallback }}{{ end }}
+              {{ with $page }}
+                <a href="{{ .RelPermalink }}"{{ if ne .Language.Lang $.Language.Lang }} hreflang="{{ .Language.Lang }}"{{ end }}{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ if eq $label "CV" }}CV{{ else }}{{ T $label }}{{ end }}</a>
+              {{ end }}
+            {{ end }}
+          </nav>
+          <div class="saved-menu" hidden data-saved-menu><strong>{{ T "saved" }}</strong><ul></ul></div>
+        </div>
+      </details>
+      <a href="{{ $site.Home.RelPermalink }}" class="wordmark">
+        <span>{{ $site.Title }}</span><small>{{ $site.Home.Title }}</small>
+      </a>
+    </div>
+    {{ with $site.GetPage "/search" }}
+      <div class="masthead-search" data-suggest-index="{{ ($site.Home.OutputFormats.Get "suggestions").RelPermalink }}" data-search-for="{{ T "searchFor" }}">
+        {{ partial "fieldnotes/search-form.html" (dict "page" . "id" "site-query") }}
+        <ul class="search-suggestions" id="search-suggestions" hidden></ul>
+      </div>
+    {{ end }}
+    <div class="header-actions">
+      {{ with $site.GetPage "/projects" }}<a class="header-projects" href="{{ .RelPermalink }}">{{ T "projectsPublications" }}</a>{{ end }}
+      {{ with $site.Params.repository }}<a class="header-github" href="{{ . }}">GitHub</a>{{ end }}
+      <nav class="site-languages" aria-label="{{ T "languageNav" }}">
+        {{ range site.Sites }}
+          {{ $language := .Language }}
+          {{ $target := .Home }}
+          {{ range $.AllTranslations }}
+            {{ if eq .Language.Lang $language.Lang }}{{ $target = . }}{{ end }}
+          {{ end }}
+          {{ if eq $language.Lang $.Language.Lang }}
+            <span lang="{{ $language.Lang }}" aria-current="true" aria-label="{{ $language.LanguageName }}">{{ upper $language.Lang }}</span>
+          {{ else }}
+            <a href="{{ $target.RelPermalink }}" lang="{{ $language.Lang }}" hreflang="{{ $language.Lang }}" aria-label="{{ if and $target.IsHome (not $.IsHome) }}{{ $target.Title }} ({{ $language.LanguageName }}){{ else }}{{ $language.LanguageName }}{{ end }}">{{ upper $language.Lang }}</a>
+          {{ end }}
+        {{ end }}
+      </nav>
+      {{ partial "fieldnotes/appearance.html" . }}
+    </div>
+  </div>
+</header>

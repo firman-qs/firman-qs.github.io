@@ -1,0 +1,13 @@
+<ul class="post-list">
+  {{ range . }}
+    {{ $lang := partial "content-language.html" . }}
+    <li>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_medium" .Date }}</time>
+      <div>
+        <a href="{{ .RelPermalink }}" lang="{{ $lang }}" hreflang="{{ .Language.Lang }}">{{ .LinkTitle }}</a>
+        <span class="language-code" title="{{ if eq $lang "id" }}Bahasa Indonesia{{ else }}English{{ end }}">{{ upper $lang }}</span>
+        {{ with .Description }}<p lang="{{ $lang }}">{{ . }}</p>{{ end }}
+      </div>
+    </li>
+  {{ end }}
+</ul>

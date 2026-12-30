@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Python on Firman Q. S.</title><link>https://firman-qs.github.io/tags/python/</link><description>Recent content in Python on Firman Q. S.</description><generator>Hugo</generator><language>en</language><lastBuildDate>Mon, 11 Dec 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://firman-qs.github.io/tags/python/index.xml" rel="self" type="application/rss+xml"/><item><title>Plotting Fresnel Equation</title><link>https://firman-qs.github.io/posts/fresnel-plot-py/</link><pubDate>Mon, 11 Dec 2023 00:00:00 +0000</pubDate><guid>https://firman-qs.github.io/posts/fresnel-plot-py/</guid><description>&lt;h2 id="introduction-simple-equation-derivation" tabindex="-1"&gt;Introduction: Simple Equation Derivation &lt;a class="heading-link" href="#introduction-simple-equation-derivation" aria-label="Introduction: Simple Equation Derivation"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;We start with Fresnel Equations&lt;/p&gt;
+$$
+\tilde{E}_{0_R}
+= \left(\frac{\alpha-\beta}{\alpha+\beta}\right)\tilde{E}_{0_I}, ~~~~~~ \tilde{E}_{0_T}
+= \left(\frac{2}{\alpha + \beta}\right) \tilde{E}_{0_I}. \tag{1}
+$$&lt;p&gt;where&lt;/p&gt;
+$$
+\alpha\equiv \frac{\cos\theta_T}{\cos\theta_I}, \tag{2}
+$$&lt;p&gt;and&lt;/p&gt;
+$$
+\beta \equiv \frac{\mu_1 v_1}{\mu_2 v_2} = \frac{\mu_1 n_2}{\mu_2 n_1}. \tag{3}
+$$&lt;p&gt;If we assume the special case where $\mu_1 \cong \mu_2 \cong \mu_0$ then&lt;/p&gt;
+$$
+\beta \cong \frac{n_2}{n_1}. \tag{4}
+$$&lt;p&gt;Based on Snell&amp;rsquo;s law we know that&lt;/p&gt;
+$$
+\sin\theta_T = \frac{n_1}{n_2} \sin\theta_I. \tag{5}
+$$&lt;p&gt;Using identity $\cos^2\theta_T+\sin^2\theta_T = 1$ then the previous $ \alpha $ equation (2) becomes&lt;/p&gt;</description></item></channel></rss>

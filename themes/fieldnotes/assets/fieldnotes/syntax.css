@@ -1,0 +1,58 @@
+/* Modus Operandi and Vivendi Chroma palettes, generated with Hugo. */
+.bg { color: light-dark(#000, #fff); background-color: light-dark(#fff, #000); }
+.chroma { color: light-dark(#000, #fff); background-color: light-dark(#fff, #000); }
+.chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+.chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+.chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+.chroma .hl { background-color: light-dark(#e5e5e5, #191919); }
+.chroma .lnt { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em; color: #7f7f7f; }
+.chroma .ln { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em; color: #7f7f7f; }
+.chroma .line { display: flex; }
+.chroma .k { color: light-dark(#5317ac, #b6a0ff); }
+.chroma .kc { color: light-dark(#0000c0, #00bcff); }
+.chroma .kd { color: light-dark(#5317ac, #b6a0ff); }
+.chroma .kn { color: light-dark(#5317ac, #b6a0ff); }
+.chroma .kp { color: light-dark(#5317ac, #b6a0ff); }
+.chroma .kr { color: light-dark(#5317ac, #b6a0ff); }
+.chroma .kt { color: light-dark(#005a5f, #6ae4b9); }
+.chroma .nb { color: light-dark(#8f0075, #f78fe7); }
+.chroma .bp { color: light-dark(#8f0075, #f78fe7); }
+.chroma .nv { color: light-dark(#00538b, #00d3d0); }
+.chroma .vc { color: light-dark(#00538b, #00d3d0); }
+.chroma .vg { color: light-dark(#00538b, #00d3d0); }
+.chroma .vi { color: light-dark(#00538b, #00d3d0); }
+.chroma .vm { color: light-dark(#00538b, #00d3d0); }
+.chroma .nf { color: light-dark(#721045, #feacd0); }
+.chroma .fm { color: light-dark(#721045, #feacd0); }
+.chroma .l { color: light-dark(#0000c0, #00bcff); }
+.chroma .ld { color: light-dark(#0000c0, #00bcff); }
+.chroma .s { color: light-dark(#2544bb, #79a8ff); }
+.chroma .sa { color: light-dark(#2544bb, #79a8ff); }
+.chroma .sb { color: light-dark(#2544bb, #79a8ff); }
+.chroma .sc { color: light-dark(#2544bb, #79a8ff); }
+.chroma .dl { color: light-dark(#2544bb, #79a8ff); }
+.chroma .sd { color: light-dark(#2544bb, #79a8ff); }
+.chroma .s2 { color: light-dark(#2544bb, #79a8ff); }
+.chroma .se { color: light-dark(#2544bb, #79a8ff); }
+.chroma .sh { color: light-dark(#2544bb, #79a8ff); }
+.chroma .si { color: light-dark(#2544bb, #79a8ff); }
+.chroma .sx { color: light-dark(#2544bb, #79a8ff); }
+.chroma .sr { color: light-dark(#2544bb, #79a8ff); }
+.chroma .s1 { color: light-dark(#2544bb, #79a8ff); }
+.chroma .ss { color: light-dark(#2544bb, #79a8ff); }
+.chroma .m { color: light-dark(#0000c0, #00bcff); }
+.chroma .mb { color: light-dark(#0000c0, #00bcff); }
+.chroma .mf { color: light-dark(#0000c0, #00bcff); }
+.chroma .mh { color: light-dark(#0000c0, #00bcff); }
+.chroma .mi { color: light-dark(#0000c0, #00bcff); }
+.chroma .il { color: light-dark(#0000c0, #00bcff); }
+.chroma .mo { color: light-dark(#0000c0, #00bcff); }
+.chroma .o { color: light-dark(#00538b, #00d3d0); }
+.chroma .ow { color: light-dark(#00538b, #00d3d0); }
+.chroma .c { color: light-dark(#505050, #a8a8a8); }
+.chroma .ch { color: light-dark(#505050, #a8a8a8); }
+.chroma .cm { color: light-dark(#505050, #a8a8a8); }
+.chroma .c1 { color: light-dark(#505050, #a8a8a8); }
+.chroma .cs { color: light-dark(#505050, #a8a8a8); }
+.chroma .cp { color: light-dark(#505050, #a8a8a8); }
+.chroma .cpf { color: light-dark(#505050, #a8a8a8); }

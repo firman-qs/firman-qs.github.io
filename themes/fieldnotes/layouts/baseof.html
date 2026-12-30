@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ .Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}{{ if .IsHome }} · {{ .Title }}{{ end }}</title>
+  {{ with .Description | default .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+  {{ $original := . }}
+  {{ $translations := partial "fieldnotes/real-translations.html" . }}
+  {{ $contentLanguage := partial "content-language.html" . }}
+  {{ range $translations }}
+    {{ if eq .Language.Lang $contentLanguage }}{{ $original = . }}{{ end }}
+  {{ end }}
+  <link rel="canonical" href="{{ $original.Permalink }}">
+  {{ if gt (len $translations) 1 }}{{ range $translations }}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{ end }}{{ end }}
+  {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Title }}">{{ end }}
+  {{ template "_internal/opengraph.html" . }}
+  <script>
+    document.documentElement.classList.add("has-js");
+    try {
+      document.documentElement.toggleAttribute("data-contents-unpinned", localStorage.getItem("fieldnotes.contentsPinned") === "false");
+      const preferences = JSON.parse(localStorage.getItem("fieldnotes.appearance")) || {};
+      for (const key of ["theme", "text", "width"]) {
+        if (typeof preferences[key] === "string") document.documentElement.dataset[key] = preferences[key];
+      }
+    } catch {}
+  </script>
+  {{ $styles := slice (resources.Get "fieldnotes/site.css") (resources.Get "fieldnotes/syntax.css") }}
+  {{ $css := $styles | resources.Concat "fieldnotes/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ if .Params.math }}{{ partial "fieldnotes/math.html" . }}{{ end }}
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">{{ T "skip" }}</a>
+  {{ partial "fieldnotes/header.html" . }}
+  <main id="main" class="site-main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "fieldnotes/footer.html" . }}
+  {{ $interface := resources.Get "fieldnotes/interface.js" | minify | fingerprint }}
+  <script defer src="{{ $interface.RelPermalink }}" integrity="{{ $interface.Data.Integrity }}"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<div class="article-tabs">
+  <div class="article-tab-start"><span class="selected-tab">{{ T "article" }}</span></div>
+  <div class="article-tab-end">
+    <span class="selected-tab">{{ T "read" }}</span>
+    <div class="article-tools" data-article-tools hidden>
+      <button type="button" data-copy-link data-copied="{{ T "copied" }}">{{ T "permalink" }}</button>
+      <button type="button" data-print>{{ T "print" }}</button>
+      <input class="permalink" type="url" aria-label="{{ T "permalink" }}" value="{{ .Permalink }}" data-permalink readonly hidden>
+      <span role="status" class="tool-status"></span>
+    </div>
+    {{ if .IsPage }}
+      <button type="button" class="icon-button bookmark" data-bookmark data-url="{{ .RelPermalink }}" data-title="{{ .Title }}" data-save="{{ T "bookmark" }}" data-remove="{{ T "unbookmark" }}" aria-label="{{ T "bookmark" }}" title="{{ T "bookmark" }}" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    {{ end }}
+  </div>
+</div>

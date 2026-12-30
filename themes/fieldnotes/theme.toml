@@ -1,0 +1,3 @@
+name = "Fieldnotes"
+description = "A lightweight Hugo theme for linked, multilingual writing."
+min_version = "0.154.5"

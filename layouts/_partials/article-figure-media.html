@@ -1,0 +1,26 @@
+{{- $src := .src -}}
+{{- $url := $src -}}
+{{- if not (or (hasPrefix $url "http") (hasPrefix $url "//")) -}}
+  {{- $url = $url | relURL -}}
+{{- end -}}
+{{- $link := .link -}}
+{{- if .display }}{{ $link = $link | default $url }}{{ end -}}
+{{- $sizes := .sizes -}}
+{{- $widths := .widths -}}
+{{- with .display -}}
+  {{- $sizes = printf "%dem" (int .) -}}
+  {{- $widths = slice 480 720 960 1280 1600 1920 -}}
+  <div class="figure-viewer"><div class="figure-media" data-figure-scroll>
+{{- end -}}
+{{- if $link }}<a href="{{ $link }}"{{ with .target }} target="{{ . }}"{{ end }}{{ with .rel }} rel="{{ . }}"{{ end }}>{{ end -}}
+{{- partial "responsive-image.html" (dict "src" $src "alt" .alt "widths" $widths "sizes" $sizes "loading" .loading "width" .width "height" .height) -}}
+{{- if $link }}</a>{{ end -}}
+{{- if .display -}}
+  </div>
+  {{- with T "openFigure" }}
+    <a class="figure-expand" href="{{ $link }}" aria-label="{{ . }}" title="{{ . }}">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>
+  {{- end -}}
+  </div>
+{{- end -}}

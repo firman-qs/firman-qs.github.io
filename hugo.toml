@@ -1,67 +1,92 @@
 baseURL = 'https://firman-qs.github.io/'
-locale = 'en-us'
-title = "Firman Q. S."
-theme = "hugo-modus"
-copyright = "&copy; 2026"
+title = 'Firman Q. S.'
+theme = 'fieldnotes'
+defaultContentLanguage = 'en'
+
+[languages.en]
+languageName = 'English'
+locale = 'en-US'
+weight = 1
+[languages.en.params]
+description = 'Notes on physics, learning, and scientific computing by Firman Q. S..'
+
+[languages.id]
+languageName = 'Bahasa Indonesia'
+locale = 'id-ID'
+weight = 2
+[languages.id.params]
+description = 'Catatan Firman Q. S. tentang fisika, pembelajaran, dan komputasi ilmiah.'
 
 [outputs]
-home = ["HTML", "RSS", "JSON"]
+home = ['HTML', 'RSS', 'JSON', 'Suggestions']
 
-[caches]
-  [caches.images]
-    dir = ':cacheDir/images'
+[caches.images]
+dir = ':cacheDir/images'
 
-[module]
-  [[module.mounts]]
-    source = 'archetypes'
-    target = 'archetypes'
-  [[module.mounts]]
-    source = 'content'
-    target = 'content'
-  [[module.mounts]]
-    source = 'layouts'
-    target = 'layouts'
-  [[module.mounts]]
-    source = 'static'
-    target = 'static'
-  [[module.mounts]]
-    source = 'static/images'
-    target = 'assets/images'
+[[module.mounts]]
+source = 'content/en'
+target = 'content'
+lang = 'en'
+[[module.mounts]]
+source = 'content/id'
+target = 'content'
+lang = 'id'
+[[module.mounts]]
+source = 'content/id'
+target = 'content'
+lang = 'en'
+[[module.mounts]]
+source = 'content/en'
+target = 'content'
+lang = 'id'
+[[module.mounts]]
+source = 'assets'
+target = 'assets'
+[[module.mounts]]
+source = 'static'
+target = 'static'
+excludeFiles = ['css/**', 'fonts/**', 'js/**']
+[[module.mounts]]
+source = 'static/images'
+target = 'assets/images'
 
 [params]
-mainSections = ["posts"]
-description = "A student in physics education, doing side quests in geophysics, writing code, and pretending I understand any of it. I rarely enjoy books without equations."
-math = true
-toc = true
+mainSections = ['posts']
+authorName = 'Firman Q. S.'
+repository = 'https://github.com/firman-qs/firman-qs.github.io'
 
 [taxonomies]
-series = "series"
+tag = 'tags'
+category = 'categories'
+series = 'series'
 
-[markup]
+[related]
+threshold = 35
+includeNewer = true
+[[related.indices]]
+name = 'series'
+weight = 100
+[[related.indices]]
+name = 'tags'
+weight = 50
+
 [markup.tableOfContents]
 startLevel = 1
 endLevel = 6
 ordered = false
+
 [markup.highlight]
 noClasses = false
-[markup.goldmark]
-[markup.goldmark.extensions]
+
 [markup.goldmark.extensions.passthrough]
 enable = true
+
 [markup.goldmark.extensions.passthrough.delimiters]
 block = [['\[', '\]'], ['$$', '$$']]
-inline = [['\(', '\)'], ['$', '$'] ]
+inline = [['\(', '\)'], ['$', '$']]
 
-[menus]
-[[menus.main]]
-name = "Projects & Publications"
-pageRef = "/projects"
-weight = 10
-[[menus.main]]
-name = "CV"
-pageRef = "/cv"
-weight = 15
-[[menus.main]]
-name = "GitHub"
-url = "https://github.com/firman-qs"
-weight = 20
+[outputFormats.Suggestions]
+mediaType = 'application/json'
+baseName = 'suggestions'
+isPlainText = true
+notAlternative = true

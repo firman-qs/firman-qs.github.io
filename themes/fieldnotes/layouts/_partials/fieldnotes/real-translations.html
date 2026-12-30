@@ -1,0 +1,7 @@
+{{ $pages := slice }}
+{{ range .AllTranslations }}
+  {{ if eq .Language.Lang (partial "content-language.html" .) }}
+    {{ $pages = $pages | append . }}
+  {{ end }}
+{{ end }}
+{{ return $pages }}

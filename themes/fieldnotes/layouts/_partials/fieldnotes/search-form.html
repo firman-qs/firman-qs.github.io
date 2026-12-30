@@ -1,0 +1,5 @@
+<form class="search-form" action="{{ .page.RelPermalink }}" method="get" role="search" aria-label="{{ T "searchLabel" }}">
+  <label class="visually-hidden" for="{{ .id }}">{{ T "searchPlaceholder" }}</label>
+  <input type="search" id="{{ .id }}" name="q" placeholder="{{ T "searchPlaceholder" }}" maxlength="160" required{{ if eq .id "page-query" }} data-search-query{{ end }}>
+  <button type="submit">{{ T "search" }}</button>
+</form>

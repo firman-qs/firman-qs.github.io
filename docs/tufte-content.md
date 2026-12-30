@@ -34,7 +34,7 @@ The contents panel now sits to the right of the full article/annotation canvas, 
 
 ## Project gallery
 
-Projects live in `content/projects/_index.md`, inside a `project-grid` shortcode. Each `project-entry` supports an optional image:
+Projects live in `content/en/projects/_index.md`, inside a `project-grid` shortcode. Each `project-entry` supports an optional image:
 
 ```text
 {{< project-entry title="My project" kind="Software" url="https://example.com" image="/images/my-project.png" image_alt="A preview of my project" fit="contain" >}}

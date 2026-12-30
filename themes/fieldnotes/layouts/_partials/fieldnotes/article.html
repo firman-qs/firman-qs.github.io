@@ -1,0 +1,124 @@
+{{ $docs := partial "docs/context.html" . }}
+{{ $hasContents := and (ne .Params.toc false) (gt (len .Fragments.Identifiers) 0) }}
+{{ $related := first 5 (.Site.RegularPages.Related .) }}
+{{ $series := .GetTerms "series" }}
+{{ $tags := .GetTerms "tags" }}
+{{ $language := partial "content-language.html" . }}
+{{ $translations := partial "fieldnotes/real-translations.html" . }}
+<div class="article-layout">
+  <header class="article-header">
+    {{ if $docs.project }}
+    <nav class="breadcrumbs" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="{{ .Site.Home.RelPermalink }}">{{ T "home" }}</a></li>
+        {{ range .Ancestors.Reverse }}
+          {{ if not .IsHome }}<li><a href="{{ .RelPermalink }}">{{ if eq .Path "/posts" }}{{ T "writing" }}{{ else }}{{ .LinkTitle }}{{ end }}</a></li>{{ end }}
+        {{ end }}
+      </ol>
+    </nav>
+    {{ end }}
+    <div class="article-title-row">
+      {{ if and $hasContents (not $docs.project) }}
+        <button class="title-contents icon-button" type="button" data-title-contents aria-label="{{ T "contents" }}" title="{{ T "contents" }}" aria-controls="article-contents" aria-expanded="false" hidden>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="4" r="1"/><circle cx="2" cy="10" r="1"/><circle cx="2" cy="16" r="1"/></svg>
+        </button>
+      {{ end }}
+      <h1 id="article-title" lang="{{ $language }}">{{ .Title }}</h1>
+      {{ if gt (len $translations) 1 }}
+        <details class="article-translations dropdown">
+          <summary aria-label="{{ T "languageVersion" }}">
+            <span aria-hidden="true">文</span> {{ T "languages" (dict "Count" (len $translations)) }} <span aria-hidden="true">⌄</span>
+          </summary>
+          <nav class="menu-popup" aria-label="{{ T "languageVersion" }}">
+            {{ range $translations }}
+              {{ if eq .Language.Lang $.Language.Lang }}
+                <span lang="{{ .Language.Lang }}" aria-current="page">{{ .Language.LanguageName }}</span>
+              {{ else }}
+                <a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">{{ .Language.LanguageName }}</a>
+              {{ end }}
+            {{ end }}
+          </nav>
+        </details>
+      {{ end }}
+    </div>
+    {{ partial "fieldnotes/article-actions.html" . }}
+    <div class="byline">
+      <span>{{ T "from" }} <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></span>
+      {{ if and (eq .Section "posts") (not .Date.IsZero) }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_long" .Date }}</time>{{ end }}
+      {{ if ne $language .Language.Lang }}
+        {{ range site.Sites }}
+          {{ if eq .Language.Lang $language }}<span class="original-language">{{ T "articleLanguage" }} <span lang="{{ $language }}">{{ .Language.LanguageName }}</span></span>{{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+    {{ if .Draft }}<p class="draft-message">{{ T "draft" }}</p>{{ end }}
+  </header>
+  {{ if or $docs.project $hasContents }}
+    <aside class="article-rail" id="article-contents-rail">
+      {{ if $docs.project }}{{ partial "docs/sidebar.html" (dict "page" . "context" $docs) }}{{ end }}
+      {{ if $hasContents }}
+        <nav class="contents" id="article-contents" data-contents aria-label="{{ T "contents" }}">
+          <div class="contents-heading">
+            <strong>{{ T "contents" }}</strong>
+            {{ if not $docs.project }}
+              <button type="button" class="contents-hide" data-hide-contents hidden>{{ T "hideContents" }}</button>
+              <button type="button" class="contents-move" data-pin-contents hidden>{{ T "moveContents" }}</button>
+            {{ end }}
+          </div>
+          <a class="contents-top" href="#top">{{ T "top" }}</a>
+          {{ .TableOfContents }}
+        </nav>
+      {{ end }}
+    </aside>
+  {{ end }}
+  <article class="article-body prose" aria-labelledby="article-title" lang="{{ $language }}">
+    {{ with .Params.subtitle | default (cond (and .IsPage (eq .Section "posts")) "" .Description) }}<p class="article-deck">{{ . }}</p>{{ end }}
+    {{ if $series }}
+      <aside class="article-infobox" aria-label="{{ T "series" }}">
+        {{ range $series }}
+          <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+          <ol>
+            {{ range .RegularPages.ByDate }}
+              <li>{{ if eq .RelPermalink $.RelPermalink }}<span aria-current="page">{{ .LinkTitle }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</li>
+            {{ end }}
+          </ol>
+        {{ end }}
+      </aside>
+    {{ end }}
+    {{ .Content }}
+    {{ if and $docs.project .IsSection .Pages }}
+      <section class="docs-directory">
+        <h2>{{ if $docs.version }}In this section{{ else }}Versions{{ end }}</h2>
+        {{ partial "docs/cards.html" . }}
+      </section>
+    {{ end }}
+    {{ if and .IsPage $docs.version }}
+      {{ $page := . }}
+      {{ $pages := partial "docs/order.html" $docs.version }}
+      <nav lang="{{ .Language.Lang }}" class="docs-pager" aria-label="Documentation pages">
+        {{ range $index, $entry := $pages }}
+          {{ if eq $entry.RelPermalink $page.RelPermalink }}
+            {{ if gt $index 0 }}
+              {{ with index $pages (sub $index 1) }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>{{ end }}
+            {{ end }}
+            {{ if lt (add $index 1) (len $pages) }}
+              {{ with index $pages (add $index 1) }}<a rel="next" href="{{ .RelPermalink }}">{{ .LinkTitle }} →</a>{{ end }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      </nav>
+    {{ end }}
+    {{ if and $related (not $series) }}
+      <section class="article-related" lang="{{ .Language.Lang }}">
+        <h2>{{ T "related" }}</h2>
+        <ul>{{ range $related }}<li><a href="{{ .RelPermalink }}" lang="{{ partial "content-language.html" . }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+      </section>
+    {{ end }}
+    {{ if $tags }}
+      <nav lang="{{ .Language.Lang }}" class="article-categories" aria-label="{{ T "categories" }}">
+        <a class="category-label" href="{{ (.Site.GetPage "/tags").RelPermalink }}">{{ T "categories" }}</a>
+        <ul>{{ range $tags }}<li><a href="{{ .RelPermalink }}" lang="{{ partial "content-language.html" . }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+      </nav>
+    {{ end }}
+  </article>
+</div>

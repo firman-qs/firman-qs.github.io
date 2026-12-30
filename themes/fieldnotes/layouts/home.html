@@ -1,0 +1,53 @@
+{{ define "main" }}
+  <header class="home-intro">
+    <h1>{{ .Title }}</h1>
+    <div>{{ .Content }}</div>
+  </header>
+  <div class="home-grid">
+    <div class="home-writing">
+      {{ with .Params.featured }}
+        {{ $featured := . }}
+        {{ $featuredSite := $.Site }}
+        {{ with .language }}
+          {{ $language := . }}
+          {{ range site.Sites }}
+            {{ if eq .Language.Lang $language }}{{ $featuredSite = . }}{{ end }}
+          {{ end }}
+        {{ end }}
+        {{ with $featuredSite.GetPage .page }}
+          {{ $language := partial "content-language.html" . }}
+          <section class="featured" aria-labelledby="featured-title">
+            <div class="section-label">{{ T "featured" }}</div>
+            {{ with $featured.image }}
+              <figure class="featured-figure">
+                {{ partial "responsive-image.html" (dict "src" . "alt" $featured.alt "width" $featured.width "height" $featured.height "widths" (slice 360 600) "sizes" "(max-width: 560px) 85vw, 260px" "loading" "eager") }}
+              </figure>
+            {{ end }}
+            <h2 id="featured-title" lang="{{ $language }}"><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .Title }}</a></h2>
+            <p lang="{{ $language }}">{{ .Description }}</p>
+            {{ with $.Site.GetPage $featured.page }}
+              {{ range first 2 (.GetTerms "tags") }}<a class="topic-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+            {{ end }}
+          </section>
+        {{ end }}
+      {{ end }}
+      <section class="recent">
+        <div class="section-heading">
+          <h2>{{ T "recent" }}</h2>
+          {{ with .Site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">{{ T "allWriting" }} <span aria-hidden="true">→</span></a>{{ end }}
+        </div>
+        {{ partial "fieldnotes/post-list.html" (first 15 (partial "writing.html" .)) }}
+      </section>
+    </div>
+    {{ with .Site.GetPage "/tags" }}
+      <section class="directory-panel home-topics" aria-labelledby="home-topics">
+        <h2 id="home-topics"><a href="{{ .RelPermalink }}">{{ T "homeTopics" }}</a></h2>
+        <ul class="directory-list">
+          {{ range .Data.Terms.ByCount }}
+            <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span>{{ .Count }}</span></li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </div>
+{{ end }}

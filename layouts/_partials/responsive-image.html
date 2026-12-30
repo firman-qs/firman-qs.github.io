@@ -36,5 +36,12 @@
   {{- if and $src (not (hasPrefix $src "http")) (not (hasPrefix $src "//")) -}}
     {{- $url = $src | relURL -}}
   {{- end -}}
+  {{- if and $res (eq $res.MediaType.SubType "svg") (not (and $fallbackWidth $fallbackHeight)) -}}
+    {{- with findRESubmatch `viewBox\s*=\s*["'][^"']*?[ ,]+([0-9.]+)[ ,]+([0-9.]+)["']` $res.Content 1 -}}
+      {{- $dimensions := index . 0 -}}
+      {{- $fallbackWidth = int (math.Round (float (index $dimensions 1))) -}}
+      {{- $fallbackHeight = int (math.Round (float (index $dimensions 2))) -}}
+    {{- end -}}
+  {{- end -}}
   <img{{ with $class }} class="{{ . }}"{{ end }} src="{{ $url }}" alt="{{ $alt }}"{{ with $fallbackWidth }} width="{{ . }}"{{ end }}{{ with $fallbackHeight }} height="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async"{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }} />
 {{- end -}}
