@@ -186,7 +186,6 @@
       const toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.className = 'contents-expand';
-      toggle.textContent = '›';
       toggle.setAttribute('aria-label', link.textContent.trim());
       toggle.setAttribute('aria-expanded', 'false');
       sublist.hidden = true;

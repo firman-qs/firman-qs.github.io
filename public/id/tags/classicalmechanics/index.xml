@@ -1,12 +1,19 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Classicalmechanics on Firman Q. S.</title><link>https://firman-qs.github.io/id/tags/classicalmechanics/</link><description>Recent content in Classicalmechanics on Firman Q. S.</description><generator>Hugo</generator><language>id</language><lastBuildDate>Mon, 11 Dec 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://firman-qs.github.io/id/tags/classicalmechanics/index.xml" rel="self" type="application/rss+xml"/><item><title>Persamaan Euler–Lagrange</title><link>https://firman-qs.github.io/posts/euler-lagrange/</link><pubDate>Mon, 11 Dec 2023 00:00:00 +0000</pubDate><guid>https://firman-qs.github.io/posts/euler-lagrange/</guid><description>&lt;h2 id="fungsional-dan-titik-ujung" tabindex="-1"&gt;Fungsional dan titik ujung &lt;a class="heading-link" href="#fungsional-dan-titik-ujung" aria-label="Fungsional dan titik ujung"&gt;#&lt;/a&gt;&lt;/h2&gt;
-&lt;p&gt;Kita akan memulai dengan $S$ sebagai fungsional yang didefinisikan oleh integral dari fungsi $f[...]$&lt;/p&gt;
-$$
-S = \int_{x_1}^{x_2} \mathrm{d}x~f[y(x), y'(x), x] \tag{1}
-$$&lt;p&gt;di mana $y(x)$ adalah kurva yang belum diketahui, yang menghubungkan ($x_1, y_1$) dan ($x_2, y_2$), sehingga&lt;/p&gt;
-$$
-y(x_1) = y_1 ~~~\text{and}~~~ y(x_2) = y_2\tag{2}
-$$&lt;p&gt;Di antara semua kemungkinan kurva yang memenuhi Persamaan (2), kita harus
-mencari satu kurva yang meminimumkan (atau memaksimumkan, atau setidaknya
-stasionar) integral $S$. Perhatikan bahwa fungsi $f[...]$ pada Persamaan
-(1) adalah fungsi dari tiga variabel (argumen pertama dan kedua mengikuti fungsi $y$ dan turunannya). Namun, karena integral mengikuti lintasan $y=y(x)$, integrand
-$f[y(x),y'(x), x]$ adalah fungsi dari satu variabel $x$.&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Classicalmechanics on Firman Q. S.</title>
+    <link>http://localhost:1313/id/tags/classicalmechanics/</link>
+    <description>Recent content in Classicalmechanics on Firman Q. S.</description>
+    <generator>Hugo</generator>
+    <language>id</language>
+    <lastBuildDate>Mon, 11 Dec 2023 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/id/tags/classicalmechanics/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Persamaan Euler–Lagrange</title>
+      <link>http://localhost:1313/posts/euler-lagrange/</link>
+      <pubDate>Mon, 11 Dec 2023 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/euler-lagrange/</guid>
+      <description>&lt;h2 id=&#34;fungsional-dan-titik-ujung&#34; tabindex=&#34;-1&#34;&gt;Fungsional dan titik ujung&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#fungsional-dan-titik-ujung&#34; aria-label=&#34;Tautan ke bagian Fungsional dan titik ujung&#34;&gt;&#xA;    &lt;svg viewBox=&#34;0 0 20 20&#34; width=&#34;1em&#34; height=&#34;1em&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;1.7&#34; stroke-linecap=&#34;round&#34; aria-hidden=&#34;true&#34;&gt;&#xA;      &lt;path d=&#34;M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6&#34;/&gt;&#xA;    &lt;/svg&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Kita akan memulai dengan $S$ sebagai fungsional yang didefinisikan oleh integral dari fungsi $f[...]$&lt;/p&gt;&#xA;$$&#xA;S = \int_{x_1}^{x_2} \mathrm{d}x~f[y(x), y&#39;(x), x] \tag{1}&#xA;$$&lt;p&gt;di mana $y(x)$ adalah kurva yang belum diketahui, yang menghubungkan ($x_1, y_1$) dan ($x_2, y_2$), sehingga&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

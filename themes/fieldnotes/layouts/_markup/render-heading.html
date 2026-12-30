@@ -1,1 +1,7 @@
-<h{{ .Level }} id="{{ .Anchor | safeURL }}" tabindex="-1">{{ .Text | safeHTML }} <a class="heading-link" href="#{{ .Anchor | safeURL }}" aria-label="{{ .PlainText }}">#</a></h{{ .Level }}>
+<h{{ .Level }} id="{{ .Anchor | safeURL }}" tabindex="-1">{{ .Text | safeHTML }}
+  <a class="heading-link" href="#{{ .Anchor | safeURL }}" aria-label="{{ T "sectionLink" (dict "Title" .PlainText) }}">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h{{ .Level }}>

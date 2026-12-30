@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}{{ if .IsHome }} · {{ .Title }}{{ end }}</title>
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
   {{ with .Description | default .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
   {{ $original := . }}
   {{ $translations := partial "fieldnotes/real-translations.html" . }}

@@ -1,3 +1,19 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Electrostatics on Firman Q. S.</title><link>https://firman-qs.github.io/id/tags/electrostatics/</link><description>Recent content in Electrostatics on Firman Q. S.</description><generator>Hugo</generator><language>id</language><lastBuildDate>Mon, 26 Oct 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://firman-qs.github.io/id/tags/electrostatics/index.xml" rel="self" type="application/rss+xml"/><item><title>Understanding Griffiths' First Four Chapters Through Only One Beautiful Question</title><link>https://firman-qs.github.io/id/posts/griffiths-electrostatics-questions/</link><pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate><guid>https://firman-qs.github.io/id/posts/griffiths-electrostatics-questions/</guid><description>&lt;p&gt;We can understand the first four chapters of Griffiths&amp;rsquo; &lt;em&gt;Introduction to Electrodynamics&lt;/em&gt; through this one powerful question.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;This post is translated from my worked notes in Bahasa Indonesia, so the original figures retain their Indonesian labels: “lapisan” means “layer”, “atas” means “top”, and “bawah” means “bottom”. The decimal comma in $1{,}5$ means $1.5$.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;When I say “plates”, I mean the two capacitor plates, which carry charges $+\sigma$ and $-\sigma$; “layers” means the two dielectric materials between the plates.&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Electrostatics on Firman Q. S.</title>
+    <link>http://localhost:1313/id/tags/electrostatics/</link>
+    <description>Recent content in Electrostatics on Firman Q. S.</description>
+    <generator>Hugo</generator>
+    <language>id</language>
+    <lastBuildDate>Mon, 26 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/id/tags/electrostatics/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Understanding Griffiths&#39; First Four Chapters Through Only One Beautiful Question</title>
+      <link>http://localhost:1313/id/posts/griffiths-electrostatics-questions/</link>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/id/posts/griffiths-electrostatics-questions/</guid>
+      <description>&lt;p&gt;We can understand the first four chapters of Griffiths&amp;rsquo; &lt;em&gt;Introduction to Electrodynamics&lt;/em&gt; through this one powerful question.&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;This post is translated from my worked notes in Bahasa Indonesia, so the original figures retain their Indonesian labels: “lapisan” means “layer”, “atas” means “top”, and “bawah” means “bottom”. The decimal comma in $1{,}5$ means $1.5$.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;When I say “plates”, I mean the two capacitor plates, which carry charges $+\sigma$ and $-\sigma$; “layers” means the two dielectric materials between the plates.&lt;/em&gt;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

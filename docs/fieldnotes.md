@@ -8,14 +8,7 @@ hugo server
 hugo --minify --panicOnWarning --destination /tmp/fieldnotes-build
 ```
 
-The GitHub Pages workflow builds Fieldnotes with Hugo Extended. The previous
-Modus theme, its submodule, and the site-specific overrides are available for
-local preview. Initialize the submodule if it is missing in your checkout.
-
-```sh
-git submodule update --init themes/hugo-modus
-hugo server --config legacy/modus/hugo.toml
-```
+The GitHub Pages workflow builds Fieldnotes with Hugo Extended.
 
 ## Publishing in English and Indonesian
 
@@ -51,7 +44,9 @@ English translation. Fallback copies use the original article's canonical URL.
   of 40 times the article font size. Size it so its labels read about as
   large as the prose. The image can scroll within its frame on narrow
   screens, and it links to the original.
-  See [content shortcodes](tufte-content.md) for their Markdown syntax.
+  Use `figure` or `widefigure` with `src`, `alt`, and `caption`.
+- To add a sidenote, put `{{< marginnote >}}Note text.{{< /marginnote >}}`
+  directly after the sentence it annotates.
 
 ## Reading controls
 

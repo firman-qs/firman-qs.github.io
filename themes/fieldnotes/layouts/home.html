@@ -26,7 +26,11 @@
             <h2 id="featured-title" lang="{{ $language }}"><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .Title }}</a></h2>
             <p lang="{{ $language }}">{{ .Description }}</p>
             {{ with $.Site.GetPage $featured.page }}
-              {{ range first 2 (.GetTerms "tags") }}<a class="topic-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+              {{ with first 2 (.GetTerms "tags") }}
+                <ul class="featured-topics">
+                  {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+                </ul>
+              {{ end }}
             {{ end }}
           </section>
         {{ end }}
@@ -34,7 +38,7 @@
       <section class="recent">
         <div class="section-heading">
           <h2>{{ T "recent" }}</h2>
-          {{ with .Site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">{{ T "allWriting" }} <span aria-hidden="true">→</span></a>{{ end }}
+          {{ with .Site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">{{ T "allWriting" }}</a>{{ end }}
         </div>
         {{ partial "fieldnotes/post-list.html" (first 15 (partial "writing.html" .)) }}
       </section>

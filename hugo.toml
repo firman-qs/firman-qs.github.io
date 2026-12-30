@@ -45,7 +45,6 @@ target = 'assets'
 [[module.mounts]]
 source = 'static'
 target = 'static'
-excludeFiles = ['css/**', 'fonts/**', 'js/**']
 [[module.mounts]]
 source = 'static/images'
 target = 'assets/images'

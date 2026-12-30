@@ -1,234 +1,763 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Why I Love Julia · Firman Q. S.</title><meta name=description content="A personal look at Julia's mathematical expressiveness, multiple dispatch, numerical performance, and composability, with comparisons to Python and MATLAB."><link rel=canonical href=https://firman-qs.github.io/posts/why-i-love-julia/><meta property="og:url" content="https://firman-qs.github.io/posts/why-i-love-julia/"><meta property="og:site_name" content="Firman Q. S."><meta property="og:title" content="Why I Love Julia"><meta property="og:description" content="A personal look at Julia's mathematical expressiveness, multiple dispatch, numerical performance, and composability, with comparisons to Python and MATLAB."><meta property="og:locale" content="en"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-12-13T14:21:00+07:00"><meta property="article:modified_time" content="2026-12-13T14:21:00+07:00"><meta property="article:tag" content="Julia"><meta property="article:tag" content="Programming"><meta property="article:tag" content="Scientific Computing"><meta property="article:tag" content="Numerical Methods"><script>document.documentElement.classList.add("has-js");try{document.documentElement.toggleAttribute("data-contents-unpinned",localStorage.getItem("fieldnotes.contentsPinned")==="false");const e=JSON.parse(localStorage.getItem("fieldnotes.appearance"))||{};for(const t of["theme","text","width"])typeof e[t]=="string"&&(document.documentElement.dataset[t]=e[t])}catch{}</script><link rel=stylesheet href=/fieldnotes/site.min.b5c4d022efc41da123f29c59997f7bda28b680ff09ee373008dad851adddd6bd.css integrity="sha256-tcTQIu/EHaEj8pxZmX972ii2gP8J7jcwCNrYUa3d1r0="><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"],["$$","$$"]]},output:{displayAlign:"left",displayIndent:"1.5em"},loader:{load:["ui/safe"]}}</script><script async id=MathJax-script src=https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js></script></head><body id=top><a class=skip-link href=#main>Skip to content</a><header class=site-header><div class=masthead><div class=site-identity><details class="site-menu dropdown"><summary class=icon-button aria-label="Main menu" title="Main menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div class=menu-popup><nav aria-label="Site navigation"><strong>Main menu</strong>
-<a href=/>Home</a>
-<a href=/posts/>Writing</a>
-<a href=/tags/>Topics</a>
-<a href=/series/>Series</a>
-<a href=/projects/>Projects</a>
-<a href=/cv/>CV</a></nav><div class=saved-menu hidden data-saved-menu><strong>Saved articles</strong><ul></ul></div></div></details><a href=/ class=wordmark><span>Firman Q. S.</span><small>Pengarden</small></a></div><div class=masthead-search data-suggest-index=/suggestions.json data-search-for="Search for"><form class=search-form action=/search/ method=get role=search aria-label="Search this site"><label class=visually-hidden for=site-query>Search the notes</label>
-<input type=search id=site-query name=q placeholder="Search the notes" maxlength=160 required>
-<button type=submit>Search</button></form><ul class=search-suggestions id=search-suggestions hidden></ul></div><div class=header-actions><a class=header-projects href=/projects/>Projects & Publications</a>
-<a class=header-github href=https://github.com/firman-qs/firman-qs.github.io>GitHub</a><nav class=site-languages aria-label="Site languages"><span lang=en aria-current=true aria-label=English>EN</span>
-<a href=/id/posts/why-i-love-julia/ lang=id hreflang=id aria-label="Bahasa Indonesia">ID</a></nav><details class="appearance dropdown" data-appearance hidden><summary title=Appearance><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5.0 000 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span>Appearance</span></summary><form class="menu-popup appearance-options"><strong>Appearance</strong><fieldset><legend>Text</legend><label><input type=radio name=text value=small>Small</label>
-<label><input type=radio name=text value=standard checked>Standard</label>
-<label><input type=radio name=text value=large>Large</label></fieldset><fieldset><legend>Width</legend><label><input type=radio name=width value=standard checked>Standard</label>
-<label><input type=radio name=width value=wide>Wide</label></fieldset><fieldset><legend>Color</legend><label><input type=radio name=theme value=auto checked>Automatic</label>
-<label><input type=radio name=theme value=light>Light</label>
-<label><input type=radio name=theme value=dark>Dark</label></fieldset></form></details></div></div></header><main id=main class=site-main><div class=article-layout><header class=article-header><div class=article-title-row><button class="title-contents icon-button" type=button data-title-contents aria-label=Contents title=Contents aria-controls=article-contents aria-expanded=false hidden>
-<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="4" r="1"/><circle cx="2" cy="10" r="1"/><circle cx="2" cy="16" r="1"/></svg></button><h1 id=article-title lang=en>Why I Love Julia</h1></div><div class=article-tabs><div class=article-tab-start><span class=selected-tab>Article</span></div><div class=article-tab-end><span class=selected-tab>Read</span><div class=article-tools data-article-tools hidden><button type=button data-copy-link data-copied="Link copied">Permanent link</button>
-<button type=button data-print>Print</button>
-<input class=permalink type=url aria-label="Permanent link" value=https://firman-qs.github.io/posts/why-i-love-julia/ data-permalink readonly hidden>
-<span role=status class=tool-status></span></div><button type=button class="icon-button bookmark" data-bookmark data-url=/posts/why-i-love-julia/ data-title="Why I Love Julia" data-save="Save article" data-remove="Remove saved article" aria-label="Save article" title="Save article" aria-pressed=false hidden>
-<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div><div class=byline><span>From <a href=/>Firman Q. S.</a></span>
-<time datetime=2026-12-13>December 13, 2026</time></div></header><aside class=article-rail id=article-contents-rail><nav class=contents id=article-contents data-contents aria-label=Contents><div class=contents-heading><strong>Contents</strong>
-<button type=button class=contents-hide data-hide-contents hidden>hide</button>
-<button type=button class=contents-move data-pin-contents hidden>move to sidebar</button></div><a class=contents-top href=#top>(Top)</a><nav id=TableOfContents><ul><li><ul><li><a href=#the-two-language-problem>The two-language problem</a></li><li><a href=#mathematics-looks-like-mathematics>Mathematics looks like mathematics</a><ul><li><a href=#julia-is-particularly-nice-on-presentation-slides>Julia is particularly nice on presentation slides</a></li></ul></li><li><a href=#not-having-to-be-afraid-of-for-loops>Not having to be afraid of for loops</a></li><li><a href=#the-little-dot-that-does-quite-a-lot>The little dot that does quite a lot</a></li><li><a href=#a-bit-of-functional-programming>A bit of functional programming</a></li><li><a href=#multiple-dispatch-the-part-i-find-most-interesting>Multiple dispatch: the part I find most interesting</a></li><li><a href=#what-if-a-number-is-more-than-a-floating-point-number>What if a number is more than a floating-point number?</a><ul><li><a href=#numbers-with-physical-units-and-uncertainties>Numbers with physical units and uncertainties</a></li><li><a href=#differentiation-without-rewriting-the-objective-function>Differentiation without rewriting the objective function</a></li></ul></li><li><a href=#composability-matters-more-than-the-number-of-packages>Composability matters more than the number of packages</a></li><li><a href=#a-language-that-lets-me-inspect-the-computation>A language that lets me inspect the computation</a></li><li><a href=#reproducibility-is-part-of-the-workflow>Reproducibility is part of the workflow</a></li><li><a href=#things-i-do-not-love-about-julia>Things I do not love about Julia</a></li><li><a href=#why-julia-then>Why Julia, then?</a></li><li><a href=#further-reading>Further reading</a></li></ul></li></ul></nav></nav></aside><article class="article-body prose" aria-labelledby=article-title lang=en><p>For most of the computational problems I encounter in physics, I do not need to build a particularly complex piece of software. I need to evaluate a mathematical model, solve a system of equations, analyze experimental data, or implement a numerical method. For applications with more demanding systems-level performance requirements, or when building a larger general-purpose application, I would usually prefer C++ or Rust. This is not because Julia is incapable of high-performance computing; it is a matter of what I want from a language for a particular kind of work. Here, I am more interested in the sort of scientific computing for which one would typically reach for Python or MATLAB.</p><p>One of the things I appreciate about a programming language for scientific computing is how little it gets in the way of the problem I am trying to solve. If I have an equation written on paper, I would like to express it in code without changing the way I think about the equation. If I want to modify a numerical method, I would like to modify the method itself rather than work around the limitations of the language. And if the problem becomes computationally expensive, I would prefer not to have to rewrite everything.</p><p>This is largely why I love Julia. It has much of the mathematical expressiveness that makes MATLAB pleasant to use, the flexibility that makes Python useful outside numerical computing, and a rather interesting approach to defining what a mathematical operation actually means. The last of these is, I think, the most interesting part of the language.</p><h2 id=the-two-language-problem tabindex=-1>The two-language problem <a class=heading-link href=#the-two-language-problem aria-label="The two-language problem">#</a></h2><p>In February 2012, the creators of Julia published a rather ambitious article titled <a href=https://julialang.org/blog/2012/02/why-we-created-julia/><em>Why We Created Julia</em></a>. They wanted a language that combined the convenience of interactive numerical computing with efficient execution, without forcing programmers to give up generic programming in the process.</p><p>Consider how scientific software is commonly developed in Python. We can write a program using NumPy and SciPy, perform matrix operations, solve differential equations, and optimize a mathematical model without writing any low-level code. This works remarkably well as long as the computationally expensive parts of the program can be expressed in terms of operations that those libraries already provide.</p><p>The situation becomes somewhat different when we want to implement our own numerical algorithm. A loop that is mathematically straightforward may be expensive when executed repeatedly by CPython. Depending on the problem, we might reorganize the computation into array operations, use Numba, or implement the expensive part in a compiled extension. MATLAB, meanwhile, provides optimized built-in functions and a JIT execution engine.</p><p>There is nothing inherently wrong with this architecture. Much of the scientific software we rely on today is built this way. However, there can be a considerable difference between the code that is convenient to write and the code that is convenient for the computer to execute. For a researcher developing an algorithm rather than merely using an existing one, that difference matters.</p><p>Julia approaches the problem by making efficient, user-defined numerical functions an ordinary part of the language. Its compiler can infer types and generate specialized machine code for them, even when the programmer has not explicitly annotated the arguments. The objective is not to eliminate compiled libraries—Julia itself makes use of libraries such as BLAS and LAPACK—but to reduce the need to leave the language when the computation becomes more demanding.</p><h2 id=mathematics-looks-like-mathematics tabindex=-1>Mathematics looks like mathematics <a class=heading-link href=#mathematics-looks-like-mathematics aria-label="Mathematics looks like mathematics">#</a></h2><p>Suppose we have a linear inverse problem,</p>$$
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why I Love Julia | Firman Q. S.</title>
+  <meta name="description" content="A personal look at Julia&#39;s mathematical expressiveness, multiple dispatch, numerical performance, and composability, with comparisons to Python and MATLAB.">
+  
+  
+  
+  
+    
+  
+  <link rel="canonical" href="http://localhost:1313/posts/why-i-love-julia/">
+  
+  
+  <meta property="og:url" content="http://localhost:1313/posts/why-i-love-julia/">
+  <meta property="og:site_name" content="Firman Q. S.">
+  <meta property="og:title" content="Why I Love Julia">
+  <meta property="og:description" content="A personal look at Julia&#39;s mathematical expressiveness, multiple dispatch, numerical performance, and composability, with comparisons to Python and MATLAB.">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-13T14:21:00+07:00">
+    <meta property="article:modified_time" content="2026-12-13T14:21:00+07:00">
+    <meta property="article:tag" content="Julia">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Scientific Computing">
+    <meta property="article:tag" content="Numerical Methods">
+
+  <script>
+    document.documentElement.classList.add("has-js");
+    try {
+      document.documentElement.toggleAttribute("data-contents-unpinned", localStorage.getItem("fieldnotes.contentsPinned") === "false");
+      const preferences = JSON.parse(localStorage.getItem("fieldnotes.appearance")) || {};
+      for (const key of ["theme", "text", "width"]) {
+        if (typeof preferences[key] === "string") document.documentElement.dataset[key] = preferences[key];
+      }
+    } catch {}
+  </script>
+  
+  
+  <link rel="stylesheet" href="/fieldnotes/site.min.7ed61243ee985c55c30cbf2123b971b1c20877f76d426e023cbe15f9e567ca62.css" integrity="sha256-ftYSQ&#43;6YXFXDDL8hI7lxscIId/dtQm4CPL4V&#43;eVnymI=">
+  <script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+    output: { displayAlign: 'left', displayIndent: '1.5em' },
+    loader: { load: ['ui/safe'] }
+  };
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+
+<header class="site-header">
+  <div class="masthead">
+    <div class="site-identity">
+      <details class="site-menu dropdown">
+        <summary class="icon-button" aria-label="Main menu" title="Main menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </summary>
+        <div class="menu-popup">
+          <nav aria-label="Site navigation">
+            <strong>Main menu</strong>
+            <a href="/">Home</a>
+            
+            
+              
+              
+              
+              
+              
+                <a href="/posts/">Writing</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/tags/">Topics</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/series/">Series</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/projects/">Projects</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/cv/">CV</a>
+              
+            
+          </nav>
+          <div class="saved-menu" hidden data-saved-menu><strong>Saved articles</strong><ul></ul></div>
+        </div>
+      </details>
+      <a href="/" class="wordmark">
+        <span>Firman Q. S.</span><small>Pengarden</small>
+      </a>
+    </div>
+    
+      <div class="masthead-search" data-suggest-index="/suggestions.json" data-search-for="Search for">
+        <form class="search-form" action="/search/" method="get" role="search" aria-label="Search this site">
+  <label class="visually-hidden" for="site-query">Search the notes</label>
+  <input type="search" id="site-query" name="q" placeholder="Search the notes" maxlength="160" required>
+  <button type="submit">Search</button>
+</form>
+
+        <ul class="search-suggestions" id="search-suggestions" hidden></ul>
+      </div>
+    
+    <div class="header-actions">
+      <a class="header-projects" href="/projects/">Projects &amp; Publications</a>
+      <a class="header-github" href="https://github.com/firman-qs/firman-qs.github.io">GitHub</a>
+      <nav class="site-languages" aria-label="Site languages">
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <span lang="en" aria-current="true" aria-label="English">EN</span>
+          
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <a href="/id/posts/why-i-love-julia/" lang="id" hreflang="id" aria-label="Bahasa Indonesia">ID</a>
+          
+        
+      </nav>
+      <details class="appearance dropdown" data-appearance hidden>
+  <summary title="Appearance">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5 0 0 0 0 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Appearance</span>
+  </summary>
+  <form class="menu-popup appearance-options">
+    <strong>Appearance</strong>
+    <fieldset>
+      <legend>Text</legend>
+      <label><input type="radio" name="text" value="small">Small</label>
+      <label><input type="radio" name="text" value="standard" checked>Standard</label>
+      <label><input type="radio" name="text" value="large">Large</label>
+    </fieldset>
+    <fieldset>
+      <legend>Width</legend>
+      <label><input type="radio" name="width" value="standard" checked>Standard</label>
+      <label><input type="radio" name="width" value="wide">Wide</label>
+    </fieldset>
+    <fieldset>
+      <legend>Color</legend>
+      <label><input type="radio" name="theme" value="auto" checked>Automatic</label>
+      <label><input type="radio" name="theme" value="light">Light</label>
+      <label><input type="radio" name="theme" value="dark">Dark</label>
+    </fieldset>
+  </form>
+</details>
+
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="site-main">
+    
+
+
+
+
+
+
+<div class="article-layout">
+  <header class="article-header">
+    
+    <div class="article-title-row">
+      
+        <button class="title-contents icon-button" type="button" data-title-contents aria-label="Contents" title="Contents" aria-controls="article-contents" aria-expanded="false" hidden>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="4" r="1"/><circle cx="2" cy="10" r="1"/><circle cx="2" cy="16" r="1"/></svg>
+        </button>
+      
+      <h1 id="article-title" lang="en">Why I Love Julia</h1>
+      
+    </div>
+    <div class="article-tabs">
+  <div class="article-tab-start"><span class="selected-tab">Article</span></div>
+  <div class="article-tab-end">
+    <span class="selected-tab">Read</span>
+    <div class="article-tools" data-article-tools hidden>
+      <button type="button" data-copy-link data-copied="Link copied">Permanent link</button>
+      <button type="button" data-print>Print</button>
+      <input class="permalink" type="url" aria-label="Permanent link" value="http://localhost:1313/posts/why-i-love-julia/" data-permalink readonly hidden>
+      <span role="status" class="tool-status"></span>
+    </div>
+    
+      <button type="button" class="icon-button bookmark" data-bookmark data-url="/posts/why-i-love-julia/" data-title="Why I Love Julia" data-save="Save article" data-remove="Remove saved article" aria-label="Save article" title="Save article" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    
+  </div>
+</div>
+
+    <div class="byline">
+      <span>From <a href="/">Firman Q. S.</a></span>
+      <time datetime="2026-12-13">December 13, 2026</time>
+      
+    </div>
+    
+  </header>
+  
+    <aside class="article-rail" id="article-contents-rail">
+      
+      
+        <nav class="contents" id="article-contents" data-contents aria-label="Contents">
+          <div class="contents-heading">
+            <strong>Contents</strong>
+            
+              <button type="button" class="contents-hide" data-hide-contents hidden>hide</button>
+              <button type="button" class="contents-move" data-pin-contents hidden>move to sidebar</button>
+            
+          </div>
+          <a class="contents-top" href="#top">(Top)</a>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#the-two-language-problem">The two-language problem</a></li>
+        <li><a href="#mathematics-looks-like-mathematics">Mathematics looks like mathematics</a>
+          <ul>
+            <li><a href="#julia-is-particularly-nice-on-presentation-slides">Julia is particularly nice on presentation slides</a></li>
+          </ul>
+        </li>
+        <li><a href="#not-having-to-be-afraid-of-for-loops">Not having to be afraid of for loops</a></li>
+        <li><a href="#the-little-dot-that-does-quite-a-lot">The little dot that does quite a lot</a></li>
+        <li><a href="#a-bit-of-functional-programming">A bit of functional programming</a></li>
+        <li><a href="#multiple-dispatch-the-part-i-find-most-interesting">Multiple dispatch: the part I find most interesting</a></li>
+        <li><a href="#what-if-a-number-is-more-than-a-floating-point-number">What if a number is more than a floating-point number?</a>
+          <ul>
+            <li><a href="#numbers-with-physical-units-and-uncertainties">Numbers with physical units and uncertainties</a></li>
+            <li><a href="#differentiation-without-rewriting-the-objective-function">Differentiation without rewriting the objective function</a></li>
+          </ul>
+        </li>
+        <li><a href="#composability-matters-more-than-the-number-of-packages">Composability matters more than the number of packages</a></li>
+        <li><a href="#a-language-that-lets-me-inspect-the-computation">A language that lets me inspect the computation</a></li>
+        <li><a href="#reproducibility-is-part-of-the-workflow">Reproducibility is part of the workflow</a></li>
+        <li><a href="#things-i-do-not-love-about-julia">Things I do not love about Julia</a></li>
+        <li><a href="#why-julia-then">Why Julia, then?</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      
+    </aside>
+  
+  <article class="article-body prose" aria-labelledby="article-title" lang="en">
+    
+    
+    <p>For most of the computational problems I encounter in physics, I do not need to build a particularly complex piece of software. I need to evaluate a mathematical model, solve a system of equations, analyze experimental data, or implement a numerical method. For applications with more demanding systems-level performance requirements, or when building a larger general-purpose application, I would usually prefer C++ or Rust. This is not because Julia is incapable of high-performance computing; it is a matter of what I want from a language for a particular kind of work. Here, I am more interested in the sort of scientific computing for which one would typically reach for Python or MATLAB.</p>
+<p>One of the things I appreciate about a programming language for scientific computing is how little it gets in the way of the problem I am trying to solve. If I have an equation written on paper, I would like to express it in code without changing the way I think about the equation. If I want to modify a numerical method, I would like to modify the method itself rather than work around the limitations of the language. And if the problem becomes computationally expensive, I would prefer not to have to rewrite everything.</p>
+<p>This is largely why I love Julia. It has much of the mathematical expressiveness that makes MATLAB pleasant to use, the flexibility that makes Python useful outside numerical computing, and a rather interesting approach to defining what a mathematical operation actually means. The last of these is, I think, the most interesting part of the language.</p>
+<h2 id="the-two-language-problem" tabindex="-1">The two-language problem
+  <a class="heading-link" href="#the-two-language-problem" aria-label="Link to section The two-language problem">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>In February 2012, the creators of Julia published a rather ambitious article titled <a href="https://julialang.org/blog/2012/02/why-we-created-julia/"><em>Why We Created Julia</em></a>. They wanted a language that combined the convenience of interactive numerical computing with efficient execution, without forcing programmers to give up generic programming in the process.</p>
+<p>Consider how scientific software is commonly developed in Python. We can write a program using NumPy and SciPy, perform matrix operations, solve differential equations, and optimize a mathematical model without writing any low-level code. This works remarkably well as long as the computationally expensive parts of the program can be expressed in terms of operations that those libraries already provide.</p>
+<p>The situation becomes somewhat different when we want to implement our own numerical algorithm. A loop that is mathematically straightforward may be expensive when executed repeatedly by CPython. Depending on the problem, we might reorganize the computation into array operations, use Numba, or implement the expensive part in a compiled extension. MATLAB, meanwhile, provides optimized built-in functions and a JIT execution engine.</p>
+<p>There is nothing inherently wrong with this architecture. Much of the scientific software we rely on today is built this way. However, there can be a considerable difference between the code that is convenient to write and the code that is convenient for the computer to execute. For a researcher developing an algorithm rather than merely using an existing one, that difference matters.</p>
+<p>Julia approaches the problem by making efficient, user-defined numerical functions an ordinary part of the language. Its compiler can infer types and generate specialized machine code for them, even when the programmer has not explicitly annotated the arguments. The objective is not to eliminate compiled libraries—Julia itself makes use of libraries such as BLAS and LAPACK—but to reduce the need to leave the language when the computation becomes more demanding.</p>
+<h2 id="mathematics-looks-like-mathematics" tabindex="-1">Mathematics looks like mathematics
+  <a class="heading-link" href="#mathematics-looks-like-mathematics" aria-label="Link to section Mathematics looks like mathematics">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Suppose we have a linear inverse problem,</p>
+$$
 \mathbf{d}=\mathbf{G}\mathbf{m}+\boldsymbol{\varepsilon},
-$$<p>where $\mathbf{d}$ is the observed data, $\mathbf{G}$ is the forward operator, $\mathbf{m}$ is the model parameter vector, and $\boldsymbol{\varepsilon}$ represents the discrepancy between the observations and the linear model. The ordinary least-squares estimate is obtained by minimizing</p>$$
+$$<p>where $\mathbf{d}$ is the observed data, $\mathbf{G}$ is the forward operator, $\mathbf{m}$ is the model parameter vector, and $\boldsymbol{\varepsilon}$ represents the discrepancy between the observations and the linear model. The ordinary least-squares estimate is obtained by minimizing</p>
+$$
 \hat{\mathbf{m}}=\underset{\mathbf{m}}{\operatorname{argmin}}\;\lVert\mathbf{G}\mathbf{m}-\mathbf{d}\rVert_2^2.
-$$<p>For a simple example, let us fit the model $y=a+bx$ to four observations. In Julia, we can write the following.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>x</span> <span class=o>=</span> <span class=p>[</span><span class=mf>0.</span><span class=p>,</span> <span class=mf>1.</span><span class=p>,</span> <span class=mf>2.</span><span class=p>,</span> <span class=mf>3.</span><span class=p>]</span>
-</span></span><span class=line><span class=cl><span class=n>d</span> <span class=o>=</span> <span class=p>[</span><span class=mf>1.</span><span class=p>,</span> <span class=mf>3.</span><span class=p>,</span> <span class=mf>4.</span><span class=p>,</span> <span class=mf>7.</span><span class=p>]</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>G</span> <span class=o>=</span> <span class=p>[</span><span class=n>ones</span><span class=p>(</span><span class=n>length</span><span class=p>(</span><span class=n>x</span><span class=p>))</span> <span class=n>x</span><span class=p>]</span>
-</span></span><span class=line><span class=cl><span class=n>m̂</span> <span class=o>=</span> <span class=n>G</span> <span class=o>\</span> <span class=n>d</span>
-</span></span></code></pre></div><p>The result is approximately $\hat{a}=0.9$ and $\hat{b}=1.9$. The backslash operator solves the linear least-squares problem for this rectangular matrix. There is no need to explicitly construct the inverse of $\mathbf{G}^{\mathsf{T}}\mathbf{G}$, which can also be undesirable from a numerical point of view.</p><p>For comparison, here is the same calculation using Python and NumPy.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=kn>import</span> <span class=nn>numpy</span> <span class=k>as</span> <span class=nn>np</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>x</span> <span class=o>=</span> <span class=n>np</span><span class=o>.</span><span class=n>array</span><span class=p>([</span><span class=mf>0.</span><span class=p>,</span> <span class=mf>1.</span><span class=p>,</span> <span class=mf>2.</span><span class=p>,</span> <span class=mf>3.</span><span class=p>])</span>
-</span></span><span class=line><span class=cl><span class=n>d</span> <span class=o>=</span> <span class=n>np</span><span class=o>.</span><span class=n>array</span><span class=p>([</span><span class=mf>1.</span><span class=p>,</span> <span class=mf>3.</span><span class=p>,</span> <span class=mf>4.</span><span class=p>,</span> <span class=mf>7.</span><span class=p>])</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>G</span> <span class=o>=</span> <span class=n>np</span><span class=o>.</span><span class=n>column_stack</span><span class=p>((</span><span class=n>np</span><span class=o>.</span><span class=n>ones</span><span class=p>(</span><span class=nb>len</span><span class=p>(</span><span class=n>x</span><span class=p>)),</span> <span class=n>x</span><span class=p>))</span>
-</span></span><span class=line><span class=cl><span class=n>m_hat</span> <span class=o>=</span> <span class=n>np</span><span class=o>.</span><span class=n>linalg</span><span class=o>.</span><span class=n>lstsq</span><span class=p>(</span><span class=n>G</span><span class=p>,</span> <span class=n>d</span><span class=p>,</span> <span class=n>rcond</span><span class=o>=</span><span class=kc>None</span><span class=p>)[</span><span class=mi>0</span><span class=p>]</span>
-</span></span></code></pre></div><p>And in MATLAB:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-matlab data-lang=matlab><span class=line><span class=cl><span class=n>x</span> <span class=p>=</span> <span class=p>[</span><span class=mi>0</span><span class=p>;</span> <span class=mi>1</span><span class=p>;</span> <span class=mi>2</span><span class=p>;</span> <span class=mi>3</span><span class=p>];</span>
-</span></span><span class=line><span class=cl><span class=n>d</span> <span class=p>=</span> <span class=p>[</span><span class=mi>1</span><span class=p>;</span> <span class=mi>3</span><span class=p>;</span> <span class=mi>4</span><span class=p>;</span> <span class=mi>7</span><span class=p>];</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>G</span> <span class=p>=</span> <span class=p>[</span><span class=nb>ones</span><span class=p>(</span><span class=nb>length</span><span class=p>(</span><span class=n>x</span><span class=p>),</span> <span class=mi>1</span><span class=p>),</span> <span class=n>x</span><span class=p>];</span>
-</span></span><span class=line><span class=cl><span class=n>m_hat</span> <span class=p>=</span> <span class=n>G</span> <span class=o>\</span> <span class=n>d</span><span class=p>;</span>
-</span></span></code></pre></div><p>All three implementations solve the same mathematical problem, although their underlying routines need not be identical. MATLAB deserves particular credit here: its matrix notation is one of the things Julia gets right as well.</p><p>What I like about Julia is that this notation is not confined to a specialized numerical toolbox. Matrix multiplication is written as <code>A * B</code>, a matrix can be constructed as <code>[1 2; 3 4]</code>, and <code>A'</code> represents the adjoint (the transpose for a real matrix). These expressions are part of the ordinary language in which we also define new algorithms and data types.</p><p>Julia also supports Unicode identifiers, including Greek letters, subscripts, and various mathematical symbols. For instance, the apparent resistivity in a magnetotelluric sounding can be expressed as</p>$$
+$$<p>For a simple example, let us fit the model $y=a+bx$ to four observations. In Julia, we can write the following.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">d</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">,</span> <span class="mf">7.</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">G</span> <span class="o">=</span> <span class="p">[</span><span class="n">ones</span><span class="p">(</span><span class="n">length</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="n">x</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">m̂</span> <span class="o">=</span> <span class="n">G</span> <span class="o">\</span> <span class="n">d</span>
+</span></span></code></pre></div><p>The result is approximately $\hat{a}=0.9$ and $\hat{b}=1.9$. The backslash operator solves the linear least-squares problem for this rectangular matrix. There is no need to explicitly construct the inverse of $\mathbf{G}^{\mathsf{T}}\mathbf{G}$, which can also be undesirable from a numerical point of view.</p>
+<p>For comparison, here is the same calculation using Python and NumPy.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">,</span> <span class="mf">7.</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="n">x</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">m_hat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</span></span></code></pre></div><p>And in MATLAB:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">x</span> <span class="p">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="mi">1</span><span class="p">;</span> <span class="mi">2</span><span class="p">;</span> <span class="mi">3</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">d</span> <span class="p">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">;</span> <span class="mi">3</span><span class="p">;</span> <span class="mi">4</span><span class="p">;</span> <span class="mi">7</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">G</span> <span class="p">=</span> <span class="p">[</span><span class="nb">ones</span><span class="p">(</span><span class="nb">length</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="n">x</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">m_hat</span> <span class="p">=</span> <span class="n">G</span> <span class="o">\</span> <span class="n">d</span><span class="p">;</span>
+</span></span></code></pre></div><p>All three implementations solve the same mathematical problem, although their underlying routines need not be identical. MATLAB deserves particular credit here: its matrix notation is one of the things Julia gets right as well.</p>
+<p>What I like about Julia is that this notation is not confined to a specialized numerical toolbox. Matrix multiplication is written as <code>A * B</code>, a matrix can be constructed as <code>[1 2; 3 4]</code>, and <code>A'</code> represents the adjoint (the transpose for a real matrix). These expressions are part of the ordinary language in which we also define new algorithms and data types.</p>
+<p>Julia also supports Unicode identifiers, including Greek letters, subscripts, and various mathematical symbols. For instance, the apparent resistivity in a magnetotelluric sounding can be expressed as</p>
+$$
 \rho_a=\frac{\lvert Z\rvert^2}{\omega\mu},
-$$<p>where $Z=E/H$ is the complex impedance in SI units for the relevant electric and magnetic field components, $\omega$ is the angular frequency, and $\mu$ is the magnetic permeability used in the apparent-resistivity convention (usually $\mu_0$). A scalar implementation is almost a direct transcription of the equation.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>ρₐ</span><span class=p>(</span><span class=n>Z</span><span class=p>,</span> <span class=n>ω</span><span class=p>,</span> <span class=n>μ</span><span class=p>)</span> <span class=o>=</span> <span class=n>abs2</span><span class=p>(</span><span class=n>Z</span><span class=p>)</span> <span class=o>/</span> <span class=p>(</span><span class=n>ω</span> <span class=o>*</span> <span class=n>μ</span><span class=p>)</span>
-</span></span></code></pre></div><p>We can enter <code>ρ</code> in the Julia REPL by typing <code>\rho</code> followed by Tab. There are similar completions for <code>\omega</code>, <code>\mu</code>, and many other characters. Python also supports many Unicode identifiers, of course; Julia&rsquo;s LaTeX-like input makes this particularly convenient for numerical work.</p><p>This is a matter of taste, and I would not insist on Greek letters in every program. A descriptive name such as <code>apparent_resistivity</code> may be better in a public API. But when developing an algorithm alongside a mathematical derivation, keeping the notation consistent between paper and code is rather nice.</p><h3 id=julia-is-particularly-nice-on-presentation-slides tabindex=-1>Julia is particularly nice on presentation slides <a class=heading-link href=#julia-is-particularly-nice-on-presentation-slides aria-label="Julia is particularly nice on presentation slides">#</a></h3><p>I also like Julia for a reason that has very little to do with execution speed: its syntax looks good on a slide. When explaining a numerical method, I want to be able to put the mathematical expression and its implementation next to each other. The less time I have to spend explaining programming syntax, the more time I can spend explaining the actual method.</p><p>Consider, for instance, a gradient descent iteration for a linear inverse problem. If we define the objective function as</p>$$
+$$<p>where $Z=E/H$ is the complex impedance in SI units for the relevant electric and magnetic field components, $\omega$ is the angular frequency, and $\mu$ is the magnetic permeability used in the apparent-resistivity convention (usually $\mu_0$). A scalar implementation is almost a direct transcription of the equation.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">ρₐ</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">ω</span><span class="p">,</span> <span class="n">μ</span><span class="p">)</span> <span class="o">=</span> <span class="n">abs2</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">ω</span> <span class="o">*</span> <span class="n">μ</span><span class="p">)</span>
+</span></span></code></pre></div><p>We can enter <code>ρ</code> in the Julia REPL by typing <code>\rho</code> followed by Tab. There are similar completions for <code>\omega</code>, <code>\mu</code>, and many other characters. Python also supports many Unicode identifiers, of course; Julia&rsquo;s LaTeX-like input makes this particularly convenient for numerical work.</p>
+<p>This is a matter of taste, and I would not insist on Greek letters in every program. A descriptive name such as <code>apparent_resistivity</code> may be better in a public API. But when developing an algorithm alongside a mathematical derivation, keeping the notation consistent between paper and code is rather nice.</p>
+<h3 id="julia-is-particularly-nice-on-presentation-slides" tabindex="-1">Julia is particularly nice on presentation slides
+  <a class="heading-link" href="#julia-is-particularly-nice-on-presentation-slides" aria-label="Link to section Julia is particularly nice on presentation slides">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>I also like Julia for a reason that has very little to do with execution speed: its syntax looks good on a slide. When explaining a numerical method, I want to be able to put the mathematical expression and its implementation next to each other. The less time I have to spend explaining programming syntax, the more time I can spend explaining the actual method.</p>
+<p>Consider, for instance, a gradient descent iteration for a linear inverse problem. If we define the objective function as</p>
+$$
 \Phi(\mathbf{m})=\frac{1}{2}\lVert\mathbf{G}\mathbf{m}-\mathbf{d}\rVert_2^2,
-$$<p>its gradient and the corresponding update are</p>$$
+$$<p>its gradient and the corresponding update are</p>
+$$
 \begin{aligned}
 \nabla\Phi(\mathbf{m})&=\mathbf{G}^{\mathsf{T}}(\mathbf{G}\mathbf{m}-\mathbf{d}),\\[4pt]
 \mathbf{m}_{k+1}&=\mathbf{m}_k-\alpha\nabla\Phi(\mathbf{m}_k),
 \end{aligned}
-$$<p>where the model and data are real-valued and $\alpha$ is the step size. In Julia, both expressions fit comfortably on a slide.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>∇Φ</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>G</span><span class=p>,</span> <span class=n>d</span><span class=p>)</span> <span class=o>=</span> <span class=n>G</span><span class=o>&#39;</span> <span class=o>*</span> <span class=p>(</span><span class=n>G</span><span class=o>*</span><span class=n>m</span> <span class=o>-</span> <span class=n>d</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>step</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>G</span><span class=p>,</span> <span class=n>d</span><span class=p>,</span> <span class=n>α</span><span class=p>)</span> <span class=o>=</span> <span class=n>m</span> <span class=o>-</span> <span class=n>α</span> <span class=o>*</span> <span class=n>∇Φ</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>G</span><span class=p>,</span> <span class=n>d</span><span class=p>)</span>
-</span></span></code></pre></div><p>Here is the same implementation in Python, assuming that the arguments are NumPy arrays where appropriate.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>def</span> <span class=nf>grad_phi</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>G</span><span class=p>,</span> <span class=n>d</span><span class=p>):</span>
-</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>G</span><span class=o>.</span><span class=n>T</span> <span class=o>@</span> <span class=p>(</span><span class=n>G</span> <span class=o>@</span> <span class=n>m</span> <span class=o>-</span> <span class=n>d</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>step</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>G</span><span class=p>,</span> <span class=n>d</span><span class=p>,</span> <span class=n>alpha</span><span class=p>):</span>
-</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>m</span> <span class=o>-</span> <span class=n>alpha</span> <span class=o>*</span> <span class=n>grad_phi</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>G</span><span class=p>,</span> <span class=n>d</span><span class=p>)</span>
-</span></span></code></pre></div><p>And in MATLAB, using anonymous functions:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-matlab data-lang=matlab><span class=line><span class=cl><span class=n>grad_phi</span> <span class=p>=</span> <span class=p>@(</span><span class=n>m</span><span class=p>,</span><span class=n>G</span><span class=p>,</span><span class=n>d</span><span class=p>)</span> <span class=n>G</span><span class=o>&#39;</span> <span class=o>*</span> <span class=p>(</span><span class=n>G</span><span class=o>*</span><span class=n>m</span> <span class=o>-</span> <span class=n>d</span><span class=p>);</span>
-</span></span><span class=line><span class=cl><span class=n>step</span> <span class=p>=</span> <span class=p>@(</span><span class=n>m</span><span class=p>,</span><span class=n>G</span><span class=p>,</span><span class=n>d</span><span class=p>,</span><span class=n>alpha</span><span class=p>)</span> <span class=n>m</span> <span class=o>-</span> <span class=n>alpha</span> <span class=o>*</span> <span class=n>grad_phi</span><span class=p>(</span><span class=n>m</span><span class=p>,</span><span class=n>G</span><span class=p>,</span><span class=n>d</span><span class=p>);</span>
-</span></span></code></pre></div><p>All three are perfectly readable. MATLAB is particularly close to Julia in its treatment of matrix operations. Nevertheless, I find Julia&rsquo;s combination of mathematical identifiers, ordinary multiplication, and short function definitions especially pleasant for teaching. The notation on the slide is almost the notation in the program. Moreover, these are actual function definitions, not pseudocode written solely to make an algorithm look presentable.</p><p>There is no need to force every program to resemble a mathematical manuscript. In longer programs, descriptive names are often preferable to single-letter symbols. But for a slide explaining gradient descent, I find <code>∇Φ</code> considerably more useful than a longer name: the audience already knows what it means from the equation above.</p><h2 id=not-having-to-be-afraid-of-for-loops tabindex=-1>Not having to be afraid of for loops <a class=heading-link href=#not-having-to-be-afraid-of-for-loops aria-label="Not having to be afraid of for loops">#</a></h2><p>There is a distinction worth making between vectorization as a convenient way of expressing mathematics and vectorization as a requirement for obtaining acceptable performance.</p><p>Consider the logistic map,</p>$$
+$$<p>where the model and data are real-valued and $\alpha$ is the step size. In Julia, both expressions fit comfortably on a slide.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">∇Φ</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">=</span> <span class="n">G</span><span class="o">&#39;</span> <span class="o">*</span> <span class="p">(</span><span class="n">G</span><span class="o">*</span><span class="n">m</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">step</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">α</span><span class="p">)</span> <span class="o">=</span> <span class="n">m</span> <span class="o">-</span> <span class="n">α</span> <span class="o">*</span> <span class="n">∇Φ</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+</span></span></code></pre></div><p>Here is the same implementation in Python, assuming that the arguments are NumPy arrays where appropriate.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">grad_phi</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">G</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">G</span> <span class="o">@</span> <span class="n">m</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">step</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">alpha</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">m</span> <span class="o">-</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">grad_phi</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+</span></span></code></pre></div><p>And in MATLAB, using anonymous functions:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">grad_phi</span> <span class="p">=</span> <span class="p">@(</span><span class="n">m</span><span class="p">,</span><span class="n">G</span><span class="p">,</span><span class="n">d</span><span class="p">)</span> <span class="n">G</span><span class="o">&#39;</span> <span class="o">*</span> <span class="p">(</span><span class="n">G</span><span class="o">*</span><span class="n">m</span> <span class="o">-</span> <span class="n">d</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">step</span> <span class="p">=</span> <span class="p">@(</span><span class="n">m</span><span class="p">,</span><span class="n">G</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">alpha</span><span class="p">)</span> <span class="n">m</span> <span class="o">-</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">grad_phi</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">G</span><span class="p">,</span><span class="n">d</span><span class="p">);</span>
+</span></span></code></pre></div><p>All three are perfectly readable. MATLAB is particularly close to Julia in its treatment of matrix operations. Nevertheless, I find Julia&rsquo;s combination of mathematical identifiers, ordinary multiplication, and short function definitions especially pleasant for teaching. The notation on the slide is almost the notation in the program. Moreover, these are actual function definitions, not pseudocode written solely to make an algorithm look presentable.</p>
+<p>There is no need to force every program to resemble a mathematical manuscript. In longer programs, descriptive names are often preferable to single-letter symbols. But for a slide explaining gradient descent, I find <code>∇Φ</code> considerably more useful than a longer name: the audience already knows what it means from the equation above.</p>
+<h2 id="not-having-to-be-afraid-of-for-loops" tabindex="-1">Not having to be afraid of for loops
+  <a class="heading-link" href="#not-having-to-be-afraid-of-for-loops" aria-label="Link to section Not having to be afraid of for loops">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>There is a distinction worth making between vectorization as a convenient way of expressing mathematics and vectorization as a requirement for obtaining acceptable performance.</p>
+<p>Consider the logistic map,</p>
+$$
 x_{n+1}=r x_n(1-x_n).
-$$<p>Suppose we want to compute the sum of the first $N$ iterates of this map, starting from $x_0$. Since each iterate depends on the preceding one, the natural implementation is a loop.</p><p>In Python:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>def</span> <span class=nf>orbit_sum</span><span class=p>(</span><span class=n>x</span><span class=p>,</span> <span class=n>r</span><span class=p>,</span> <span class=n>n</span><span class=p>):</span>
-</span></span><span class=line><span class=cl>    <span class=n>s</span> <span class=o>=</span> <span class=mf>0.0</span>
-</span></span><span class=line><span class=cl>    <span class=k>for</span> <span class=n>_</span> <span class=ow>in</span> <span class=nb>range</span><span class=p>(</span><span class=n>n</span><span class=p>):</span>
-</span></span><span class=line><span class=cl>        <span class=n>x</span> <span class=o>=</span> <span class=n>r</span> <span class=o>*</span> <span class=n>x</span> <span class=o>*</span> <span class=p>(</span><span class=mi>1</span> <span class=o>-</span> <span class=n>x</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>        <span class=n>s</span> <span class=o>+=</span> <span class=n>x</span>
-</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>s</span>
-</span></span></code></pre></div><p>In Julia:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>function</span> <span class=n>orbit_sum</span><span class=p>(</span><span class=n>x</span><span class=p>,</span> <span class=n>r</span><span class=p>,</span> <span class=n>n</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>s</span> <span class=o>=</span> <span class=n>zero</span><span class=p>(</span><span class=n>x</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=k>for</span> <span class=n>_</span> <span class=k>in</span> <span class=mi>1</span><span class=o>:</span><span class=n>n</span>
-</span></span><span class=line><span class=cl>        <span class=n>x</span> <span class=o>=</span> <span class=n>r</span> <span class=o>*</span> <span class=n>x</span> <span class=o>*</span> <span class=p>(</span><span class=mi>1</span> <span class=o>-</span> <span class=n>x</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>        <span class=n>s</span> <span class=o>+=</span> <span class=n>x</span>
-</span></span><span class=line><span class=cl>    <span class=k>end</span>
-</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>s</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span></code></pre></div><p>And in MATLAB:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-matlab data-lang=matlab><span class=line><span class=cl><span class=k>function</span><span class=w> </span>s <span class=p>=</span><span class=w> </span><span class=nf>orbit_sum</span><span class=p>(</span>x, r, n<span class=p>)</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=n>s</span> <span class=p>=</span> <span class=mi>0</span><span class=p>;</span>
-</span></span><span class=line><span class=cl>    <span class=k>for</span> <span class=n>k</span> <span class=p>=</span> <span class=mi>1</span><span class=p>:</span><span class=n>n</span>
-</span></span><span class=line><span class=cl>        <span class=n>x</span> <span class=p>=</span> <span class=n>r</span> <span class=o>*</span> <span class=n>x</span> <span class=o>*</span> <span class=p>(</span><span class=mi>1</span> <span class=o>-</span> <span class=n>x</span><span class=p>);</span>
-</span></span><span class=line><span class=cl>        <span class=n>s</span> <span class=p>=</span> <span class=n>s</span> <span class=o>+</span> <span class=n>x</span><span class=p>;</span>
-</span></span><span class=line><span class=cl>    <span class=k>end</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span></code></pre></div><p>The Julia and Python implementations are almost equally straightforward. The interesting difference is what happens during execution. With ordinary floating-point arguments, Julia can specialize its function for those argument types and compile the loop to efficient native code. CPython normally executes the Python loop through its interpreter, incurring substantially more overhead per iteration. MATLAB&rsquo;s JIT can optimize loops too; it would be incorrect to assume that MATLAB loops are necessarily slow.</p><p>Python users can also obtain compiled performance for this particular function with Numba:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=kn>from</span> <span class=nn>numba</span> <span class=kn>import</span> <span class=n>njit</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>orbit_sum_fast</span> <span class=o>=</span> <span class=n>njit</span><span class=p>(</span><span class=n>orbit_sum</span><span class=p>)</span>
-</span></span></code></pre></div><p>This is a perfectly good solution. What I appreciate about Julia is that I do not need to introduce a separate compilation mechanism or restrict the function to a separate numerical subset of the language merely to obtain this kind of optimization. I can write a loop because a loop is the clearest representation of the algorithm.</p><p>For anyone interested in comparing the implementations, the Julia version can be benchmarked using <code>BenchmarkTools.jl</code>:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>using</span> <span class=n>BenchmarkTools</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>x₀</span><span class=p>,</span> <span class=n>r</span><span class=p>,</span> <span class=n>n</span> <span class=o>=</span> <span class=mf>0.2</span><span class=p>,</span> <span class=mf>2.9</span><span class=p>,</span> <span class=mi>1_000_000</span>
-</span></span><span class=line><span class=cl><span class=n>orbit_sum</span><span class=p>(</span><span class=n>x₀</span><span class=p>,</span> <span class=n>r</span><span class=p>,</span> <span class=n>n</span><span class=p>)</span>  <span class=c># Warm-up</span>
-</span></span><span class=line><span class=cl><span class=nd>@btime</span> <span class=n>orbit_sum</span><span class=p>(</span><span class=o>$</span><span class=n>x₀</span><span class=p>,</span> <span class=o>$</span><span class=n>r</span><span class=p>,</span> <span class=o>$</span><span class=n>n</span><span class=p>)</span>
-</span></span></code></pre></div><p>The Python implementation can be measured with <code>timeit</code>, and the Numba implementation should likewise be warmed up before measuring its steady-state execution time.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=kn>from</span> <span class=nn>timeit</span> <span class=kn>import</span> <span class=n>repeat</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>args</span> <span class=o>=</span> <span class=p>(</span><span class=mf>0.2</span><span class=p>,</span> <span class=mf>2.9</span><span class=p>,</span> <span class=mi>1_000_000</span><span class=p>)</span>
-</span></span><span class=line><span class=cl><span class=n>orbit_sum_fast</span><span class=p>(</span><span class=o>*</span><span class=n>args</span><span class=p>)</span>  <span class=c1># Warm-up</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=nb>print</span><span class=p>(</span><span class=nb>min</span><span class=p>(</span><span class=n>repeat</span><span class=p>(</span><span class=k>lambda</span><span class=p>:</span> <span class=n>orbit_sum</span><span class=p>(</span><span class=o>*</span><span class=n>args</span><span class=p>),</span> <span class=n>number</span><span class=o>=</span><span class=mi>1</span><span class=p>,</span> <span class=n>repeat</span><span class=o>=</span><span class=mi>5</span><span class=p>)))</span>
-</span></span><span class=line><span class=cl><span class=nb>print</span><span class=p>(</span><span class=nb>min</span><span class=p>(</span><span class=n>repeat</span><span class=p>(</span><span class=k>lambda</span><span class=p>:</span> <span class=n>orbit_sum_fast</span><span class=p>(</span><span class=o>*</span><span class=n>args</span><span class=p>),</span> <span class=n>number</span><span class=o>=</span><span class=mi>1</span><span class=p>,</span> <span class=n>repeat</span><span class=o>=</span><span class=mi>5</span><span class=p>)))</span>
-</span></span></code></pre></div><p>MATLAB&rsquo;s <code>timeit</code> can be used to measure the corresponding MATLAB implementation. I deliberately leave out a table of execution times: the results depend on the machine, compiler, versions, and measurement protocol. Cold-start latency should also be measured separately if the intended application consists of short-lived programs. In this example, the choice $r=2.9$ avoids using a chaotic orbit whose later iterates might differ substantially because of small floating-point differences.</p><p>Julia does not make every loop fast by magic. Type instability, unnecessary memory allocation, inefficient memory access, and poorly chosen algorithms can still cause performance problems. The important distinction is that ordinary Julia code gives us access to a compiler capable of optimizing the numerical work we write ourselves.</p><h2 id=the-little-dot-that-does-quite-a-lot tabindex=-1>The little dot that does quite a lot <a class=heading-link href=#the-little-dot-that-does-quite-a-lot aria-label="The little dot that does quite a lot">#</a></h2><p>Of course, not every computation needs an explicit loop. Suppose we want to evaluate the function</p>$$
+$$<p>Suppose we want to compute the sum of the first $N$ iterates of this map, starting from $x_0$. Since each iterate depends on the preceding one, the natural implementation is a loop.</p>
+<p>In Python:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">orbit_sum</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">s</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">x</span> <span class="o">=</span> <span class="n">r</span> <span class="o">*</span> <span class="n">x</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">s</span> <span class="o">+=</span> <span class="n">x</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">s</span>
+</span></span></code></pre></div><p>In Julia:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">function</span> <span class="n">orbit_sum</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">s</span> <span class="o">=</span> <span class="n">zero</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">_</span> <span class="k">in</span> <span class="mi">1</span><span class="o">:</span><span class="n">n</span>
+</span></span><span class="line"><span class="cl">        <span class="n">x</span> <span class="o">=</span> <span class="n">r</span> <span class="o">*</span> <span class="n">x</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">s</span> <span class="o">+=</span> <span class="n">x</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">s</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></div><p>And in MATLAB:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="k">function</span><span class="w"> </span>s <span class="p">=</span><span class="w"> </span><span class="nf">orbit_sum</span><span class="p">(</span>x, r, n<span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">s</span> <span class="p">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">k</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="n">n</span>
+</span></span><span class="line"><span class="cl">        <span class="n">x</span> <span class="p">=</span> <span class="n">r</span> <span class="o">*</span> <span class="n">x</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">s</span> <span class="p">=</span> <span class="n">s</span> <span class="o">+</span> <span class="n">x</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></div><p>The Julia and Python implementations are almost equally straightforward. The interesting difference is what happens during execution. With ordinary floating-point arguments, Julia can specialize its function for those argument types and compile the loop to efficient native code. CPython normally executes the Python loop through its interpreter, incurring substantially more overhead per iteration. MATLAB&rsquo;s JIT can optimize loops too; it would be incorrect to assume that MATLAB loops are necessarily slow.</p>
+<p>Python users can also obtain compiled performance for this particular function with Numba:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">numba</span> <span class="kn">import</span> <span class="n">njit</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">orbit_sum_fast</span> <span class="o">=</span> <span class="n">njit</span><span class="p">(</span><span class="n">orbit_sum</span><span class="p">)</span>
+</span></span></code></pre></div><p>This is a perfectly good solution. What I appreciate about Julia is that I do not need to introduce a separate compilation mechanism or restrict the function to a separate numerical subset of the language merely to obtain this kind of optimization. I can write a loop because a loop is the clearest representation of the algorithm.</p>
+<p>For anyone interested in comparing the implementations, the Julia version can be benchmarked using <code>BenchmarkTools.jl</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">BenchmarkTools</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">x₀</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">,</span> <span class="mi">1_000_000</span>
+</span></span><span class="line"><span class="cl"><span class="n">orbit_sum</span><span class="p">(</span><span class="n">x₀</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>  <span class="c"># Warm-up</span>
+</span></span><span class="line"><span class="cl"><span class="nd">@btime</span> <span class="n">orbit_sum</span><span class="p">(</span><span class="o">$</span><span class="n">x₀</span><span class="p">,</span> <span class="o">$</span><span class="n">r</span><span class="p">,</span> <span class="o">$</span><span class="n">n</span><span class="p">)</span>
+</span></span></code></pre></div><p>The Python implementation can be measured with <code>timeit</code>, and the Numba implementation should likewise be warmed up before measuring its steady-state execution time.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">timeit</span> <span class="kn">import</span> <span class="n">repeat</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">,</span> <span class="mi">1_000_000</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">orbit_sum_fast</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>  <span class="c1"># Warm-up</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">repeat</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">orbit_sum</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">),</span> <span class="n">number</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">5</span><span class="p">)))</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">repeat</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">orbit_sum_fast</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">),</span> <span class="n">number</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">5</span><span class="p">)))</span>
+</span></span></code></pre></div><p>MATLAB&rsquo;s <code>timeit</code> can be used to measure the corresponding MATLAB implementation. I deliberately leave out a table of execution times: the results depend on the machine, compiler, versions, and measurement protocol. Cold-start latency should also be measured separately if the intended application consists of short-lived programs. In this example, the choice $r=2.9$ avoids using a chaotic orbit whose later iterates might differ substantially because of small floating-point differences.</p>
+<p>Julia does not make every loop fast by magic. Type instability, unnecessary memory allocation, inefficient memory access, and poorly chosen algorithms can still cause performance problems. The important distinction is that ordinary Julia code gives us access to a compiler capable of optimizing the numerical work we write ourselves.</p>
+<h2 id="the-little-dot-that-does-quite-a-lot" tabindex="-1">The little dot that does quite a lot
+  <a class="heading-link" href="#the-little-dot-that-does-quite-a-lot" aria-label="Link to section The little dot that does quite a lot">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Of course, not every computation needs an explicit loop. Suppose we want to evaluate the function</p>
+$$
 f(x)=\sin(x)^2+\cos(x)^2
-$$<p>at a million points. In Julia, we might start with a scalar function and then apply it element by element.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>f</span><span class=p>(</span><span class=n>x</span><span class=p>)</span> <span class=o>=</span> <span class=n>sin</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>^</span><span class=mi>2</span> <span class=o>+</span> <span class=n>cos</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>^</span><span class=mi>2</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>x</span> <span class=o>=</span> <span class=n>range</span><span class=p>(</span><span class=mf>0.0</span><span class=p>,</span> <span class=mi>2</span><span class=nb>π</span><span class=p>;</span> <span class=n>length</span><span class=o>=</span><span class=mi>1_000_000</span><span class=p>)</span>
-</span></span><span class=line><span class=cl><span class=n>y</span> <span class=o>=</span> <span class=n>f</span><span class=o>.</span><span class=p>(</span><span class=n>x</span><span class=p>)</span>
-</span></span></code></pre></div><p>The dot in <code>f.(x)</code> is the broadcasting syntax. It works with user-defined functions, not only a predefined collection of vectorized numerical operations. A more explicit expression is also possible:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>y</span> <span class=o>=</span> <span class=n>sin</span><span class=o>.</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>.^</span><span class=mi>2</span> <span class=o>.+</span> <span class=n>cos</span><span class=o>.</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>.^</span><span class=mi>2</span>
-</span></span></code></pre></div><p>Or, if <code>y</code> has already been allocated:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=nd>@.</span> <span class=n>y</span> <span class=o>=</span> <span class=n>sin</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>^</span><span class=mi>2</span> <span class=o>+</span> <span class=n>cos</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>^</span><span class=mi>2</span>
-</span></span></code></pre></div><p>The macro inserts the broadcasting dots, including the dot on the assignment, so the result can be written into the existing destination.</p><p>Equivalent array expressions in NumPy and MATLAB are quite readable too.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=n>y</span> <span class=o>=</span> <span class=n>np</span><span class=o>.</span><span class=n>sin</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>**</span><span class=mi>2</span> <span class=o>+</span> <span class=n>np</span><span class=o>.</span><span class=n>cos</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>**</span><span class=mi>2</span>
-</span></span></code></pre></div><div class=highlight><pre tabindex=0 class=chroma><code class=language-matlab data-lang=matlab><span class=line><span class=cl><span class=n>y</span> <span class=p>=</span> <span class=nb>sin</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>.^</span><span class=mi>2</span> <span class=o>+</span> <span class=nb>cos</span><span class=p>(</span><span class=n>x</span><span class=p>)</span><span class=o>.^</span><span class=mi>2</span><span class=p>;</span>
-</span></span></code></pre></div><p>What distinguishes Julia&rsquo;s dot notation is its fusion semantics. Nested broadcast operations are combined into one traversal rather than requiring an intermediate array for each operation. The Julia compiler can evaluate the sine, cosine, powers, and addition for one element before moving on to the next. For large arrays, avoiding temporary allocations can be as important as reducing the arithmetic work itself.</p><p>NumPy can avoid some temporaries with explicit output buffers, and tools such as NumExpr or JAX can fuse suitable expressions. MATLAB also has execution optimizations, so one should not infer the exact number of allocations from its syntax alone. Julia&rsquo;s appealing property is that fusion is expressed directly through a consistent language-level mechanism. It is described in detail in Steven G. Johnson&rsquo;s article <a href=https://julialang.org/blog/2017/01/moredots/><em>More Dots: Syntactic Loop Fusion in Julia</em></a>.</p><p>The example has a small mathematical joke, of course: we know the answer is one for every real input. In floating-point arithmetic, the computed result may differ slightly from one due to rounding. The purpose here is to illustrate the way several operations compose, not to propose an efficient algorithm for constructing an array of ones.</p><h2 id=a-bit-of-functional-programming tabindex=-1>A bit of functional programming <a class=heading-link href=#a-bit-of-functional-programming aria-label="A bit of functional programming">#</a></h2><p>Another feature I particularly like is the pipe operator, <code>|></code>. Julia is not a purely functional language, and I do not write all my Julia code in a functional style. Nevertheless, being able to pass functions around, compose them, and chain operations together is convenient for the sort of data analysis we often do in physics.</p><p>Suppose we want to calculate the root mean square (RMS) of $N$ electric field samples,</p>$$
+$$<p>at a million points. In Julia, we might start with a scalar function and then apply it element by element.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">range</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">2</span><span class="nb">π</span><span class="p">;</span> <span class="n">length</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span></span></code></pre></div><p>The dot in <code>f.(x)</code> is the broadcasting syntax. It works with user-defined functions, not only a predefined collection of vectorized numerical operations. A more explicit expression is also possible:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="n">sin</span><span class="o">.</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span> <span class="o">.+</span> <span class="n">cos</span><span class="o">.</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span>
+</span></span></code></pre></div><p>Or, if <code>y</code> has already been allocated:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="nd">@.</span> <span class="n">y</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span>
+</span></span></code></pre></div><p>The macro inserts the broadcasting dots, including the dot on the assignment, so the result can be written into the existing destination.</p>
+<p>Equivalent array expressions in NumPy and MATLAB are quite readable too.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">y</span> <span class="p">=</span> <span class="nb">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span> <span class="o">+</span> <span class="nb">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span><span class="p">;</span>
+</span></span></code></pre></div><p>What distinguishes Julia&rsquo;s dot notation is its fusion semantics. Nested broadcast operations are combined into one traversal rather than requiring an intermediate array for each operation. The Julia compiler can evaluate the sine, cosine, powers, and addition for one element before moving on to the next. For large arrays, avoiding temporary allocations can be as important as reducing the arithmetic work itself.</p>
+<p>NumPy can avoid some temporaries with explicit output buffers, and tools such as NumExpr or JAX can fuse suitable expressions. MATLAB also has execution optimizations, so one should not infer the exact number of allocations from its syntax alone. Julia&rsquo;s appealing property is that fusion is expressed directly through a consistent language-level mechanism. It is described in detail in Steven G. Johnson&rsquo;s article <a href="https://julialang.org/blog/2017/01/moredots/"><em>More Dots: Syntactic Loop Fusion in Julia</em></a>.</p>
+<p>The example has a small mathematical joke, of course: we know the answer is one for every real input. In floating-point arithmetic, the computed result may differ slightly from one due to rounding. The purpose here is to illustrate the way several operations compose, not to propose an efficient algorithm for constructing an array of ones.</p>
+<h2 id="a-bit-of-functional-programming" tabindex="-1">A bit of functional programming
+  <a class="heading-link" href="#a-bit-of-functional-programming" aria-label="Link to section A bit of functional programming">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Another feature I particularly like is the pipe operator, <code>|&gt;</code>. Julia is not a purely functional language, and I do not write all my Julia code in a functional style. Nevertheless, being able to pass functions around, compose them, and chain operations together is convenient for the sort of data analysis we often do in physics.</p>
+<p>Suppose we want to calculate the root mean square (RMS) of $N$ electric field samples,</p>
+$$
 E_{\mathrm{rms}}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}\lvert E_i\rvert^2}.
-$$<p>For a nonempty collection of samples, we can write the calculation in the usual nested form.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>using</span> <span class=n>Statistics</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>E</span> <span class=o>=</span> <span class=p>[</span><span class=mf>0.0</span><span class=p>,</span> <span class=mf>2.0</span><span class=p>,</span> <span class=mf>0.0</span><span class=p>,</span> <span class=o>-</span><span class=mf>2.0</span><span class=p>]</span>
-</span></span><span class=line><span class=cl><span class=n>E_rms</span> <span class=o>=</span> <span class=n>sqrt</span><span class=p>(</span><span class=n>mean</span><span class=p>(</span><span class=n>abs2</span><span class=o>.</span><span class=p>(</span><span class=n>E</span><span class=p>)))</span>
-</span></span></code></pre></div><p>I can also write it as a sequence of transformations:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>E_rms</span> <span class=o>=</span> <span class=n>E</span> <span class=o>|&gt;</span> <span class=p>(</span><span class=n>x</span> <span class=o>-&gt;</span> <span class=n>abs2</span><span class=o>.</span><span class=p>(</span><span class=n>x</span><span class=p>))</span> <span class=o>|&gt;</span> <span class=n>mean</span> <span class=o>|&gt;</span> <span class=n>sqrt</span>
-</span></span></code></pre></div><p>The result in both cases is $\sqrt{2}\approx1.4142$, in the same units as the samples. The pipe operator passes the result of one expression to the function on its right. In other words, <code>x |> f |> g</code> is equivalent to <code>g(f(x))</code>. Instead of reading nested function calls from the inside out, I can follow the data from left to right: square the magnitudes, take the mean, and finally take the square root.</p><p>We could write the same calculation in NumPy and MATLAB, respectively, as</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=n>E_rms</span> <span class=o>=</span> <span class=n>np</span><span class=o>.</span><span class=n>sqrt</span><span class=p>(</span><span class=n>np</span><span class=o>.</span><span class=n>mean</span><span class=p>(</span><span class=n>np</span><span class=o>.</span><span class=n>abs</span><span class=p>(</span><span class=n>E</span><span class=p>)</span><span class=o>**</span><span class=mi>2</span><span class=p>))</span>
-</span></span></code></pre></div><div class=highlight><pre tabindex=0 class=chroma><code class=language-matlab data-lang=matlab><span class=line><span class=cl><span class=n>E_rms</span> <span class=p>=</span> <span class=nb>sqrt</span><span class=p>(</span><span class=n>mean</span><span class=p>(</span><span class=nb>abs</span><span class=p>(</span><span class=n>E</span><span class=p>)</span><span class=o>.^</span><span class=mi>2</span><span class=p>));</span>
-</span></span></code></pre></div><p>Neither expression is difficult to read. The advantage of a pipeline becomes more apparent as additional transformations are introduced, especially when they are conceptually distinct stages of the analysis. Python and MATLAB can of course use intermediate variables or helper functions to obtain similarly readable code; what I enjoy is having the pipeline notation available directly in Julia.</p><p>Julia also has a function composition operator, <code>∘</code> (entered with <code>\circ</code> followed by Tab). Whereas a pipe applies a function to a value, composition constructs a function that we can apply later.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>rms_composed</span> <span class=o>=</span> <span class=n>sqrt</span> <span class=o>∘</span> <span class=n>mean</span> <span class=o>∘</span> <span class=p>(</span><span class=n>x</span> <span class=o>-&gt;</span> <span class=n>abs2</span><span class=o>.</span><span class=p>(</span><span class=n>x</span><span class=p>))</span>
-</span></span><span class=line><span class=cl><span class=n>rms_composed</span><span class=p>(</span><span class=n>E</span><span class=p>)</span>
-</span></span></code></pre></div><p>The rightmost function is evaluated first, so the composition is read in the same order as the mathematical notation $f\circ g$. This is particularly useful when a transformation is to be reused on several datasets. We can also express the same RMS calculation more economically without creating an intermediate array of squared magnitudes:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>rms</span><span class=p>(</span><span class=n>E</span><span class=p>)</span> <span class=o>=</span> <span class=n>mean</span><span class=p>(</span><span class=n>abs2</span><span class=p>,</span> <span class=n>E</span><span class=p>)</span> <span class=o>|&gt;</span> <span class=n>sqrt</span>
-</span></span></code></pre></div><p>The two approaches illustrate a distinction worth remembering: chaining functions is a way of expressing a computation, not a guarantee of loop fusion or the absence of allocations. I use the style when it makes the flow of a calculation easier to follow, and use an explicit loop or an intermediate variable when that is clearer.</p><h2 id=multiple-dispatch-the-part-i-find-most-interesting tabindex=-1>Multiple dispatch: the part I find most interesting <a class=heading-link href=#multiple-dispatch-the-part-i-find-most-interesting aria-label="Multiple dispatch: the part I find most interesting">#</a></h2><p>In mathematics, a function is often understood in terms of what it does to the objects it receives. Multiplication, for instance, means different things when applied to two scalars, a scalar and a vector, or two matrices. We use the same symbol because these operations share a mathematical interpretation, despite having different implementations.</p><p>Julia organizes functions in a similar way. A function can have several methods, and the language selects an applicable method using the types of all its positional arguments. This mechanism is called <em>multiple dispatch</em>.</p><p>As a simple example, consider two types of models for a subsurface property: a homogeneous medium and a two-layer medium. We also distinguish between a point observation and an interval observation. For simplicity, the predicted quantity is just the local or interval-averaged property, not the response of an actual geophysical instrument. Assume that each interval has positive length.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>struct</span> <span class=kt>Homogeneous</span><span class=p>{</span><span class=kt>T</span><span class=p>}</span>
-</span></span><span class=line><span class=cl>    <span class=n>value</span><span class=o>::</span><span class=kt>T</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=k>struct</span> <span class=kt>TwoLayer</span><span class=p>{</span><span class=kt>T</span><span class=p>}</span>
-</span></span><span class=line><span class=cl>    <span class=n>upper</span><span class=o>::</span><span class=kt>T</span>
-</span></span><span class=line><span class=cl>    <span class=n>lower</span><span class=o>::</span><span class=kt>T</span>
-</span></span><span class=line><span class=cl>    <span class=n>interface</span><span class=o>::</span><span class=kt>T</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=k>struct</span> <span class=kt>Point</span><span class=p>{</span><span class=kt>T</span><span class=p>}</span>
-</span></span><span class=line><span class=cl>    <span class=n>z</span><span class=o>::</span><span class=kt>T</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=k>struct</span> <span class=kt>Interval</span><span class=p>{</span><span class=kt>T</span><span class=p>}</span>
-</span></span><span class=line><span class=cl>    <span class=n>z₁</span><span class=o>::</span><span class=kt>T</span>
-</span></span><span class=line><span class=cl>    <span class=n>z₂</span><span class=o>::</span><span class=kt>T</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>predict</span><span class=p>(</span><span class=n>m</span><span class=o>::</span><span class=kt>Homogeneous</span><span class=p>,</span> <span class=n>obs</span><span class=o>::</span><span class=kt>Point</span><span class=p>)</span> <span class=o>=</span> <span class=n>m</span><span class=o>.</span><span class=n>value</span>
-</span></span><span class=line><span class=cl><span class=n>predict</span><span class=p>(</span><span class=n>m</span><span class=o>::</span><span class=kt>Homogeneous</span><span class=p>,</span> <span class=n>obs</span><span class=o>::</span><span class=kt>Interval</span><span class=p>)</span> <span class=o>=</span> <span class=n>m</span><span class=o>.</span><span class=n>value</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=k>function</span> <span class=n>predict</span><span class=p>(</span><span class=n>m</span><span class=o>::</span><span class=kt>TwoLayer</span><span class=p>,</span> <span class=n>obs</span><span class=o>::</span><span class=kt>Point</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>obs</span><span class=o>.</span><span class=n>z</span> <span class=o>&lt;</span> <span class=n>m</span><span class=o>.</span><span class=n>interface</span> <span class=o>?</span> <span class=n>m</span><span class=o>.</span><span class=n>upper</span> <span class=o>:</span> <span class=n>m</span><span class=o>.</span><span class=n>lower</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=k>function</span> <span class=n>predict</span><span class=p>(</span><span class=n>m</span><span class=o>::</span><span class=kt>TwoLayer</span><span class=p>,</span> <span class=n>obs</span><span class=o>::</span><span class=kt>Interval</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>L</span> <span class=o>=</span> <span class=n>obs</span><span class=o>.</span><span class=n>z₂</span> <span class=o>-</span> <span class=n>obs</span><span class=o>.</span><span class=n>z₁</span>
-</span></span><span class=line><span class=cl>    <span class=n>L</span> <span class=o>&gt;</span> <span class=mi>0</span> <span class=o>||</span> <span class=n>throw</span><span class=p>(</span><span class=kt>ArgumentError</span><span class=p>(</span><span class=s>&#34;Invalid interval&#34;</span><span class=p>))</span>
-</span></span><span class=line><span class=cl>    <span class=n>L₁</span> <span class=o>=</span> <span class=n>clamp</span><span class=p>(</span><span class=n>m</span><span class=o>.</span><span class=n>interface</span> <span class=o>-</span> <span class=n>obs</span><span class=o>.</span><span class=n>z₁</span><span class=p>,</span> <span class=n>zero</span><span class=p>(</span><span class=n>L</span><span class=p>),</span> <span class=n>L</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>L₂</span> <span class=o>=</span> <span class=n>L</span> <span class=o>-</span> <span class=n>L₁</span>
-</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=p>(</span><span class=n>L₁</span> <span class=o>*</span> <span class=n>m</span><span class=o>.</span><span class=n>upper</span> <span class=o>+</span> <span class=n>L₂</span> <span class=o>*</span> <span class=n>m</span><span class=o>.</span><span class=n>lower</span><span class=p>)</span> <span class=o>/</span> <span class=n>L</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span></code></pre></div><p>We have a single function, <code>predict</code>, with four methods. We can now write</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>m</span> <span class=o>=</span> <span class=n>TwoLayer</span><span class=p>(</span><span class=mf>100.0</span><span class=p>,</span> <span class=mf>50.0</span><span class=p>,</span> <span class=mf>10.0</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>predict</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>Point</span><span class=p>(</span><span class=mf>5.0</span><span class=p>))</span>            <span class=c># 100.0</span>
-</span></span><span class=line><span class=cl><span class=n>predict</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>Point</span><span class=p>(</span><span class=mf>15.0</span><span class=p>))</span>           <span class=c># 50.0</span>
-</span></span><span class=line><span class=cl><span class=n>predict</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>Interval</span><span class=p>(</span><span class=mf>5.0</span><span class=p>,</span> <span class=mf>15.0</span><span class=p>))</span>   <span class=c># 75.0</span>
-</span></span></code></pre></div><p>The last prediction averages equal lengths of the two layers. Neither the user of the function nor the caller needs to choose a method name corresponding to the combination of model and observation. The types already provide that information.</p><p>In conventional object-oriented Python, one might attach <code>predict</code> to the model object and then inspect the type of the observation inside that method. Python also offers <code>functools.singledispatch</code> and third-party multiple-dispatch libraries. MATLAB supports object-oriented method dispatch and operator overloading. Multiple dispatch is therefore not a capability exclusive to Julia.</p><p>The difference is how thoroughly it is incorporated into Julia&rsquo;s design. Arithmetic, numerical functions, array operations, and many package interfaces are built around generic functions with extensible methods. Users are encouraged to define new methods for their own types instead of creating an entirely separate set of operations.</p><p>That also means the authors of a model type and an observation type need not anticipate every combination in advance. A third package can provide the method that connects them. This openness is particularly useful when the mathematical objects we work with are continually being extended.</p><p>There is a responsibility that comes with it: extending a function owned by another package for argument types that we do not own can introduce conflicts, a practice known in Julia as <em>type piracy</em>. Method ambiguities are possible as well. Multiple dispatch is a powerful way of organizing code, not an excuse to define arbitrary behavior for everything.</p><h2 id=what-if-a-number-is-more-than-a-floating-point-number tabindex=-1>What if a number is more than a floating-point number? <a class=heading-link href=#what-if-a-number-is-more-than-a-floating-point-number aria-label="What if a number is more than a floating-point number?">#</a></h2><p>The usefulness of multiple dispatch becomes clearer when we stop treating a number as synonymous with a <code>Float64</code>.</p><p>Suppose we define the function</p>$$
+$$<p>For a nonempty collection of samples, we can write the calculation in the usual nested form.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">Statistics</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">E</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">E_rms</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">mean</span><span class="p">(</span><span class="n">abs2</span><span class="o">.</span><span class="p">(</span><span class="n">E</span><span class="p">)))</span>
+</span></span></code></pre></div><p>I can also write it as a sequence of transformations:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">E_rms</span> <span class="o">=</span> <span class="n">E</span> <span class="o">|&gt;</span> <span class="p">(</span><span class="n">x</span> <span class="o">-&gt;</span> <span class="n">abs2</span><span class="o">.</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">|&gt;</span> <span class="n">mean</span> <span class="o">|&gt;</span> <span class="n">sqrt</span>
+</span></span></code></pre></div><p>The result in both cases is $\sqrt{2}\approx1.4142$, in the same units as the samples. The pipe operator passes the result of one expression to the function on its right. In other words, <code>x |&gt; f |&gt; g</code> is equivalent to <code>g(f(x))</code>. Instead of reading nested function calls from the inside out, I can follow the data from left to right: square the magnitudes, take the mean, and finally take the square root.</p>
+<p>We could write the same calculation in NumPy and MATLAB, respectively, as</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">E_rms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">E</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">E_rms</span> <span class="p">=</span> <span class="nb">sqrt</span><span class="p">(</span><span class="n">mean</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">E</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span><span class="p">));</span>
+</span></span></code></pre></div><p>Neither expression is difficult to read. The advantage of a pipeline becomes more apparent as additional transformations are introduced, especially when they are conceptually distinct stages of the analysis. Python and MATLAB can of course use intermediate variables or helper functions to obtain similarly readable code; what I enjoy is having the pipeline notation available directly in Julia.</p>
+<p>Julia also has a function composition operator, <code>∘</code> (entered with <code>\circ</code> followed by Tab). Whereas a pipe applies a function to a value, composition constructs a function that we can apply later.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">rms_composed</span> <span class="o">=</span> <span class="n">sqrt</span> <span class="o">∘</span> <span class="n">mean</span> <span class="o">∘</span> <span class="p">(</span><span class="n">x</span> <span class="o">-&gt;</span> <span class="n">abs2</span><span class="o">.</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">rms_composed</span><span class="p">(</span><span class="n">E</span><span class="p">)</span>
+</span></span></code></pre></div><p>The rightmost function is evaluated first, so the composition is read in the same order as the mathematical notation $f\circ g$. This is particularly useful when a transformation is to be reused on several datasets. We can also express the same RMS calculation more economically without creating an intermediate array of squared magnitudes:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">rms</span><span class="p">(</span><span class="n">E</span><span class="p">)</span> <span class="o">=</span> <span class="n">mean</span><span class="p">(</span><span class="n">abs2</span><span class="p">,</span> <span class="n">E</span><span class="p">)</span> <span class="o">|&gt;</span> <span class="n">sqrt</span>
+</span></span></code></pre></div><p>The two approaches illustrate a distinction worth remembering: chaining functions is a way of expressing a computation, not a guarantee of loop fusion or the absence of allocations. I use the style when it makes the flow of a calculation easier to follow, and use an explicit loop or an intermediate variable when that is clearer.</p>
+<h2 id="multiple-dispatch-the-part-i-find-most-interesting" tabindex="-1">Multiple dispatch: the part I find most interesting
+  <a class="heading-link" href="#multiple-dispatch-the-part-i-find-most-interesting" aria-label="Link to section Multiple dispatch: the part I find most interesting">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>In mathematics, a function is often understood in terms of what it does to the objects it receives. Multiplication, for instance, means different things when applied to two scalars, a scalar and a vector, or two matrices. We use the same symbol because these operations share a mathematical interpretation, despite having different implementations.</p>
+<p>Julia organizes functions in a similar way. A function can have several methods, and the language selects an applicable method using the types of all its positional arguments. This mechanism is called <em>multiple dispatch</em>.</p>
+<p>As a simple example, consider two types of models for a subsurface property: a homogeneous medium and a two-layer medium. We also distinguish between a point observation and an interval observation. For simplicity, the predicted quantity is just the local or interval-averaged property, not the response of an actual geophysical instrument. Assume that each interval has positive length.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">struct</span> <span class="kt">Homogeneous</span><span class="p">{</span><span class="kt">T</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="n">value</span><span class="o">::</span><span class="kt">T</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">struct</span> <span class="kt">TwoLayer</span><span class="p">{</span><span class="kt">T</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="n">upper</span><span class="o">::</span><span class="kt">T</span>
+</span></span><span class="line"><span class="cl">    <span class="n">lower</span><span class="o">::</span><span class="kt">T</span>
+</span></span><span class="line"><span class="cl">    <span class="n">interface</span><span class="o">::</span><span class="kt">T</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">struct</span> <span class="kt">Point</span><span class="p">{</span><span class="kt">T</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="n">z</span><span class="o">::</span><span class="kt">T</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">struct</span> <span class="kt">Interval</span><span class="p">{</span><span class="kt">T</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="n">z₁</span><span class="o">::</span><span class="kt">T</span>
+</span></span><span class="line"><span class="cl">    <span class="n">z₂</span><span class="o">::</span><span class="kt">T</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">predict</span><span class="p">(</span><span class="n">m</span><span class="o">::</span><span class="kt">Homogeneous</span><span class="p">,</span> <span class="n">obs</span><span class="o">::</span><span class="kt">Point</span><span class="p">)</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">value</span>
+</span></span><span class="line"><span class="cl"><span class="n">predict</span><span class="p">(</span><span class="n">m</span><span class="o">::</span><span class="kt">Homogeneous</span><span class="p">,</span> <span class="n">obs</span><span class="o">::</span><span class="kt">Interval</span><span class="p">)</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">value</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="n">predict</span><span class="p">(</span><span class="n">m</span><span class="o">::</span><span class="kt">TwoLayer</span><span class="p">,</span> <span class="n">obs</span><span class="o">::</span><span class="kt">Point</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">obs</span><span class="o">.</span><span class="n">z</span> <span class="o">&lt;</span> <span class="n">m</span><span class="o">.</span><span class="n">interface</span> <span class="o">?</span> <span class="n">m</span><span class="o">.</span><span class="n">upper</span> <span class="o">:</span> <span class="n">m</span><span class="o">.</span><span class="n">lower</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="n">predict</span><span class="p">(</span><span class="n">m</span><span class="o">::</span><span class="kt">TwoLayer</span><span class="p">,</span> <span class="n">obs</span><span class="o">::</span><span class="kt">Interval</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">L</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">z₂</span> <span class="o">-</span> <span class="n">obs</span><span class="o">.</span><span class="n">z₁</span>
+</span></span><span class="line"><span class="cl">    <span class="n">L</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="o">||</span> <span class="n">throw</span><span class="p">(</span><span class="kt">ArgumentError</span><span class="p">(</span><span class="s">&#34;Invalid interval&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">    <span class="n">L₁</span> <span class="o">=</span> <span class="n">clamp</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">interface</span> <span class="o">-</span> <span class="n">obs</span><span class="o">.</span><span class="n">z₁</span><span class="p">,</span> <span class="n">zero</span><span class="p">(</span><span class="n">L</span><span class="p">),</span> <span class="n">L</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">L₂</span> <span class="o">=</span> <span class="n">L</span> <span class="o">-</span> <span class="n">L₁</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">(</span><span class="n">L₁</span> <span class="o">*</span> <span class="n">m</span><span class="o">.</span><span class="n">upper</span> <span class="o">+</span> <span class="n">L₂</span> <span class="o">*</span> <span class="n">m</span><span class="o">.</span><span class="n">lower</span><span class="p">)</span> <span class="o">/</span> <span class="n">L</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></div><p>We have a single function, <code>predict</code>, with four methods. We can now write</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">m</span> <span class="o">=</span> <span class="n">TwoLayer</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">predict</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">Point</span><span class="p">(</span><span class="mf">5.0</span><span class="p">))</span>            <span class="c"># 100.0</span>
+</span></span><span class="line"><span class="cl"><span class="n">predict</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">Point</span><span class="p">(</span><span class="mf">15.0</span><span class="p">))</span>           <span class="c"># 50.0</span>
+</span></span><span class="line"><span class="cl"><span class="n">predict</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">Interval</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">))</span>   <span class="c"># 75.0</span>
+</span></span></code></pre></div><p>The last prediction averages equal lengths of the two layers. Neither the user of the function nor the caller needs to choose a method name corresponding to the combination of model and observation. The types already provide that information.</p>
+<p>In conventional object-oriented Python, one might attach <code>predict</code> to the model object and then inspect the type of the observation inside that method. Python also offers <code>functools.singledispatch</code> and third-party multiple-dispatch libraries. MATLAB supports object-oriented method dispatch and operator overloading. Multiple dispatch is therefore not a capability exclusive to Julia.</p>
+<p>The difference is how thoroughly it is incorporated into Julia&rsquo;s design. Arithmetic, numerical functions, array operations, and many package interfaces are built around generic functions with extensible methods. Users are encouraged to define new methods for their own types instead of creating an entirely separate set of operations.</p>
+<p>That also means the authors of a model type and an observation type need not anticipate every combination in advance. A third package can provide the method that connects them. This openness is particularly useful when the mathematical objects we work with are continually being extended.</p>
+<p>There is a responsibility that comes with it: extending a function owned by another package for argument types that we do not own can introduce conflicts, a practice known in Julia as <em>type piracy</em>. Method ambiguities are possible as well. Multiple dispatch is a powerful way of organizing code, not an excuse to define arbitrary behavior for everything.</p>
+<h2 id="what-if-a-number-is-more-than-a-floating-point-number" tabindex="-1">What if a number is more than a floating-point number?
+  <a class="heading-link" href="#what-if-a-number-is-more-than-a-floating-point-number" aria-label="Link to section What if a number is more than a floating-point number?">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>The usefulness of multiple dispatch becomes clearer when we stop treating a number as synonymous with a <code>Float64</code>.</p>
+<p>Suppose we define the function</p>
+$$
 f(x)=x^2+2x+1.
-$$<p>In Julia, the implementation is simply</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>f</span><span class=p>(</span><span class=n>x</span><span class=p>)</span> <span class=o>=</span> <span class=n>x</span><span class=o>^</span><span class=mi>2</span> <span class=o>+</span> <span class=mi>2</span><span class=n>x</span> <span class=o>+</span> <span class=mi>1</span>
-</span></span></code></pre></div><p>There is no type annotation on <code>x</code>. Nevertheless, the compiler can specialize the function when it is called with an integer, a floating-point number, or another supported numeric type.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>f</span><span class=p>(</span><span class=mi>2</span><span class=p>)</span>             <span class=c># 9</span>
-</span></span><span class=line><span class=cl><span class=n>f</span><span class=p>(</span><span class=mf>0.5</span><span class=p>)</span>           <span class=c># 2.25</span>
-</span></span><span class=line><span class=cl><span class=n>f</span><span class=p>(</span><span class=mi>1</span><span class=o>//</span><span class=mi>2</span><span class=p>)</span>          <span class=c># 9//4</span>
-</span></span><span class=line><span class=cl><span class=n>f</span><span class=p>(</span><span class=mi>1</span> <span class=o>+</span> <span class=mi>2</span><span class=nb>im</span><span class=p>)</span>       <span class=c># 0 + 8im</span>
-</span></span><span class=line><span class=cl><span class=n>f</span><span class=p>(</span><span class=sa>big</span><span class=s>&#34;0.5&#34;</span><span class=p>)</span>      <span class=c># BigFloat result</span>
-</span></span></code></pre></div><p>The expression <code>1//2</code> constructs a rational number, allowing the third calculation to be performed exactly. The last calculation uses arbitrary-precision floating-point arithmetic. This does not mean floating-point arithmetic becomes exact, nor does it make Julia the only language with rational or high-precision numbers. Python has <code>fractions.Fraction</code> and <code>decimal.Decimal</code>, for example, and MATLAB supports extended numerical representations through tools such as Symbolic Math Toolbox.</p><p>The point is that the same function can work with all of them in Julia, provided that the operations used in the function have appropriate methods for the supplied types. This is what makes generic numerical code interesting: the mathematical operation can remain unchanged even when the representation of the numbers changes.</p><h3 id=numbers-with-physical-units-and-uncertainties tabindex=-1>Numbers with physical units and uncertainties <a class=heading-link href=#numbers-with-physical-units-and-uncertainties aria-label="Numbers with physical units and uncertainties">#</a></h3><p>A useful example for experimental physics is the calculation of density,</p>$$
+$$<p>In Julia, the implementation is simply</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span></code></pre></div><p>There is no type annotation on <code>x</code>. Nevertheless, the compiler can specialize the function when it is called with an integer, a floating-point number, or another supported numeric type.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>             <span class="c"># 9</span>
+</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>           <span class="c"># 2.25</span>
+</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="o">//</span><span class="mi">2</span><span class="p">)</span>          <span class="c"># 9//4</span>
+</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span><span class="nb">im</span><span class="p">)</span>       <span class="c"># 0 + 8im</span>
+</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="p">(</span><span class="sa">big</span><span class="s">&#34;0.5&#34;</span><span class="p">)</span>      <span class="c"># BigFloat result</span>
+</span></span></code></pre></div><p>The expression <code>1//2</code> constructs a rational number, allowing the third calculation to be performed exactly. The last calculation uses arbitrary-precision floating-point arithmetic. This does not mean floating-point arithmetic becomes exact, nor does it make Julia the only language with rational or high-precision numbers. Python has <code>fractions.Fraction</code> and <code>decimal.Decimal</code>, for example, and MATLAB supports extended numerical representations through tools such as Symbolic Math Toolbox.</p>
+<p>The point is that the same function can work with all of them in Julia, provided that the operations used in the function have appropriate methods for the supplied types. This is what makes generic numerical code interesting: the mathematical operation can remain unchanged even when the representation of the numbers changes.</p>
+<h3 id="numbers-with-physical-units-and-uncertainties" tabindex="-1">Numbers with physical units and uncertainties
+  <a class="heading-link" href="#numbers-with-physical-units-and-uncertainties" aria-label="Link to section Numbers with physical units and uncertainties">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>A useful example for experimental physics is the calculation of density,</p>
+$$
 \rho=\frac{m}{V}.
-$$<p>If the mass and volume are obtained from independent measurements with standard uncertainties, first-order propagation gives</p>$$
+$$<p>If the mass and volume are obtained from independent measurements with standard uncertainties, first-order propagation gives</p>
+$$
 u_\rho=\sqrt{\left(\frac{u_m}{V}\right)^2+\left(\frac{m u_V}{V^2}\right)^2}.
-$$<p>Consider the measurements $m=(10.0\pm0.1)\;\mathrm{g}$ and $V=(3.0\pm0.1)\;\mathrm{cm^3}$. We could calculate the density and its uncertainty separately, as in the equation above. Alternatively, we can use two Julia packages, <code>Measurements.jl</code> and <code>Unitful.jl</code>.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>using</span> <span class=n>Measurements</span><span class=p>,</span> <span class=n>Unitful</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>ρ</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>V</span><span class=p>)</span> <span class=o>=</span> <span class=n>m</span> <span class=o>/</span> <span class=n>V</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>m</span> <span class=o>=</span> <span class=p>(</span><span class=mf>10.0</span> <span class=o>±</span> <span class=mf>0.1</span><span class=p>)</span> <span class=o>*</span> <span class=sa>u</span><span class=s>&#34;g&#34;</span>
-</span></span><span class=line><span class=cl><span class=n>V</span> <span class=o>=</span> <span class=p>(</span><span class=mf>3.0</span> <span class=o>±</span> <span class=mf>0.1</span><span class=p>)</span> <span class=o>*</span> <span class=sa>u</span><span class=s>&#34;cm^3&#34;</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>ρ</span><span class=p>(</span><span class=n>m</span><span class=p>,</span> <span class=n>V</span><span class=p>)</span>
-</span></span></code></pre></div><p>The result is approximately</p>$$
+$$<p>Consider the measurements $m=(10.0\pm0.1)\;\mathrm{g}$ and $V=(3.0\pm0.1)\;\mathrm{cm^3}$. We could calculate the density and its uncertainty separately, as in the equation above. Alternatively, we can use two Julia packages, <code>Measurements.jl</code> and <code>Unitful.jl</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">Measurements</span><span class="p">,</span> <span class="n">Unitful</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">ρ</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span> <span class="o">=</span> <span class="n">m</span> <span class="o">/</span> <span class="n">V</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="mf">10.0</span> <span class="o">±</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="sa">u</span><span class="s">&#34;g&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">V</span> <span class="o">=</span> <span class="p">(</span><span class="mf">3.0</span> <span class="o">±</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="sa">u</span><span class="s">&#34;cm^3&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">ρ</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span>
+</span></span></code></pre></div><p>The result is approximately</p>
+$$
 \rho=(3.33\pm0.12)\;\mathrm{g/cm^3}.
-$$<p>What is particularly satisfying about this example is the function <code>ρ</code>. It has no knowledge of units or uncertainty propagation. The package-defined numeric types and their arithmetic methods carry the additional information. The same function still works if we pass two plain numbers to it.</p><p>The uncertainty here is obtained through linear propagation, not through a general probabilistic simulation. <code>Measurements.jl</code> can also track functional correlations arising from reuse of the same uncertain quantity. <code>Unitful.jl</code>, meanwhile, can check dimensional compatibility and perform unit conversions. Neither package removes the need to establish appropriate physical assumptions or to account for systematic uncertainties in the original measurements.</p><p>Python has analogous packages, including Pint and uncertainties. Their existence is a useful reminder that the underlying idea is not exclusive to Julia. What makes the Julia example interesting is how naturally these extensions fit into the generic arithmetic used throughout its scientific ecosystem.</p><h3 id=differentiation-without-rewriting-the-objective-function tabindex=-1>Differentiation without rewriting the objective function <a class=heading-link href=#differentiation-without-rewriting-the-objective-function aria-label="Differentiation without rewriting the objective function">#</a></h3><p>In inverse problems and numerical optimization, we frequently need derivatives of a function. Consider the Rosenbrock objective,</p>$$
+$$<p>What is particularly satisfying about this example is the function <code>ρ</code>. It has no knowledge of units or uncertainty propagation. The package-defined numeric types and their arithmetic methods carry the additional information. The same function still works if we pass two plain numbers to it.</p>
+<p>The uncertainty here is obtained through linear propagation, not through a general probabilistic simulation. <code>Measurements.jl</code> can also track functional correlations arising from reuse of the same uncertain quantity. <code>Unitful.jl</code>, meanwhile, can check dimensional compatibility and perform unit conversions. Neither package removes the need to establish appropriate physical assumptions or to account for systematic uncertainties in the original measurements.</p>
+<p>Python has analogous packages, including Pint and uncertainties. Their existence is a useful reminder that the underlying idea is not exclusive to Julia. What makes the Julia example interesting is how naturally these extensions fit into the generic arithmetic used throughout its scientific ecosystem.</p>
+<h3 id="differentiation-without-rewriting-the-objective-function" tabindex="-1">Differentiation without rewriting the objective function
+  <a class="heading-link" href="#differentiation-without-rewriting-the-objective-function" aria-label="Link to section Differentiation without rewriting the objective function">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>In inverse problems and numerical optimization, we frequently need derivatives of a function. Consider the Rosenbrock objective,</p>
+$$
 \Phi(\mathbf{m})=(1-m_1)^2+100(m_2-m_1^2)^2.
-$$<p>We could derive its gradient by hand,</p>$$
+$$<p>We could derive its gradient by hand,</p>
+$$
 \nabla\Phi=\begin{bmatrix}
 -2(1-m_1)-400m_1(m_2-m_1^2)\\
 200(m_2-m_1^2)
 \end{bmatrix},
-$$<p>or use automatic differentiation to obtain the gradient directly from our implementation.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>using</span> <span class=n>ForwardDiff</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>Φ</span><span class=p>(</span><span class=n>m</span><span class=p>)</span> <span class=o>=</span> <span class=p>(</span><span class=mi>1</span> <span class=o>-</span> <span class=n>m</span><span class=p>[</span><span class=mi>1</span><span class=p>])</span><span class=o>^</span><span class=mi>2</span> <span class=o>+</span> <span class=mi>100</span><span class=p>(</span><span class=n>m</span><span class=p>[</span><span class=mi>2</span><span class=p>]</span> <span class=o>-</span> <span class=n>m</span><span class=p>[</span><span class=mi>1</span><span class=p>]</span><span class=o>^</span><span class=mi>2</span><span class=p>)</span><span class=o>^</span><span class=mi>2</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>m</span> <span class=o>=</span> <span class=p>[</span><span class=mf>0.0</span><span class=p>,</span> <span class=mf>1.0</span><span class=p>]</span>
-</span></span><span class=line><span class=cl><span class=n>∇Φ</span> <span class=o>=</span> <span class=n>ForwardDiff</span><span class=o>.</span><span class=n>gradient</span><span class=p>(</span><span class=n>Φ</span><span class=p>,</span> <span class=n>m</span><span class=p>)</span>    <span class=c># [-2.0, 200.0]</span>
-</span></span><span class=line><span class=cl><span class=n>H</span> <span class=o>=</span> <span class=n>ForwardDiff</span><span class=o>.</span><span class=n>hessian</span><span class=p>(</span><span class=n>Φ</span><span class=p>,</span> <span class=n>m</span><span class=p>)</span>
-</span></span></code></pre></div><p><code>ForwardDiff.jl</code> uses dual numbers to propagate derivative information through the operations performed by <code>Φ</code>. In the simplest scalar case, a dual number has the form $x+\epsilon$, where $\epsilon^2=0$. For a sufficiently smooth function,</p>$$
+$$<p>or use automatic differentiation to obtain the gradient directly from our implementation.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">ForwardDiff</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Φ</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">100</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">∇Φ</span> <span class="o">=</span> <span class="n">ForwardDiff</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">Φ</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>    <span class="c"># [-2.0, 200.0]</span>
+</span></span><span class="line"><span class="cl"><span class="n">H</span> <span class="o">=</span> <span class="n">ForwardDiff</span><span class="o">.</span><span class="n">hessian</span><span class="p">(</span><span class="n">Φ</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+</span></span></code></pre></div><p><code>ForwardDiff.jl</code> uses dual numbers to propagate derivative information through the operations performed by <code>Φ</code>. In the simplest scalar case, a dual number has the form $x+\epsilon$, where $\epsilon^2=0$. For a sufficiently smooth function,</p>
+$$
 f(x+\epsilon)=f(x)+f'(x)\epsilon.
-$$<p>The coefficient of $\epsilon$ gives the derivative. The implementation generalizes this idea to multivariate functions and higher-order derivatives. It does not approximate the derivative by selecting a finite step size as in finite differences, although floating-point rounding still applies.</p><p>Python can express the same calculation quite elegantly using JAX:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=kn>import</span> <span class=nn>jax</span>
-</span></span><span class=line><span class=cl><span class=kn>import</span> <span class=nn>jax.numpy</span> <span class=k>as</span> <span class=nn>jnp</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>phi</span><span class=p>(</span><span class=n>m</span><span class=p>):</span>
-</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=p>(</span><span class=mi>1</span> <span class=o>-</span> <span class=n>m</span><span class=p>[</span><span class=mi>0</span><span class=p>])</span><span class=o>**</span><span class=mi>2</span> <span class=o>+</span> <span class=mi>100</span> <span class=o>*</span> <span class=p>(</span><span class=n>m</span><span class=p>[</span><span class=mi>1</span><span class=p>]</span> <span class=o>-</span> <span class=n>m</span><span class=p>[</span><span class=mi>0</span><span class=p>]</span><span class=o>**</span><span class=mi>2</span><span class=p>)</span><span class=o>**</span><span class=mi>2</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>m</span> <span class=o>=</span> <span class=n>jnp</span><span class=o>.</span><span class=n>array</span><span class=p>([</span><span class=mf>0.</span><span class=p>,</span> <span class=mf>1.</span><span class=p>])</span>
-</span></span><span class=line><span class=cl><span class=n>grad</span> <span class=o>=</span> <span class=n>jax</span><span class=o>.</span><span class=n>grad</span><span class=p>(</span><span class=n>phi</span><span class=p>)(</span><span class=n>m</span><span class=p>)</span>
-</span></span><span class=line><span class=cl><span class=n>hess</span> <span class=o>=</span> <span class=n>jax</span><span class=o>.</span><span class=n>hessian</span><span class=p>(</span><span class=n>phi</span><span class=p>)(</span><span class=n>m</span><span class=p>)</span>
-</span></span></code></pre></div><p>JAX uses tracing and transformations of supported operations; it is an excellent tool in its own right. MATLAB provides automatic differentiation through facilities such as <code>dlarray</code> and <code>dlgradient</code>.</p><p>What I appreciate about the Julia example is the continuity with the earlier examples. The function <code>Φ</code> is written in ordinary Julia arithmetic. ForwardDiff supplies a different numeric representation, and the arithmetic methods propagate its derivative information. This works only when the operations support the relevant numeric types; hard-coded <code>Float64</code> buffers, unsupported operations, or external compiled routines can prevent differentiation. But the principle encourages us to write functions that do not unnecessarily constrain their inputs.</p><h2 id=composability-matters-more-than-the-number-of-packages tabindex=-1>Composability matters more than the number of packages <a class=heading-link href=#composability-matters-more-than-the-number-of-packages aria-label="Composability matters more than the number of packages">#</a></h2><p>Having access to a large number of packages is useful, but there is another question worth asking: how easily can those packages be used together?</p><p>Scientific problems rarely respect the boundaries between software libraries. A forward model may involve solving differential equations, an inverse problem may require automatic differentiation and optimization, and the uncertainty analysis may involve statistical sampling. Ideally, we would like to describe those parts independently and then combine them without rewriting the forward model for each task.</p><p>This is a recurring design principle in the <a href=https://sciml.ai/>SciML ecosystem</a>. Consider a simple initial-value problem describing exponential decay,</p>$$
+$$<p>The coefficient of $\epsilon$ gives the derivative. The implementation generalizes this idea to multivariate functions and higher-order derivatives. It does not approximate the derivative by selecting a finite step size as in finite differences, although floating-point rounding still applies.</p>
+<p>Python can express the same calculation quite elegantly using JAX:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">jax</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">jax.numpy</span> <span class="k">as</span> <span class="nn">jnp</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">phi</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">m</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">grad</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">phi</span><span class="p">)(</span><span class="n">m</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">hess</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">hessian</span><span class="p">(</span><span class="n">phi</span><span class="p">)(</span><span class="n">m</span><span class="p">)</span>
+</span></span></code></pre></div><p>JAX uses tracing and transformations of supported operations; it is an excellent tool in its own right. MATLAB provides automatic differentiation through facilities such as <code>dlarray</code> and <code>dlgradient</code>.</p>
+<p>What I appreciate about the Julia example is the continuity with the earlier examples. The function <code>Φ</code> is written in ordinary Julia arithmetic. ForwardDiff supplies a different numeric representation, and the arithmetic methods propagate its derivative information. This works only when the operations support the relevant numeric types; hard-coded <code>Float64</code> buffers, unsupported operations, or external compiled routines can prevent differentiation. But the principle encourages us to write functions that do not unnecessarily constrain their inputs.</p>
+<h2 id="composability-matters-more-than-the-number-of-packages" tabindex="-1">Composability matters more than the number of packages
+  <a class="heading-link" href="#composability-matters-more-than-the-number-of-packages" aria-label="Link to section Composability matters more than the number of packages">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Having access to a large number of packages is useful, but there is another question worth asking: how easily can those packages be used together?</p>
+<p>Scientific problems rarely respect the boundaries between software libraries. A forward model may involve solving differential equations, an inverse problem may require automatic differentiation and optimization, and the uncertainty analysis may involve statistical sampling. Ideally, we would like to describe those parts independently and then combine them without rewriting the forward model for each task.</p>
+<p>This is a recurring design principle in the <a href="https://sciml.ai/">SciML ecosystem</a>. Consider a simple initial-value problem describing exponential decay,</p>
+$$
 \frac{du}{dt}=-ku,\qquad u(0)=1.
-$$<p>With <code>OrdinaryDiffEq.jl</code>, we can define the problem separately from its numerical solution.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>using</span> <span class=n>OrdinaryDiffEq</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>f</span><span class=p>(</span><span class=n>u</span><span class=p>,</span> <span class=n>k</span><span class=p>,</span> <span class=n>t</span><span class=p>)</span> <span class=o>=</span> <span class=o>-</span><span class=n>k</span> <span class=o>*</span> <span class=n>u</span>
-</span></span><span class=line><span class=cl><span class=n>problem</span> <span class=o>=</span> <span class=n>ODEProblem</span><span class=p>(</span><span class=n>f</span><span class=p>,</span> <span class=mf>1.0</span><span class=p>,</span> <span class=p>(</span><span class=mf>0.0</span><span class=p>,</span> <span class=mf>10.0</span><span class=p>),</span> <span class=mf>0.5</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>solution</span> <span class=o>=</span> <span class=n>solve</span><span class=p>(</span><span class=n>problem</span><span class=p>,</span> <span class=n>Tsit5</span><span class=p>();</span> <span class=n>reltol</span><span class=o>=</span><span class=mf>1e-8</span><span class=p>,</span> <span class=n>abstol</span><span class=o>=</span><span class=mf>1e-10</span><span class=p>)</span>
-</span></span><span class=line><span class=cl><span class=n>solution</span><span class=p>(</span><span class=mf>2.0</span><span class=p>)</span>  <span class=c># Approximately exp(-1)</span>
-</span></span></code></pre></div><p>The differential equation, initial condition, time interval, and model parameter belong to the problem definition. The numerical method and error tolerances belong to the solver call. If we later encounter a stiff problem, we can select an appropriate stiff solver without necessarily changing the representation of the model. This separation also makes it easier for other tools in the ecosystem to work with the problem.</p><p>SciPy&rsquo;s <code>solve_ivp</code> provides a similar separation between model and method; MATLAB&rsquo;s family of ODE solvers also makes it easy to try different numerical schemes. The larger appeal of SciML is the effort to provide common interfaces across many kinds of numerical problems, not the mere existence of an ODE solver. Depending on the algorithms and packages involved, a model can be incorporated into parameter estimation, sensitivity analysis, or other higher-level workflows.</p><p>Other examples of this ecosystem include <code>Optim.jl</code> and <code>Optimization.jl</code> for optimization, <code>JuMP.jl</code> for mathematical programming, <code>Turing.jl</code> for probabilistic programming, and <code>Makie.jl</code> for visualization. Python has a larger ecosystem in many areas; the appeal here is the possibility of sharing useful abstractions between packages rather than treating each package as a self-contained environment.</p><h2 id=a-language-that-lets-me-inspect-the-computation tabindex=-1>A language that lets me inspect the computation <a class=heading-link href=#a-language-that-lets-me-inspect-the-computation aria-label="A language that lets me inspect the computation">#</a></h2><p>When using a numerical library, I sometimes want to know which method is actually being called. Perhaps a matrix factorization behaves differently from what I expect, or I want to see how the library implements a numerical method before adapting it to a slightly different problem.</p><p>Julia provides some particularly useful interactive tools for this purpose.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>using</span> <span class=n>LinearAlgebra</span><span class=p>,</span> <span class=n>InteractiveUtils</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>A</span> <span class=o>=</span> <span class=p>[</span><span class=mf>2.0</span> <span class=mf>1.0</span><span class=p>;</span> <span class=mf>1.0</span> <span class=mf>3.0</span><span class=p>]</span>
-</span></span><span class=line><span class=cl><span class=n>b</span> <span class=o>=</span> <span class=p>[</span><span class=mf>1.0</span><span class=p>,</span> <span class=mf>2.0</span><span class=p>]</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=nd>@which</span> <span class=n>A</span> <span class=o>\</span> <span class=n>b</span>
-</span></span><span class=line><span class=cl><span class=nd>@code_warntype</span> <span class=n>A</span> <span class=o>\</span> <span class=n>b</span>
-</span></span></code></pre></div><p>The first macro identifies the selected method and its source location. The second displays information about the compiler&rsquo;s inferred types, which is especially useful when investigating type instability. Other tools, such as <code>@code_llvm</code> and <code>@code_native</code>, let us examine the generated code at lower levels.</p><p>Python has introspection tools, and MATLAB has excellent debugging and profiling facilities. What is particularly enjoyable in Julia is being able to move between an interactive mathematical expression, the method selected for its argument types, and the compiler&rsquo;s representation of that method. Much of the numerical ecosystem is itself implemented in Julia, so reading the implementation frequently involves the same language as the one used to call it. Of course, some computations eventually enter external libraries, and some library code is considerably more complicated than its public interface suggests.</p><p>The language is pleasant for interactive experimentation too. The REPL has help and package-management modes, and packages such as <code>Revise.jl</code> allow many changes to source files to be incorporated into a running session. This is useful when experimenting with numerical algorithms without repeatedly restarting the entire program.</p><h2 id=reproducibility-is-part-of-the-workflow tabindex=-1>Reproducibility is part of the workflow <a class=heading-link href=#reproducibility-is-part-of-the-workflow aria-label="Reproducibility is part of the workflow">#</a></h2><p>A scientific calculation is not particularly useful if nobody can reproduce it. Even if we provide the source code, changes to a library or one of its dependencies may change the way the calculation behaves.</p><p>Julia has an integrated package manager with project-specific environments. To create an environment for the examples in this article, one could run the following from a terminal inside a new project directory.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>julia --project<span class=o>=</span>.
-</span></span></code></pre></div><p>Then, in the Julia REPL:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>using</span> <span class=n>Pkg</span>
-</span></span><span class=line><span class=cl><span class=n>Pkg</span><span class=o>.</span><span class=n>add</span><span class=p>([</span><span class=s>&#34;BenchmarkTools&#34;</span><span class=p>,</span> <span class=s>&#34;Measurements&#34;</span><span class=p>,</span> <span class=s>&#34;Unitful&#34;</span><span class=p>,</span>
-</span></span><span class=line><span class=cl>         <span class=s>&#34;ForwardDiff&#34;</span><span class=p>,</span> <span class=s>&#34;OrdinaryDiffEq&#34;</span><span class=p>])</span>
-</span></span></code></pre></div><p>Two important files will be created in the project directory: <code>Project.toml</code>, which describes the project&rsquo;s direct dependencies and any declared compatibility constraints, and <code>Manifest.toml</code>, which records the resolved dependency graph. If we share both files with someone else, they can activate the environment and restore its recorded package versions.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>julia --project<span class=o>=</span>. -e <span class=s1>&#39;using Pkg; Pkg.instantiate()&#39;</span>
-</span></span></code></pre></div><p>Python has comparable tooling, such as virtual environments, conda, uv, and lockfiles; MATLAB has project and dependency-management facilities. Julia&rsquo;s advantage for me is that project environments and dependency resolution are part of the standard workflow rather than something I need to assemble myself from several competing tools.</p><p>A manifest is not a complete guarantee of reproducibility. We should still record the Julia version, input data, random seeds, relevant hardware and numerical settings, and any external dependencies. Different architectures, BLAS configurations, and parallel execution strategies can also produce slightly different numerical results. Nevertheless, an environment that is easy to share makes one important part of reproducibility much less troublesome.</p><h2 id=things-i-do-not-love-about-julia tabindex=-1>Things I do not love about Julia <a class=heading-link href=#things-i-do-not-love-about-julia aria-label="Things I do not love about Julia">#</a></h2><p>It would be misleading to discuss the appeal of Julia without discussing the parts that can be frustrating.</p><p>The most obvious one is latency. Julia can be very fast once a function has been compiled, but the first call may involve compilation, and loading or precompiling a large package environment can take a noticeable amount of time. This is a genuine disadvantage when the task is a small script that runs only once. Compilation caches and precompilation help, but do not eliminate it. For an interactive research session or a long simulation, the cost may be amortized; for a short command-line utility, it may dominate the execution time.</p><p>There are also situations in which achieving good performance requires understanding the language rather well. For instance, a collection with a concrete element type allows the compiler to make assumptions that may not be possible for a collection containing arbitrary objects. An unnecessary allocation inside a frequently called function may become expensive. Julia makes efficient implementations accessible, but numerical performance remains a subject one has to learn.</p><p>Its ecosystem is another consideration. Python is difficult to compete with in general-purpose machine learning, existing scientific integrations, and the sheer availability of software and examples. MATLAB has decades of mature engineering toolboxes, integrated applications, and widely used facilities such as Simulink. Julia has impressive packages of its own, but the quality and maturity of the available tooling vary considerably across disciplines. In some cases, the best library for a particular problem simply exists in another language.</p><p>Julia also has its share of conventions that require adjustment. Arrays normally start at index one, as in MATLAB, rather than zero as in Python. An exclamation mark in a function name, as in <code>sort!</code>, conventionally indicates mutation of an argument, but the language does not enforce that convention. Broadcasting with dots, distinguishing <code>==</code> from approximate equality using <code>≈</code>, and remembering that <code>A'</code> conjugates complex elements are all details worth learning before trusting a numerical result.</p><p>None of these points makes Julia unsuitable for scientific computing. They do, however, influence the choice of language for a particular project. It is perfectly reasonable to continue using a working Python or MATLAB implementation when there is little scientific benefit in migrating it.</p><h2 id=why-julia-then tabindex=-1>Why Julia, then? <a class=heading-link href=#why-julia-then aria-label="Why Julia, then?">#</a></h2><p>Several motivations recur in the community accounts collected in <a href=https://julialang.org/blog/2022/02/10years/><em>Why We Use Julia, 10 Years Later</em></a> and discussions such as <a href=https://discourse.julialang.org/t/why-julia-a-manifesto/106404><em>Why Julia — A Manifesto</em></a>: the freedom to implement numerical methods directly, the ability to combine libraries, the pleasure of mathematical syntax, and the opportunity to inspect or contribute to the software one uses. These accounts come largely from people already interested in Julia, so they are not evidence that every scientist would prefer it. They do, however, give a useful picture of why the language inspires such enthusiasm among its users.</p><p>For the kinds of problems I am interested in—physics, numerical modeling, inversion, and optimization—the distinction between using an algorithm and developing one is quite important. I want to be able to start with a simple mathematical expression, investigate the assumptions behind it, change the algorithm when necessary, and eventually run it on a larger problem. Julia makes that progression feel remarkably natural.</p><p>If all I need to do is fit a straight line, the choice between Julia, Python, and MATLAB hardly matters. The more interesting case is when the straight line becomes a nonlinear forward model, the parameters acquire uncertainties or units, the objective needs to be differentiated, and the solver has to be modified. I like having a language in which these changes do not necessarily require a completely different way of writing the original mathematical model.</p><p>That is why I love Julia. I would rather spend my time thinking about the mathematics than translating it into a form that my programming language is willing to compute efficiently.</p><h2 id=further-reading tabindex=-1>Further reading <a class=heading-link href=#further-reading aria-label="Further reading">#</a></h2><ul><li>Bezanson, J., Karpinski, S., Shah, V. B., & Edelman, A. (2012). <a href=https://julialang.org/blog/2012/02/why-we-created-julia/><em>Why We Created Julia</em></a>.</li><li>Julia community (2022). <a href=https://julialang.org/blog/2022/02/10years/><em>Why We Use Julia, 10 Years Later</em></a>.</li><li>Julia documentation: <a href=https://docs.julialang.org/en/v1/manual/methods/>Methods</a>, <a href=https://docs.julialang.org/en/v1/manual/functions/>Functions, composition, piping, and broadcasting</a>, <a href=https://docs.julialang.org/en/v1/stdlib/LinearAlgebra/>Linear Algebra</a>, <a href=https://docs.julialang.org/en/v1/manual/performance-tips/>Performance Tips</a>, <a href=https://docs.julialang.org/en/v1/manual/workflow-tips/>Workflow Tips</a>.</li><li>Julia Discourse (2023). <a href=https://discourse.julialang.org/t/why-julia-a-manifesto/106404><em>Why Julia — A Manifesto</em></a>.</li><li><a href=https://juliadiff.org/ForwardDiff.jl/stable/dev/how_it_works/>ForwardDiff.jl: How ForwardDiff Works</a> and <a href=https://juliadiff.org/ForwardDiff.jl/stable/user/limitations/>Limitations</a>.</li><li><a href=https://juliaphysics.github.io/Measurements.jl/stable/usage/>Measurements.jl documentation</a> and <a href=https://juliaphysics.github.io/Unitful.jl/stable/>Unitful.jl documentation</a>.</li><li><a href=https://docs.sciml.ai/DiffEqDocs/stable/getting_started/>SciML: Getting Started with Differential Equations in Julia</a>.</li><li><a href=https://pkgdocs.julialang.org/v1/environments/>Pkg.jl: Working with Environments</a> and <a href=https://juliaci.github.io/BenchmarkTools.jl/stable/manual/>BenchmarkTools.jl manual</a>.</li><li>Numerical comparison references: <a href=https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html>NumPy <code>linalg.lstsq</code></a> and <a href=https://www.mathworks.com/help/matlab/ref/double.mldivide.html>MATLAB <code>mldivide</code></a>.</li></ul><section class=article-related lang=en><h2>See also</h2><ul><li><a href=/posts/optimization-steepest-descent-conjugate-gradient/ lang=en>Optimization Series 4: Steepest Descent and Conjugate Gradients</a></li><li><a href=/posts/optimization-newton-quasi-newton/ lang=en>Optimization Series 3: Newton and Quasi-Newton Methods</a></li><li><a href=/posts/optimization-fibonacci-golden-section/ lang=en>Optimization Series 2: Fibonacci and Golden-Section Search</a></li><li><a href=/posts/fresnel-plot-py/ lang=en>Plotting Fresnel Equation</a></li></ul></section><nav lang=en class=article-categories aria-label=Categories><a class=category-label href=/tags/>Categories</a><ul><li><a href=/tags/julia/ lang=en>Julia</a></li><li><a href=/tags/programming/ lang=en>Programming</a></li><li><a href=/tags/scientific-computing/ lang=en>Scientific Computing</a></li><li><a href=/tags/numerical-methods/ lang=en>Numerical Methods</a></li></ul></nav></article></div></main><footer class=site-footer><a href=/>Firman Q. S.</a><div><a href=https://github.com/firman-qs>GitHub</a>
-<a href=/index.xml>RSS feed</a></div></footer><script defer src=/fieldnotes/interface.min.7ef96fa59b8bc12ed8fddb85717234a10099bc67406fb45cc46134888cac339d.js integrity="sha256-fvlvpZuLwS7Y/duFcXI0oQCZvGdAb7RcxGE0iIysM50="></script></body></html>
+$$<p>With <code>OrdinaryDiffEq.jl</code>, we can define the problem separately from its numerical solution.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">OrdinaryDiffEq</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="o">=</span> <span class="o">-</span><span class="n">k</span> <span class="o">*</span> <span class="n">u</span>
+</span></span><span class="line"><span class="cl"><span class="n">problem</span> <span class="o">=</span> <span class="n">ODEProblem</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">solution</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">Tsit5</span><span class="p">();</span> <span class="n">reltol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span> <span class="n">abstol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">solution</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>  <span class="c"># Approximately exp(-1)</span>
+</span></span></code></pre></div><p>The differential equation, initial condition, time interval, and model parameter belong to the problem definition. The numerical method and error tolerances belong to the solver call. If we later encounter a stiff problem, we can select an appropriate stiff solver without necessarily changing the representation of the model. This separation also makes it easier for other tools in the ecosystem to work with the problem.</p>
+<p>SciPy&rsquo;s <code>solve_ivp</code> provides a similar separation between model and method; MATLAB&rsquo;s family of ODE solvers also makes it easy to try different numerical schemes. The larger appeal of SciML is the effort to provide common interfaces across many kinds of numerical problems, not the mere existence of an ODE solver. Depending on the algorithms and packages involved, a model can be incorporated into parameter estimation, sensitivity analysis, or other higher-level workflows.</p>
+<p>Other examples of this ecosystem include <code>Optim.jl</code> and <code>Optimization.jl</code> for optimization, <code>JuMP.jl</code> for mathematical programming, <code>Turing.jl</code> for probabilistic programming, and <code>Makie.jl</code> for visualization. Python has a larger ecosystem in many areas; the appeal here is the possibility of sharing useful abstractions between packages rather than treating each package as a self-contained environment.</p>
+<h2 id="a-language-that-lets-me-inspect-the-computation" tabindex="-1">A language that lets me inspect the computation
+  <a class="heading-link" href="#a-language-that-lets-me-inspect-the-computation" aria-label="Link to section A language that lets me inspect the computation">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>When using a numerical library, I sometimes want to know which method is actually being called. Perhaps a matrix factorization behaves differently from what I expect, or I want to see how the library implements a numerical method before adapting it to a slightly different problem.</p>
+<p>Julia provides some particularly useful interactive tools for this purpose.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">LinearAlgebra</span><span class="p">,</span> <span class="n">InteractiveUtils</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">A</span> <span class="o">=</span> <span class="p">[</span><span class="mf">2.0</span> <span class="mf">1.0</span><span class="p">;</span> <span class="mf">1.0</span> <span class="mf">3.0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nd">@which</span> <span class="n">A</span> <span class="o">\</span> <span class="n">b</span>
+</span></span><span class="line"><span class="cl"><span class="nd">@code_warntype</span> <span class="n">A</span> <span class="o">\</span> <span class="n">b</span>
+</span></span></code></pre></div><p>The first macro identifies the selected method and its source location. The second displays information about the compiler&rsquo;s inferred types, which is especially useful when investigating type instability. Other tools, such as <code>@code_llvm</code> and <code>@code_native</code>, let us examine the generated code at lower levels.</p>
+<p>Python has introspection tools, and MATLAB has excellent debugging and profiling facilities. What is particularly enjoyable in Julia is being able to move between an interactive mathematical expression, the method selected for its argument types, and the compiler&rsquo;s representation of that method. Much of the numerical ecosystem is itself implemented in Julia, so reading the implementation frequently involves the same language as the one used to call it. Of course, some computations eventually enter external libraries, and some library code is considerably more complicated than its public interface suggests.</p>
+<p>The language is pleasant for interactive experimentation too. The REPL has help and package-management modes, and packages such as <code>Revise.jl</code> allow many changes to source files to be incorporated into a running session. This is useful when experimenting with numerical algorithms without repeatedly restarting the entire program.</p>
+<h2 id="reproducibility-is-part-of-the-workflow" tabindex="-1">Reproducibility is part of the workflow
+  <a class="heading-link" href="#reproducibility-is-part-of-the-workflow" aria-label="Link to section Reproducibility is part of the workflow">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>A scientific calculation is not particularly useful if nobody can reproduce it. Even if we provide the source code, changes to a library or one of its dependencies may change the way the calculation behaves.</p>
+<p>Julia has an integrated package manager with project-specific environments. To create an environment for the examples in this article, one could run the following from a terminal inside a new project directory.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">julia --project<span class="o">=</span>.
+</span></span></code></pre></div><p>Then, in the Julia REPL:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">Pkg</span>
+</span></span><span class="line"><span class="cl"><span class="n">Pkg</span><span class="o">.</span><span class="n">add</span><span class="p">([</span><span class="s">&#34;BenchmarkTools&#34;</span><span class="p">,</span> <span class="s">&#34;Measurements&#34;</span><span class="p">,</span> <span class="s">&#34;Unitful&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">         <span class="s">&#34;ForwardDiff&#34;</span><span class="p">,</span> <span class="s">&#34;OrdinaryDiffEq&#34;</span><span class="p">])</span>
+</span></span></code></pre></div><p>Two important files will be created in the project directory: <code>Project.toml</code>, which describes the project&rsquo;s direct dependencies and any declared compatibility constraints, and <code>Manifest.toml</code>, which records the resolved dependency graph. If we share both files with someone else, they can activate the environment and restore its recorded package versions.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">julia --project<span class="o">=</span>. -e <span class="s1">&#39;using Pkg; Pkg.instantiate()&#39;</span>
+</span></span></code></pre></div><p>Python has comparable tooling, such as virtual environments, conda, uv, and lockfiles; MATLAB has project and dependency-management facilities. Julia&rsquo;s advantage for me is that project environments and dependency resolution are part of the standard workflow rather than something I need to assemble myself from several competing tools.</p>
+<p>A manifest is not a complete guarantee of reproducibility. We should still record the Julia version, input data, random seeds, relevant hardware and numerical settings, and any external dependencies. Different architectures, BLAS configurations, and parallel execution strategies can also produce slightly different numerical results. Nevertheless, an environment that is easy to share makes one important part of reproducibility much less troublesome.</p>
+<h2 id="things-i-do-not-love-about-julia" tabindex="-1">Things I do not love about Julia
+  <a class="heading-link" href="#things-i-do-not-love-about-julia" aria-label="Link to section Things I do not love about Julia">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>It would be misleading to discuss the appeal of Julia without discussing the parts that can be frustrating.</p>
+<p>The most obvious one is latency. Julia can be very fast once a function has been compiled, but the first call may involve compilation, and loading or precompiling a large package environment can take a noticeable amount of time. This is a genuine disadvantage when the task is a small script that runs only once. Compilation caches and precompilation help, but do not eliminate it. For an interactive research session or a long simulation, the cost may be amortized; for a short command-line utility, it may dominate the execution time.</p>
+<p>There are also situations in which achieving good performance requires understanding the language rather well. For instance, a collection with a concrete element type allows the compiler to make assumptions that may not be possible for a collection containing arbitrary objects. An unnecessary allocation inside a frequently called function may become expensive. Julia makes efficient implementations accessible, but numerical performance remains a subject one has to learn.</p>
+<p>Its ecosystem is another consideration. Python is difficult to compete with in general-purpose machine learning, existing scientific integrations, and the sheer availability of software and examples. MATLAB has decades of mature engineering toolboxes, integrated applications, and widely used facilities such as Simulink. Julia has impressive packages of its own, but the quality and maturity of the available tooling vary considerably across disciplines. In some cases, the best library for a particular problem simply exists in another language.</p>
+<p>Julia also has its share of conventions that require adjustment. Arrays normally start at index one, as in MATLAB, rather than zero as in Python. An exclamation mark in a function name, as in <code>sort!</code>, conventionally indicates mutation of an argument, but the language does not enforce that convention. Broadcasting with dots, distinguishing <code>==</code> from approximate equality using <code>≈</code>, and remembering that <code>A'</code> conjugates complex elements are all details worth learning before trusting a numerical result.</p>
+<p>None of these points makes Julia unsuitable for scientific computing. They do, however, influence the choice of language for a particular project. It is perfectly reasonable to continue using a working Python or MATLAB implementation when there is little scientific benefit in migrating it.</p>
+<h2 id="why-julia-then" tabindex="-1">Why Julia, then?
+  <a class="heading-link" href="#why-julia-then" aria-label="Link to section Why Julia, then?">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Several motivations recur in the community accounts collected in <a href="https://julialang.org/blog/2022/02/10years/"><em>Why We Use Julia, 10 Years Later</em></a> and discussions such as <a href="https://discourse.julialang.org/t/why-julia-a-manifesto/106404"><em>Why Julia — A Manifesto</em></a>: the freedom to implement numerical methods directly, the ability to combine libraries, the pleasure of mathematical syntax, and the opportunity to inspect or contribute to the software one uses. These accounts come largely from people already interested in Julia, so they are not evidence that every scientist would prefer it. They do, however, give a useful picture of why the language inspires such enthusiasm among its users.</p>
+<p>For the kinds of problems I am interested in—physics, numerical modeling, inversion, and optimization—the distinction between using an algorithm and developing one is quite important. I want to be able to start with a simple mathematical expression, investigate the assumptions behind it, change the algorithm when necessary, and eventually run it on a larger problem. Julia makes that progression feel remarkably natural.</p>
+<p>If all I need to do is fit a straight line, the choice between Julia, Python, and MATLAB hardly matters. The more interesting case is when the straight line becomes a nonlinear forward model, the parameters acquire uncertainties or units, the objective needs to be differentiated, and the solver has to be modified. I like having a language in which these changes do not necessarily require a completely different way of writing the original mathematical model.</p>
+<p>That is why I love Julia. I would rather spend my time thinking about the mathematics than translating it into a form that my programming language is willing to compute efficiently.</p>
+<h2 id="further-reading" tabindex="-1">Further reading
+  <a class="heading-link" href="#further-reading" aria-label="Link to section Further reading">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<ul>
+<li>Bezanson, J., Karpinski, S., Shah, V. B., &amp; Edelman, A. (2012). <a href="https://julialang.org/blog/2012/02/why-we-created-julia/"><em>Why We Created Julia</em></a>.</li>
+<li>Julia community (2022). <a href="https://julialang.org/blog/2022/02/10years/"><em>Why We Use Julia, 10 Years Later</em></a>.</li>
+<li>Julia documentation: <a href="https://docs.julialang.org/en/v1/manual/methods/">Methods</a>, <a href="https://docs.julialang.org/en/v1/manual/functions/">Functions, composition, piping, and broadcasting</a>, <a href="https://docs.julialang.org/en/v1/stdlib/LinearAlgebra/">Linear Algebra</a>, <a href="https://docs.julialang.org/en/v1/manual/performance-tips/">Performance Tips</a>, <a href="https://docs.julialang.org/en/v1/manual/workflow-tips/">Workflow Tips</a>.</li>
+<li>Julia Discourse (2023). <a href="https://discourse.julialang.org/t/why-julia-a-manifesto/106404"><em>Why Julia — A Manifesto</em></a>.</li>
+<li><a href="https://juliadiff.org/ForwardDiff.jl/stable/dev/how_it_works/">ForwardDiff.jl: How ForwardDiff Works</a> and <a href="https://juliadiff.org/ForwardDiff.jl/stable/user/limitations/">Limitations</a>.</li>
+<li><a href="https://juliaphysics.github.io/Measurements.jl/stable/usage/">Measurements.jl documentation</a> and <a href="https://juliaphysics.github.io/Unitful.jl/stable/">Unitful.jl documentation</a>.</li>
+<li><a href="https://docs.sciml.ai/DiffEqDocs/stable/getting_started/">SciML: Getting Started with Differential Equations in Julia</a>.</li>
+<li><a href="https://pkgdocs.julialang.org/v1/environments/">Pkg.jl: Working with Environments</a> and <a href="https://juliaci.github.io/BenchmarkTools.jl/stable/manual/">BenchmarkTools.jl manual</a>.</li>
+<li>Numerical comparison references: <a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html">NumPy <code>linalg.lstsq</code></a> and <a href="https://www.mathworks.com/help/matlab/ref/double.mldivide.html">MATLAB <code>mldivide</code></a>.</li>
+</ul>
+
+    
+    
+    
+      <section class="article-related" lang="en">
+        <h2>See also</h2>
+        <ul><li><a href="/posts/optimization-steepest-descent-conjugate-gradient/" lang="en">Optimization Series 4: Steepest Descent and Conjugate Gradients</a></li><li><a href="/posts/optimization-newton-quasi-newton/" lang="en">Optimization Series 3: Newton and Quasi-Newton Methods</a></li><li><a href="/posts/optimization-fibonacci-golden-section/" lang="en">Optimization Series 2: Fibonacci and Golden-Section Search</a></li><li><a href="/posts/fresnel-plot-py/" lang="en">Plotting Fresnel Equation</a></li></ul>
+      </section>
+    
+    
+      <nav lang="en" class="article-categories" aria-label="Categories">
+        <a class="category-label" href="/tags/">Categories</a>
+        <ul><li><a href="/tags/julia/" lang="en">Julia</a></li><li><a href="/tags/programming/" lang="en">Programming</a></li><li><a href="/tags/scientific-computing/" lang="en">Scientific Computing</a></li><li><a href="/tags/numerical-methods/" lang="en">Numerical Methods</a></li></ul>
+      </nav>
+    
+  </article>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <a href="/">Firman Q. S.</a>
+  <div>
+    <a href="https://github.com/firman-qs">GitHub</a>
+    <a href="/index.xml">RSS feed</a>
+  </div>
+</footer>
+
+  
+  <script defer src="/fieldnotes/interface.min.4ada5351d12e230e057b4c2c12c678ceb5dbd24511f18b9c25948eeb7fd1f530.js" integrity="sha256-StpTUdEuIw4Fe0wsEsZ4zrXb0kUR8YucJZSO63/R9TA="></script>
+</body>
+</html>

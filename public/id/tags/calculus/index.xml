@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Calculus on Firman Q. S.</title>
+    <link>http://localhost:1313/id/tags/calculus/</link>
+    <description>Recent content in Calculus on Firman Q. S.</description>
+    <generator>Hugo</generator>
+    <language>id</language>
+    <lastBuildDate>Thu, 31 Dec 2026 05:53:00 +0700</lastBuildDate>
+    <atom:link href="http://localhost:1313/id/tags/calculus/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Memahami Faktorisasi Polinomial dari Dasarnya</title>
+      <link>http://localhost:1313/id/posts/memahami-faktorisasi-polinomial/</link>
+      <pubDate>Thu, 31 Dec 2026 05:53:00 +0700</pubDate>
+      <guid>http://localhost:1313/id/posts/memahami-faktorisasi-polinomial/</guid>
+      <description>&lt;p&gt;Sebagai mahasiswa fisika, ketika mempelajari kembali dasar-dasar kalkulus, saya merasa ada beberapa hal dalam aljabar yang lebih menarik apabila dipahami dari awal daripada sekadar diingat sebagai rumus. Salah satunya adalah faktorisasi polinomial. Teknik ini cukup sering digunakan, misalnya ketika menghitung limit yang tidak dapat diselesaikan dengan substitusi langsung.&lt;/p&gt;&#xA;&lt;p&gt;Perhatikan limit berikut.&lt;/p&gt;&#xA;$$&#xA;\lim_{x\to2}\frac{2x^3-3x^2-8x+12}{x-2}.&#xA;$$&lt;p&gt;Apabila kita langsung memasukkan $x=2$, pembilang dan penyebut sama-sama bernilai nol. Kita memperoleh bentuk tak tentu $0/0$. Salah satu cara menyelesaikan persoalan ini adalah dengan memfaktorkan pembilang sehingga diperoleh&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

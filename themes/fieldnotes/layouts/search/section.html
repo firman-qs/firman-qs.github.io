@@ -8,7 +8,7 @@
     <ul class="post-list"></ul>
   </div>
   <p>{{ with .Site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">{{ T "searchBrowse" }}</a>{{ end }}</p>
-  {{ $engine := resources.FromString "fieldnotes/search-engine.js" (readFile "static/js/search-engine.js") }}
+  {{ $engine := resources.Get "fieldnotes/search-engine.js" }}
   {{ $script := slice $engine (resources.Get "fieldnotes/search.js") | resources.Concat "fieldnotes/find.js" | minify | fingerprint }}
   <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 {{ end }}

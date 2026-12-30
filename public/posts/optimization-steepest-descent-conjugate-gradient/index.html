@@ -1,138 +1,583 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Optimization Series 4: Steepest Descent and Conjugate Gradients · Firman Q. S.</title><meta name=description content="The gradient, steepest-ascent theorems and proofs, exact line searches, and Fletcher–Reeves conjugate gradients, with contour diagrams and Julia implementations."><link rel=canonical href=https://firman-qs.github.io/posts/optimization-steepest-descent-conjugate-gradient/><meta property="og:url" content="https://firman-qs.github.io/posts/optimization-steepest-descent-conjugate-gradient/"><meta property="og:site_name" content="Firman Q. S."><meta property="og:title" content="Optimization Series 4: Steepest Descent and Conjugate Gradients"><meta property="og:description" content="The gradient, steepest-ascent theorems and proofs, exact line searches, and Fletcher–Reeves conjugate gradients, with contour diagrams and Julia implementations."><meta property="og:locale" content="en"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-12-02T11:30:00+07:00"><meta property="article:modified_time" content="2026-12-02T11:30:00+07:00"><meta property="article:tag" content="Optimization"><meta property="article:tag" content="Mathematics"><meta property="article:tag" content="Numerical Methods"><meta property="article:tag" content="Julia"><meta property="og:see_also" content="https://firman-qs.github.io/posts/optimization-metaheuristics/"><meta property="og:see_also" content="https://firman-qs.github.io/posts/optimization-newton-quasi-newton/"><meta property="og:see_also" content="https://firman-qs.github.io/posts/optimization-fibonacci-golden-section/"><meta property="og:see_also" content="https://firman-qs.github.io/posts/optimization-least-squares/"><script>document.documentElement.classList.add("has-js");try{document.documentElement.toggleAttribute("data-contents-unpinned",localStorage.getItem("fieldnotes.contentsPinned")==="false");const e=JSON.parse(localStorage.getItem("fieldnotes.appearance"))||{};for(const t of["theme","text","width"])typeof e[t]=="string"&&(document.documentElement.dataset[t]=e[t])}catch{}</script><link rel=stylesheet href=/fieldnotes/site.min.b5c4d022efc41da123f29c59997f7bda28b680ff09ee373008dad851adddd6bd.css integrity="sha256-tcTQIu/EHaEj8pxZmX972ii2gP8J7jcwCNrYUa3d1r0="><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"],["$$","$$"]]},output:{displayAlign:"left",displayIndent:"1.5em"},loader:{load:["ui/safe"]}}</script><script async id=MathJax-script src=https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js></script></head><body id=top><a class=skip-link href=#main>Skip to content</a><header class=site-header><div class=masthead><div class=site-identity><details class="site-menu dropdown"><summary class=icon-button aria-label="Main menu" title="Main menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div class=menu-popup><nav aria-label="Site navigation"><strong>Main menu</strong>
-<a href=/>Home</a>
-<a href=/posts/>Writing</a>
-<a href=/tags/>Topics</a>
-<a href=/series/>Series</a>
-<a href=/projects/>Projects</a>
-<a href=/cv/>CV</a></nav><div class=saved-menu hidden data-saved-menu><strong>Saved articles</strong><ul></ul></div></div></details><a href=/ class=wordmark><span>Firman Q. S.</span><small>Pengarden</small></a></div><div class=masthead-search data-suggest-index=/suggestions.json data-search-for="Search for"><form class=search-form action=/search/ method=get role=search aria-label="Search this site"><label class=visually-hidden for=site-query>Search the notes</label>
-<input type=search id=site-query name=q placeholder="Search the notes" maxlength=160 required>
-<button type=submit>Search</button></form><ul class=search-suggestions id=search-suggestions hidden></ul></div><div class=header-actions><a class=header-projects href=/projects/>Projects & Publications</a>
-<a class=header-github href=https://github.com/firman-qs/firman-qs.github.io>GitHub</a><nav class=site-languages aria-label="Site languages"><span lang=en aria-current=true aria-label=English>EN</span>
-<a href=/id/posts/optimization-steepest-descent-conjugate-gradient/ lang=id hreflang=id aria-label="Bahasa Indonesia">ID</a></nav><details class="appearance dropdown" data-appearance hidden><summary title=Appearance><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5.0 000 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span>Appearance</span></summary><form class="menu-popup appearance-options"><strong>Appearance</strong><fieldset><legend>Text</legend><label><input type=radio name=text value=small>Small</label>
-<label><input type=radio name=text value=standard checked>Standard</label>
-<label><input type=radio name=text value=large>Large</label></fieldset><fieldset><legend>Width</legend><label><input type=radio name=width value=standard checked>Standard</label>
-<label><input type=radio name=width value=wide>Wide</label></fieldset><fieldset><legend>Color</legend><label><input type=radio name=theme value=auto checked>Automatic</label>
-<label><input type=radio name=theme value=light>Light</label>
-<label><input type=radio name=theme value=dark>Dark</label></fieldset></form></details></div></div></header><main id=main class=site-main><div class=article-layout><header class=article-header><div class=article-title-row><button class="title-contents icon-button" type=button data-title-contents aria-label=Contents title=Contents aria-controls=article-contents aria-expanded=false hidden>
-<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="4" r="1"/><circle cx="2" cy="10" r="1"/><circle cx="2" cy="16" r="1"/></svg></button><h1 id=article-title lang=en>Optimization Series 4: Steepest Descent and Conjugate Gradients</h1></div><div class=article-tabs><div class=article-tab-start><span class=selected-tab>Article</span></div><div class=article-tab-end><span class=selected-tab>Read</span><div class=article-tools data-article-tools hidden><button type=button data-copy-link data-copied="Link copied">Permanent link</button>
-<button type=button data-print>Print</button>
-<input class=permalink type=url aria-label="Permanent link" value=https://firman-qs.github.io/posts/optimization-steepest-descent-conjugate-gradient/ data-permalink readonly hidden>
-<span role=status class=tool-status></span></div><button type=button class="icon-button bookmark" data-bookmark data-url=/posts/optimization-steepest-descent-conjugate-gradient/ data-title="Optimization Series 4: Steepest Descent and Conjugate Gradients" data-save="Save article" data-remove="Remove saved article" aria-label="Save article" title="Save article" aria-pressed=false hidden>
-<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div><div class=byline><span>From <a href=/>Firman Q. S.</a></span>
-<time datetime=2026-12-02>December 2, 2026</time></div></header><aside class=article-rail id=article-contents-rail><nav class=contents id=article-contents data-contents aria-label=Contents><div class=contents-heading><strong>Contents</strong>
-<button type=button class=contents-hide data-hide-contents hidden>hide</button>
-<button type=button class=contents-move data-pin-contents hidden>move to sidebar</button></div><a class=contents-top href=#top>(Top)</a><nav id=TableOfContents><ul><li><ul><li><a href=#the-gradient-and-the-directional-derivative>The gradient and the directional derivative</a><ul><li><a href=#level-curves-and-scaling>Level curves and scaling</a></li><li><a href=#evaluating-the-gradient>Evaluating the gradient</a></li></ul></li><li><a href=#minimization-along-a-direction>Minimization along a direction</a></li><li><a href=#steepest-descent>Steepest descent</a><ul><li><a href=#exact-steps-for-a-quadratic>Exact steps for a quadratic</a></li><li><a href=#decrease-in-the-quadratic-objective>Decrease in the quadratic objective</a></li><li><a href=#stopping-criteria>Stopping criteria</a></li></ul></li><li><a href=#conjugate-directions>Conjugate directions</a></li><li><a href=#the-fletcherreeves-direction>The Fletcher–Reeves direction</a><ul><li><a href=#why-the-earlier-directions-remain-conjugate>Why the earlier directions remain conjugate</a></li><li><a href=#the-complete-iteration>The complete iteration</a></li></ul></li><li><a href=#a-two-variable-example>A two-variable example</a><ul><li><a href=#steepest-descent-first-search>Steepest descent: first search</a></li><li><a href=#steepest-descent-second-search>Steepest descent: second search</a></li><li><a href=#steepest-descent-third-search>Steepest descent: third search</a></li><li><a href=#conjugate-gradients-second-search>Conjugate gradients: second search</a></li></ul></li><li><a href=#nonlinear-objectives-and-line-searches>Nonlinear objectives and line searches</a></li><li><a href=#julia-code>Julia code</a><ul><li><a href=#running-the-quadratic-example>Running the quadratic example</a></li><li><a href=#a-nonlinear-example>A nonlinear example</a></li></ul></li></ul></li></ul></nav></nav></aside><article class="article-body prose" aria-labelledby=article-title lang=en><aside class=article-infobox aria-label=Series><h2><a href=/series/optimization/>Optimization</a></h2><ol><li><a href=/posts/optimization-least-squares/>Optimization Series 1: Least Squares</a></li><li><a href=/posts/optimization-fibonacci-golden-section/>Optimization Series 2: Fibonacci and Golden-Section Search</a></li><li><a href=/posts/optimization-newton-quasi-newton/>Optimization Series 3: Newton and Quasi-Newton Methods</a></li><li><span aria-current=page>Optimization Series 4: Steepest Descent and Conjugate Gradients</span></li><li><a href=/posts/optimization-metaheuristics/>Optimization Series 5: by Metaheuristic</a></li></ol></aside><blockquote><p><em>Originally presented during weekly sessions with the <a href=https://www.instagram.com/cah_geophysicsresearch/>CAH Geophysics</a> research group.</em></p></blockquote><p>TLDR: For a function of several variables, minimizing along a line is only part of the problem. We must also choose the direction of that line. The gradient gives a natural first choice: move opposite to the direction in which the function increases most rapidly.
-This leads to steepest descent. Conjugate gradients modifies that direction using information from the previous step. On a positive-definite quadratic, the modification produces directions that do not undo the minimization already achieved along earlier directions.</p><p>We begin with the gradient and its geometric properties, prove the relevant results, and then derive the two algorithms. The Julia examples distinguish exact quadratic searches from nonlinear searches with numerical line minimization.</p><h2 id=the-gradient-and-the-directional-derivative tabindex=-1>The gradient and the directional derivative <a class=heading-link href=#the-gradient-and-the-directional-derivative aria-label="The gradient and the directional derivative">#</a></h2><p>Let $f:\mathbb R^n\to\mathbb R$ be differentiable. Write the design point as $X=(x_1,\ldots,x_n)^{\mathsf T}$. At iteration $i$, $X_i$ is the current point, $S_i$ is the search direction, and $\lambda_i^\ast$ is the step selected by an exact line minimization. The notation $\nabla f_i$ means $\nabla f(X_i)$; it is a vector, whereas $f_i=f(X_i)$ is a scalar. We start with $X_1$, and use other indices for individual vector components when necessary.</p><p>The gradient is the column vector</p>$$
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimization Series 4: Steepest Descent and Conjugate Gradients | Firman Q. S.</title>
+  <meta name="description" content="The gradient, steepest-ascent theorems and proofs, exact line searches, and Fletcher–Reeves conjugate gradients, with contour diagrams and Julia implementations.">
+  
+  
+  
+  
+    
+  
+  <link rel="canonical" href="http://localhost:1313/posts/optimization-steepest-descent-conjugate-gradient/">
+  
+  
+  <meta property="og:url" content="http://localhost:1313/posts/optimization-steepest-descent-conjugate-gradient/">
+  <meta property="og:site_name" content="Firman Q. S.">
+  <meta property="og:title" content="Optimization Series 4: Steepest Descent and Conjugate Gradients">
+  <meta property="og:description" content="The gradient, steepest-ascent theorems and proofs, exact line searches, and Fletcher–Reeves conjugate gradients, with contour diagrams and Julia implementations.">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-02T11:30:00+07:00">
+    <meta property="article:modified_time" content="2026-12-02T11:30:00+07:00">
+    <meta property="article:tag" content="Optimization">
+    <meta property="article:tag" content="Mathematics">
+    <meta property="article:tag" content="Numerical Methods">
+    <meta property="article:tag" content="Julia">
+      <meta property="og:see_also" content="http://localhost:1313/posts/optimization-metaheuristics/">
+      <meta property="og:see_also" content="http://localhost:1313/posts/optimization-newton-quasi-newton/">
+      <meta property="og:see_also" content="http://localhost:1313/posts/optimization-fibonacci-golden-section/">
+      <meta property="og:see_also" content="http://localhost:1313/posts/optimization-least-squares/">
+
+  <script>
+    document.documentElement.classList.add("has-js");
+    try {
+      document.documentElement.toggleAttribute("data-contents-unpinned", localStorage.getItem("fieldnotes.contentsPinned") === "false");
+      const preferences = JSON.parse(localStorage.getItem("fieldnotes.appearance")) || {};
+      for (const key of ["theme", "text", "width"]) {
+        if (typeof preferences[key] === "string") document.documentElement.dataset[key] = preferences[key];
+      }
+    } catch {}
+  </script>
+  
+  
+  <link rel="stylesheet" href="/fieldnotes/site.min.7ed61243ee985c55c30cbf2123b971b1c20877f76d426e023cbe15f9e567ca62.css" integrity="sha256-ftYSQ&#43;6YXFXDDL8hI7lxscIId/dtQm4CPL4V&#43;eVnymI=">
+  <script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+    output: { displayAlign: 'left', displayIndent: '1.5em' },
+    loader: { load: ['ui/safe'] }
+  };
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+
+<header class="site-header">
+  <div class="masthead">
+    <div class="site-identity">
+      <details class="site-menu dropdown">
+        <summary class="icon-button" aria-label="Main menu" title="Main menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </summary>
+        <div class="menu-popup">
+          <nav aria-label="Site navigation">
+            <strong>Main menu</strong>
+            <a href="/">Home</a>
+            
+            
+              
+              
+              
+              
+              
+                <a href="/posts/">Writing</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/tags/">Topics</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/series/">Series</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/projects/">Projects</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/cv/">CV</a>
+              
+            
+          </nav>
+          <div class="saved-menu" hidden data-saved-menu><strong>Saved articles</strong><ul></ul></div>
+        </div>
+      </details>
+      <a href="/" class="wordmark">
+        <span>Firman Q. S.</span><small>Pengarden</small>
+      </a>
+    </div>
+    
+      <div class="masthead-search" data-suggest-index="/suggestions.json" data-search-for="Search for">
+        <form class="search-form" action="/search/" method="get" role="search" aria-label="Search this site">
+  <label class="visually-hidden" for="site-query">Search the notes</label>
+  <input type="search" id="site-query" name="q" placeholder="Search the notes" maxlength="160" required>
+  <button type="submit">Search</button>
+</form>
+
+        <ul class="search-suggestions" id="search-suggestions" hidden></ul>
+      </div>
+    
+    <div class="header-actions">
+      <a class="header-projects" href="/projects/">Projects &amp; Publications</a>
+      <a class="header-github" href="https://github.com/firman-qs/firman-qs.github.io">GitHub</a>
+      <nav class="site-languages" aria-label="Site languages">
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <span lang="en" aria-current="true" aria-label="English">EN</span>
+          
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <a href="/id/posts/optimization-steepest-descent-conjugate-gradient/" lang="id" hreflang="id" aria-label="Bahasa Indonesia">ID</a>
+          
+        
+      </nav>
+      <details class="appearance dropdown" data-appearance hidden>
+  <summary title="Appearance">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5 0 0 0 0 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Appearance</span>
+  </summary>
+  <form class="menu-popup appearance-options">
+    <strong>Appearance</strong>
+    <fieldset>
+      <legend>Text</legend>
+      <label><input type="radio" name="text" value="small">Small</label>
+      <label><input type="radio" name="text" value="standard" checked>Standard</label>
+      <label><input type="radio" name="text" value="large">Large</label>
+    </fieldset>
+    <fieldset>
+      <legend>Width</legend>
+      <label><input type="radio" name="width" value="standard" checked>Standard</label>
+      <label><input type="radio" name="width" value="wide">Wide</label>
+    </fieldset>
+    <fieldset>
+      <legend>Color</legend>
+      <label><input type="radio" name="theme" value="auto" checked>Automatic</label>
+      <label><input type="radio" name="theme" value="light">Light</label>
+      <label><input type="radio" name="theme" value="dark">Dark</label>
+    </fieldset>
+  </form>
+</details>
+
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="site-main">
+    
+
+
+
+
+
+
+<div class="article-layout">
+  <header class="article-header">
+    
+    <div class="article-title-row">
+      
+        <button class="title-contents icon-button" type="button" data-title-contents aria-label="Contents" title="Contents" aria-controls="article-contents" aria-expanded="false" hidden>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="4" r="1"/><circle cx="2" cy="10" r="1"/><circle cx="2" cy="16" r="1"/></svg>
+        </button>
+      
+      <h1 id="article-title" lang="en">Optimization Series 4: Steepest Descent and Conjugate Gradients</h1>
+      
+    </div>
+    <div class="article-tabs">
+  <div class="article-tab-start"><span class="selected-tab">Article</span></div>
+  <div class="article-tab-end">
+    <span class="selected-tab">Read</span>
+    <div class="article-tools" data-article-tools hidden>
+      <button type="button" data-copy-link data-copied="Link copied">Permanent link</button>
+      <button type="button" data-print>Print</button>
+      <input class="permalink" type="url" aria-label="Permanent link" value="http://localhost:1313/posts/optimization-steepest-descent-conjugate-gradient/" data-permalink readonly hidden>
+      <span role="status" class="tool-status"></span>
+    </div>
+    
+      <button type="button" class="icon-button bookmark" data-bookmark data-url="/posts/optimization-steepest-descent-conjugate-gradient/" data-title="Optimization Series 4: Steepest Descent and Conjugate Gradients" data-save="Save article" data-remove="Remove saved article" aria-label="Save article" title="Save article" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    
+  </div>
+</div>
+
+    <div class="byline">
+      <span>From <a href="/">Firman Q. S.</a></span>
+      <time datetime="2026-12-02">December 2, 2026</time>
+      
+    </div>
+    
+  </header>
+  
+    <aside class="article-rail" id="article-contents-rail">
+      
+      
+        <nav class="contents" id="article-contents" data-contents aria-label="Contents">
+          <div class="contents-heading">
+            <strong>Contents</strong>
+            
+              <button type="button" class="contents-hide" data-hide-contents hidden>hide</button>
+              <button type="button" class="contents-move" data-pin-contents hidden>move to sidebar</button>
+            
+          </div>
+          <a class="contents-top" href="#top">(Top)</a>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#the-gradient-and-the-directional-derivative">The gradient and the directional derivative</a>
+          <ul>
+            <li><a href="#level-curves-and-scaling">Level curves and scaling</a></li>
+            <li><a href="#evaluating-the-gradient">Evaluating the gradient</a></li>
+          </ul>
+        </li>
+        <li><a href="#minimization-along-a-direction">Minimization along a direction</a></li>
+        <li><a href="#steepest-descent">Steepest descent</a>
+          <ul>
+            <li><a href="#exact-steps-for-a-quadratic">Exact steps for a quadratic</a></li>
+            <li><a href="#decrease-in-the-quadratic-objective">Decrease in the quadratic objective</a></li>
+            <li><a href="#stopping-criteria">Stopping criteria</a></li>
+          </ul>
+        </li>
+        <li><a href="#conjugate-directions">Conjugate directions</a></li>
+        <li><a href="#the-fletcherreeves-direction">The Fletcher–Reeves direction</a>
+          <ul>
+            <li><a href="#why-the-earlier-directions-remain-conjugate">Why the earlier directions remain conjugate</a></li>
+            <li><a href="#the-complete-iteration">The complete iteration</a></li>
+          </ul>
+        </li>
+        <li><a href="#a-two-variable-example">A two-variable example</a>
+          <ul>
+            <li><a href="#steepest-descent-first-search">Steepest descent: first search</a></li>
+            <li><a href="#steepest-descent-second-search">Steepest descent: second search</a></li>
+            <li><a href="#steepest-descent-third-search">Steepest descent: third search</a></li>
+            <li><a href="#conjugate-gradients-second-search">Conjugate gradients: second search</a></li>
+          </ul>
+        </li>
+        <li><a href="#nonlinear-objectives-and-line-searches">Nonlinear objectives and line searches</a></li>
+        <li><a href="#julia-code">Julia code</a>
+          <ul>
+            <li><a href="#running-the-quadratic-example">Running the quadratic example</a></li>
+            <li><a href="#a-nonlinear-example">A nonlinear example</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      
+    </aside>
+  
+  <article class="article-body prose" aria-labelledby="article-title" lang="en">
+    
+    
+      <aside class="article-infobox" aria-label="Series">
+        
+          <h2><a href="/series/optimization/">Optimization</a></h2>
+          <ol>
+            
+              <li><a href="/posts/optimization-least-squares/">Optimization Series 1: Least Squares</a></li>
+            
+              <li><a href="/posts/optimization-fibonacci-golden-section/">Optimization Series 2: Fibonacci and Golden-Section Search</a></li>
+            
+              <li><a href="/posts/optimization-newton-quasi-newton/">Optimization Series 3: Newton and Quasi-Newton Methods</a></li>
+            
+              <li><span aria-current="page">Optimization Series 4: Steepest Descent and Conjugate Gradients</span></li>
+            
+              <li><a href="/posts/optimization-metaheuristics/">Optimization Series 5: by Metaheuristic</a></li>
+            
+          </ol>
+        
+      </aside>
+    
+    <blockquote>
+<p><em>Originally presented during weekly sessions with the <a href="https://www.instagram.com/cah_geophysicsresearch/">CAH Geophysics</a> research group.</em></p>
+</blockquote>
+<p>TLDR: For a function of several variables, minimizing along a line is only part of the problem. We must also choose the direction of that line. The gradient gives a natural first choice: move opposite to the direction in which the function increases most rapidly.
+This leads to steepest descent. Conjugate gradients modifies that direction using information from the previous step. On a positive-definite quadratic, the modification produces directions that do not undo the minimization already achieved along earlier directions.</p>
+<p>We begin with the gradient and its geometric properties, prove the relevant results, and then derive the two algorithms. The Julia examples distinguish exact quadratic searches from nonlinear searches with numerical line minimization.</p>
+<h2 id="the-gradient-and-the-directional-derivative" tabindex="-1">The gradient and the directional derivative
+  <a class="heading-link" href="#the-gradient-and-the-directional-derivative" aria-label="Link to section The gradient and the directional derivative">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Let $f:\mathbb R^n\to\mathbb R$ be differentiable. Write the design point as $X=(x_1,\ldots,x_n)^{\mathsf T}$. At iteration $i$, $X_i$ is the current point, $S_i$ is the search direction, and $\lambda_i^\ast$ is the step selected by an exact line minimization. The notation $\nabla f_i$ means $\nabla f(X_i)$; it is a vector, whereas $f_i=f(X_i)$ is a scalar. We start with $X_1$, and use other indices for individual vector components when necessary.</p>
+<p>The gradient is the column vector</p>
+$$
 \nabla f(\mathbf X)
 =\begin{pmatrix}\partial f/\partial x_1\\\partial f/\partial x_2\\\vdots\\\partial f/\partial x_n\end{pmatrix}.
-$$<p>Differentiability means that, for a small displacement $\mathbf h$,</p>$$
+$$<p>Differentiability means that, for a small displacement $\mathbf h$,</p>
+$$
 f(\mathbf X+\mathbf h)
 =f(\mathbf X)+\nabla f^{\mathsf T}\mathbf h
 +o(\|\mathbf h\|).
-$$<p>Choose a unit vector $\mathbf u$ and set $\mathbf h=s\mathbf u$. The rate of change per unit distance in that direction is</p>$$
+$$<p>Choose a unit vector $\mathbf u$ and set $\mathbf h=s\mathbf u$. The rate of change per unit distance in that direction is</p>
+$$
 D_{\mathbf u}f(\mathbf X)
 =\left.\frac{d}{ds}f(\mathbf X+s\mathbf u)\right|_{s=0}
 =\nabla f^{\mathsf T}\mathbf u
 =\nabla f\bullet\mathbf u.
-$$<p>We can also obtain this result directly from the differential of $f$. If the displacement has components $dx_1,\ldots,dx_n$, its Euclidean length is</p>$$
+$$<p>We can also obtain this result directly from the differential of $f$. If the displacement has components $dx_1,\ldots,dx_n$, its Euclidean length is</p>
+$$
 ds=\sqrt{(dx_1)^2+\cdots+(dx_n)^2}.
-$$<p>The differential of the function is</p>$$
+$$<p>The differential of the function is</p>
+$$
 df=\sum_{k=1}^n\frac{\partial f}{\partial x_k}\,dx_k.
-$$<p>Writing $d\mathbf X=\mathbf u\,ds$ gives $dx_k=u_k\,ds$ and therefore</p>$$
+$$<p>Writing $d\mathbf X=\mathbf u\,ds$ gives $dx_k=u_k\,ds$ and therefore</p>
+$$
 \frac{df}{ds}=\sum_{k=1}^n\frac{\partial f}{\partial x_k}u_k
 =\nabla f^{\mathsf T}\mathbf u.
-$$<p>Here $df$ is the first-order differential, not the exact change over a finite displacement. The distinction matters when a direction is followed for more than an infinitesimal distance.</p><p>Normalizing the direction matters. Without a length constraint, multiplying a direction by a large number also multiplies its directional derivative; there would be no finite “steepest” choice.</p><aside class=theorem-box aria-label="Steepest ascent"><strong class=theorem-title>Steepest ascent:</strong><p>At a point where $\nabla f\ne\mathbf0$, the unit direction of greatest first-order increase, measured in the Euclidean norm, is</p>$$
+$$<p>Here $df$ is the first-order differential, not the exact change over a finite displacement. The distinction matters when a direction is followed for more than an infinitesimal distance.</p>
+<p>Normalizing the direction matters. Without a length constraint, multiplying a direction by a large number also multiplies its directional derivative; there would be no finite “steepest” choice.</p>
+<aside class="theorem-box" aria-label="Steepest ascent">
+  <strong class="theorem-title">Steepest ascent:</strong>
+  <p>At a point where $\nabla f\ne\mathbf0$, the unit direction of greatest first-order increase, measured in the Euclidean norm, is</p>
+$$
 \mathbf u_{\mathrm{asc}}=\frac{\nabla f}{\|\nabla f\|}.
-$$<p>The unit direction of steepest descent is its negative.</p></aside><p><strong>Proof.</strong> The directional derivative is the dot product of the gradient and the unit direction. If $\theta$ is the angle between these two vectors, the dot-product identity gives</p>$$
+$$<p>The unit direction of steepest descent is its negative.</p>
+
+</aside>
+
+<p><strong>Proof.</strong> The directional derivative is the dot product of the gradient and the unit direction. If $\theta$ is the angle between these two vectors, the dot-product identity gives</p>
+$$
 \boxed{\frac{df}{ds}
 =\nabla f^{\mathsf T}\mathbf u
 =\|\nabla f\|\,\|\mathbf u\|\cos\theta.}
-$$<p>The quantities $\|\nabla f\|$ and $\|\mathbf u\|$ are the lengths of the gradient and direction vectors at the point under consideration. We have fixed the point, so the gradient and its length are fixed. Also, $\mathbf u$ is a unit vector, so $\|\mathbf u\|=1$. The only factor we can change by choosing a direction is $\cos\theta$.</p><p>Its largest value is $1$, attained at $\theta=0^\circ$. The unit vector then points in the same direction as the gradient, and the rate of increase is $\|\nabla f\|$. This proves that the gradient direction is the direction of steepest ascent.</p><p>Its smallest value is $-1$, attained at $\theta=180^\circ$. The unit vector then points opposite to the gradient, and the rate of change is $-\|\nabla f\|$. This is the greatest first-order decrease per unit distance, which proves the corresponding steepest-descent statement. $\square$</p><p>The same equation describes the intermediate directions. An acute angle with the gradient gives a positive directional derivative, so a short positive move is uphill. An obtuse angle gives a negative derivative, so the move is downhill. At $\theta=90^\circ$, the first-order change is zero. This does not say that a finite move leaves the function unchanged: second- and higher-order terms may still change its value.</p><aside class=theorem-box aria-label="Maximum rate of change"><strong class=theorem-title>Maximum rate of change:</strong><p>The maximum directional derivative over unit Euclidean directions is the gradient magnitude:</p>$$
+$$<p>The quantities $\|\nabla f\|$ and $\|\mathbf u\|$ are the lengths of the gradient and direction vectors at the point under consideration. We have fixed the point, so the gradient and its length are fixed. Also, $\mathbf u$ is a unit vector, so $\|\mathbf u\|=1$. The only factor we can change by choosing a direction is $\cos\theta$.</p>
+<p>Its largest value is $1$, attained at $\theta=0^\circ$. The unit vector then points in the same direction as the gradient, and the rate of increase is $\|\nabla f\|$. This proves that the gradient direction is the direction of steepest ascent.</p>
+<p>Its smallest value is $-1$, attained at $\theta=180^\circ$. The unit vector then points opposite to the gradient, and the rate of change is $-\|\nabla f\|$. This is the greatest first-order decrease per unit distance, which proves the corresponding steepest-descent statement. $\square$</p>
+<p>The same equation describes the intermediate directions. An acute angle with the gradient gives a positive directional derivative, so a short positive move is uphill. An obtuse angle gives a negative derivative, so the move is downhill. At $\theta=90^\circ$, the first-order change is zero. This does not say that a finite move leaves the function unchanged: second- and higher-order terms may still change its value.</p>
+<aside class="theorem-box" aria-label="Maximum rate of change">
+  <strong class="theorem-title">Maximum rate of change:</strong>
+  <p>The maximum directional derivative over unit Euclidean directions is the gradient magnitude:</p>
+$$
 \max_{\|\mathbf u\|=1}D_{\mathbf u}f
 =\|\nabla f\|.
-$$</aside><p><strong>Proof.</strong> Evaluate the preceding expression in the maximizing direction. Since $\theta=0^\circ$ and $\|\mathbf u\|=1$,</p>$$
+$$
+</aside>
+
+<p><strong>Proof.</strong> Evaluate the preceding expression in the maximizing direction. Since $\theta=0^\circ$ and $\|\mathbf u\|=1$,</p>
+$$
 \left.\frac{df}{ds}\right|_{\max}
 =\|\nabla f\|\,(1)\cos0^\circ
 =\|\nabla f\|.
-$$<p>No other unit direction gives a larger value, since $\cos\theta\leq1$. If $\nabla f=0$, the directional derivative is zero for every direction; the maximum is still its magnitude, zero, but there is no unique direction of greatest increase. $\square$</p><p>These are local statements. A direction that gives the greatest initial decrease need not give the best finite step. Nor does a zero gradient alone prove that a point is a minimum: it may be a maximum or a saddle point.</p><h3 id=level-curves-and-scaling tabindex=-1>Level curves and scaling <a class=heading-link href=#level-curves-and-scaling aria-label="Level curves and scaling">#</a></h3><p>Along a differentiable curve lying on a level surface $f(\mathbf X)=c$, the function value is constant. If $\mathbf t$ is tangent to that curve, then</p>$$
+$$<p>No other unit direction gives a larger value, since $\cos\theta\leq1$. If $\nabla f=0$, the directional derivative is zero for every direction; the maximum is still its magnitude, zero, but there is no unique direction of greatest increase. $\square$</p>
+<p>These are local statements. A direction that gives the greatest initial decrease need not give the best finite step. Nor does a zero gradient alone prove that a point is a minimum: it may be a maximum or a saddle point.</p>
+<h3 id="level-curves-and-scaling" tabindex="-1">Level curves and scaling
+  <a class="heading-link" href="#level-curves-and-scaling" aria-label="Link to section Level curves and scaling">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>Along a differentiable curve lying on a level surface $f(\mathbf X)=c$, the function value is constant. If $\mathbf t$ is tangent to that curve, then</p>
+$$
 \nabla f^{\mathsf T}\mathbf t=0.
-$$<p>Thus a nonzero gradient is normal to a smooth level surface. In two dimensions, this gives the familiar picture of a gradient crossing contour lines at right angles.</p><figure class=article-figure style=--figure-size:40em><div class=figure-viewer><div class=figure-media data-figure-scroll><a href=/images/optimization/gradient-contours.svg><img src=/images/optimization/gradient-contours.svg alt="Elliptical level curves with ascent and descent arrows normal to a contour at a selected point" width=690 height=680 loading=lazy decoding=async></a></div><a class=figure-expand href=/images/optimization/gradient-contours.svg aria-label="Open full-size figure" title="Open full-size figure"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div><figcaption><p>The gradient is normal to a contour and points toward increasing function values. The opposite arrow gives steepest descent. Arrow lengths are normalized for display. The contours belong to the two-variable quadratic worked out below.</p></figcaption></figure><p>“Steepest” also depends on how distance is measured. The theorem above uses the Euclidean norm in the chosen coordinates. Changing the relative scale of the variables changes that geometry. This is one reason that poorly scaled variables can make ordinary steepest descent inefficient.</p><p>At a new point, the gradient must be evaluated again. Its components generally change, so the direction that was steepest at the old point need not be steepest at the new one. If we continuously follow the gradient using infinitesimal displacements, the path will generally curve as the local directions change. A practical algorithm follows straight search segments instead, recomputing the direction between them.</p><h3 id=evaluating-the-gradient tabindex=-1>Evaluating the gradient <a class=heading-link href=#evaluating-the-gradient aria-label="Evaluating the gradient">#</a></h3><p>When analytic partial derivatives are unavailable, we can approximate them by finite differences. With $\mathbf e_k$ the $k$th coordinate unit vector,</p>$$
+$$<p>Thus a nonzero gradient is normal to a smooth level surface. In two dimensions, this gives the familiar picture of a gradient crossing contour lines at right angles.</p>
+<figure class="article-figure" style="--figure-size: 40em">
+  <div class="figure-viewer"><div class="figure-media" data-figure-scroll><a href="/images/optimization/gradient-contours.svg"><img src="/images/optimization/gradient-contours.svg" alt="Elliptical level curves with ascent and descent arrows normal to a contour at a selected point" width="690" height="680" loading="lazy" decoding="async" /></a></div>
+    <a class="figure-expand" href="/images/optimization/gradient-contours.svg" aria-label="Open full-size figure" title="Open full-size figure">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a></div><figcaption><p>The gradient is normal to a contour and points toward increasing function values. The opposite arrow gives steepest descent. Arrow lengths are normalized for display. The contours belong to the two-variable quadratic worked out below.</p></figcaption></figure>
+
+<p>“Steepest” also depends on how distance is measured. The theorem above uses the Euclidean norm in the chosen coordinates. Changing the relative scale of the variables changes that geometry. This is one reason that poorly scaled variables can make ordinary steepest descent inefficient.</p>
+<p>At a new point, the gradient must be evaluated again. Its components generally change, so the direction that was steepest at the old point need not be steepest at the new one. If we continuously follow the gradient using infinitesimal displacements, the path will generally curve as the local directions change. A practical algorithm follows straight search segments instead, recomputing the direction between them.</p>
+<h3 id="evaluating-the-gradient" tabindex="-1">Evaluating the gradient
+  <a class="heading-link" href="#evaluating-the-gradient" aria-label="Link to section Evaluating the gradient">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>When analytic partial derivatives are unavailable, we can approximate them by finite differences. With $\mathbf e_k$ the $k$th coordinate unit vector,</p>
+$$
 \frac{\partial f}{\partial x_k}\approx
 \frac{f(\mathbf X+h_k\mathbf e_k)-f(\mathbf X)}{h_k}
-$$<p>is a forward difference, while</p>$$
+$$<p>is a forward difference, while</p>
+$$
 \frac{\partial f}{\partial x_k}\approx
 \frac{f(\mathbf X+h_k\mathbf e_k)-f(\mathbf X-h_k\mathbf e_k)}{2h_k}
-$$<p>is a central difference. For a smooth function, the truncation errors are respectively $O(h_k)$ and $O(h_k^2)$. Forward differences require $n$ extra objective evaluations when the base value is already known; central differences require $2n$.</p><p>A very small spacing amplifies round-off and simulation noise; a large spacing gives a poor local approximation. At a nondifferentiable point, a difference quotient does not manufacture an ordinary gradient. Such problems require methods suited to their structure. Automatic differentiation is another option when the computational model supports it; the examples below use analytic gradients so that differentiation error does not obscure the algorithms.</p><p>For example, take the quadratic used later in the post,</p>$$
+$$<p>is a central difference. For a smooth function, the truncation errors are respectively $O(h_k)$ and $O(h_k^2)$. Forward differences require $n$ extra objective evaluations when the base value is already known; central differences require $2n$.</p>
+<p>A very small spacing amplifies round-off and simulation noise; a large spacing gives a poor local approximation. At a nondifferentiable point, a difference quotient does not manufacture an ordinary gradient. Such problems require methods suited to their structure. Automatic differentiation is another option when the computational model supports it; the examples below use analytic gradients so that differentiation error does not obscure the algorithms.</p>
+<p>For example, take the quadratic used later in the post,</p>
+$$
 f(x_1,x_2)=x_1-x_2+2x_1^2+2x_1x_2+x_2^2.
-$$<p>Its analytic gradient is</p>$$
+$$<p>Its analytic gradient is</p>
+$$
 \nabla f(\mathbf X)
 =\begin{pmatrix}1+4x_1+2x_2\\-1+2x_1+2x_2\end{pmatrix}.
-$$<p>At the origin, the forward-difference estimates with a common spacing $h$ are</p>$$
+$$<p>At the origin, the forward-difference estimates with a common spacing $h$ are</p>
+$$
 \frac{f(h,0)-f(0,0)}h=1+2h,
 \qquad
 \frac{f(0,h)-f(0,0)}h=-1+h.
-$$<p>The errors are proportional to $h$. Central differences, by contrast, give exactly $1$ and $-1$ in exact arithmetic for this quadratic: the even powers cancel in the numerator. This exact cancellation is a property of quadratics, not a general promise for nonlinear functions.</p><h2 id=minimization-along-a-direction tabindex=-1>Minimization along a direction <a class=heading-link href=#minimization-along-a-direction aria-label="Minimization along a direction">#</a></h2><p>At iteration $i$, choose a nonzero direction $\mathbf S_i$ and define</p>$$
+$$<p>The errors are proportional to $h$. Central differences, by contrast, give exactly $1$ and $-1$ in exact arithmetic for this quadratic: the even powers cancel in the numerator. This exact cancellation is a property of quadratics, not a general promise for nonlinear functions.</p>
+<h2 id="minimization-along-a-direction" tabindex="-1">Minimization along a direction
+  <a class="heading-link" href="#minimization-along-a-direction" aria-label="Link to section Minimization along a direction">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>At iteration $i$, choose a nonzero direction $\mathbf S_i$ and define</p>
+$$
 \phi_i(\lambda)=f(\mathbf X_i+\lambda\mathbf S_i).
-$$<p>To write this in components, let $x_{ik}$ and $s_{ik}$ be the $k$th components of $X_i$ and $S_i$. On the search line,</p>$$
+$$<p>To write this in components, let $x_{ik}$ and $s_{ik}$ be the $k$th components of $X_i$ and $S_i$. On the search line,</p>
+$$
 x_k=x_{ik}+\lambda s_{ik},
 \qquad \frac{dx_k}{d\lambda}=s_{ik}.
-$$<p>Therefore the chain rule is a sum over the coordinates:</p>$$
+$$<p>Therefore the chain rule is a sum over the coordinates:</p>
+$$
 \frac{df}{d\lambda}
 =\sum_{k=1}^n\frac{\partial f}{\partial x_k}\frac{dx_k}{d\lambda}
 =\sum_{k=1}^n\frac{\partial f}{\partial x_k}s_{ik}.
-$$<p>The partial derivatives in this sum are evaluated at the point $X_i+\lambda S_i$, not necessarily at the starting point. The direction components are fixed during this line search. Recognizing the sum as a dot product gives the compact vector expression below.</p><p>The chain rule gives</p>$$
+$$<p>The partial derivatives in this sum are evaluated at the point $X_i+\lambda S_i$, not necessarily at the starting point. The direction components are fixed during this line search. Recognizing the sum as a dot product gives the compact vector expression below.</p>
+<p>The chain rule gives</p>
+$$
 \phi_i'(\lambda)
 =\nabla f(\mathbf X_i+\lambda\mathbf S_i)^{\mathsf T}\mathbf S_i.
-$$<p>After an exact line search with an interior minimizer $\lambda_i^\ast$, the new gradient therefore satisfies</p>$$
+$$<p>After an exact line search with an interior minimizer $\lambda_i^\ast$, the new gradient therefore satisfies</p>
+$$
 \boxed{\nabla f_{i+1}^{\mathsf T}\mathbf S_i=0.}
-$$<p>The derivative with respect to the line parameter vanishes because the line minimum is an interior point of a differentiable scalar function. Geometrically, the search line has reached a point where its direction is tangent to a level surface: it has no component along the new gradient. This is a stationarity condition along one line, not in the entire design space.</p><p>This says the gradient at the new point is orthogonal to the direction just searched. It does not usually vanish: there may still be a downhill direction perpendicular to the previous search line.</p><p>Notice that $\lambda$ is not necessarily distance. Along the line,</p>$$
+$$<p>The derivative with respect to the line parameter vanishes because the line minimum is an interior point of a differentiable scalar function. Geometrically, the search line has reached a point where its direction is tangent to a level surface: it has no component along the new gradient. This is a stationarity condition along one line, not in the entire design space.</p>
+<p>This says the gradient at the new point is orthogonal to the direction just searched. It does not usually vanish: there may still be a downhill direction perpendicular to the previous search line.</p>
+<p>Notice that $\lambda$ is not necessarily distance. Along the line,</p>
+$$
 \frac{d\mathbf X}{d\lambda}=\mathbf S_i,
 \qquad
 \frac{ds}{d\lambda}=\|\mathbf S_i\|.
-$$<p>Only a unit search direction makes the line parameter equal to distance. The formula $\phi_i'=\nabla f^{\mathsf T}\mathbf S_i$ remains valid without normalization.</p><p>There are consequently two separate decisions in a descent method: select $\mathbf S_i$, then select how far to travel along it. A negative initial slope justifies a short positive move; it does not specify the minimizing step length.</p><p>The one-dimensional methods discussed earlier can be applied to $\phi_i$ when their assumptions hold. In practice, a line search often seeks a sufficiently good step rather than an exact minimum.</p><h2 id=steepest-descent tabindex=-1>Steepest descent <a class=heading-link href=#steepest-descent aria-label="Steepest descent">#</a></h2><p>Set the direction equal to the negative gradient:</p>$$
+$$<p>Only a unit search direction makes the line parameter equal to distance. The formula $\phi_i'=\nabla f^{\mathsf T}\mathbf S_i$ remains valid without normalization.</p>
+<p>There are consequently two separate decisions in a descent method: select $\mathbf S_i$, then select how far to travel along it. A negative initial slope justifies a short positive move; it does not specify the minimizing step length.</p>
+<p>The one-dimensional methods discussed earlier can be applied to $\phi_i$ when their assumptions hold. In practice, a line search often seeks a sufficiently good step rather than an exact minimum.</p>
+<h2 id="steepest-descent" tabindex="-1">Steepest descent
+  <a class="heading-link" href="#steepest-descent" aria-label="Link to section Steepest descent">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Set the direction equal to the negative gradient:</p>
+$$
 \mathbf S_i=-\nabla f_i,
 \qquad
 \boxed{\mathbf X_{i+1}=\mathbf X_i-\lambda_i^\ast\nabla f_i.}
-$$<p>Whenever $\nabla f_i\ne\mathbf0$,</p>$$
+$$<p>Whenever $\nabla f_i\ne\mathbf0$,</p>
+$$
 \phi_i'(0)=-\|\nabla f_i\|^2\lt0.
-$$<p>A sufficiently short positive step therefore decreases a differentiable objective. The direction is not normalized in the algorithm because its length can be absorbed into $\lambda_i^\ast$.</p><p>For exact line searches, the orthogonality condition becomes</p>$$
+$$<p>A sufficiently short positive step therefore decreases a differentiable objective. The direction is not normalized in the algorithm because its length can be absorbed into $\lambda_i^\ast$.</p>
+<p>For exact line searches, the orthogonality condition becomes</p>
+$$
 \nabla f_{i+1}^{\mathsf T}\nabla f_i=0.
-$$<p>Successive nonzero steepest-descent directions are consequently perpendicular. This explains the zigzag path often seen across a narrow valley. Each direction is best for the initial rate of decrease, yet a sequence of such directions can make slow progress along the valley.</p><p>The basic procedure is:</p><ol><li>Choose $\mathbf X_1$ and a stopping tolerance. Evaluate $f$ and $\nabla f_1$.</li><li>If the gradient satisfies the stopping test, return the current point.</li><li>Set $\mathbf S_i=-\nabla f_i$.</li><li>Minimize $\phi_i(\lambda)=f(\mathbf X_i+\lambda\mathbf S_i)$ over the admissible positive step lengths, or find a step satisfying the chosen line-search conditions.</li><li>Form $\mathbf X_{i+1}=\mathbf X_i+\lambda_i^\ast\mathbf S_i$, evaluate its gradient, and repeat.</li></ol><p>The function must remain defined along the trial steps. In a constrained problem, an arbitrary negative-gradient direction may leave the feasible set; the procedure here is for unconstrained minimization.</p><p>Even for $f(x)=x^2$, taking $p=-f'(x)=-2x$ with $\lambda=2$ gives $x_{\mathrm{new}}=-3x$ and multiplies the objective by nine. There is no contradiction with the steepest-descent theorem: the initial directional derivative is negative, but the step continues well past the minimum along that line.</p><h3 id=exact-steps-for-a-quadratic tabindex=-1>Exact steps for a quadratic <a class=heading-link href=#exact-steps-for-a-quadratic aria-label="Exact steps for a quadratic">#</a></h3><p>Consider</p>$$
+$$<p>Successive nonzero steepest-descent directions are consequently perpendicular. This explains the zigzag path often seen across a narrow valley. Each direction is best for the initial rate of decrease, yet a sequence of such directions can make slow progress along the valley.</p>
+<p>The basic procedure is:</p>
+<ol>
+<li>Choose $\mathbf X_1$ and a stopping tolerance. Evaluate $f$ and $\nabla f_1$.</li>
+<li>If the gradient satisfies the stopping test, return the current point.</li>
+<li>Set $\mathbf S_i=-\nabla f_i$.</li>
+<li>Minimize $\phi_i(\lambda)=f(\mathbf X_i+\lambda\mathbf S_i)$ over the admissible positive step lengths, or find a step satisfying the chosen line-search conditions.</li>
+<li>Form $\mathbf X_{i+1}=\mathbf X_i+\lambda_i^\ast\mathbf S_i$, evaluate its gradient, and repeat.</li>
+</ol>
+<p>The function must remain defined along the trial steps. In a constrained problem, an arbitrary negative-gradient direction may leave the feasible set; the procedure here is for unconstrained minimization.</p>
+<p>Even for $f(x)=x^2$, taking $p=-f'(x)=-2x$ with $\lambda=2$ gives $x_{\mathrm{new}}=-3x$ and multiplies the objective by nine. There is no contradiction with the steepest-descent theorem: the initial directional derivative is negative, but the step continues well past the minimum along that line.</p>
+<h3 id="exact-steps-for-a-quadratic" tabindex="-1">Exact steps for a quadratic
+  <a class="heading-link" href="#exact-steps-for-a-quadratic" aria-label="Link to section Exact steps for a quadratic">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>Consider</p>
+$$
 f(\mathbf X)=\frac12\mathbf X^{\mathsf T}[A]\mathbf X
 +\mathbf B^{\mathsf T}\mathbf X+c,
 \qquad [A]=[A]^{\mathsf T}\succ0.
-$$<p>The gradient is $\nabla f=[A]\mathbf X+\mathbf B$. Expanding along any direction gives</p>$$
+$$<p>The gradient is $\nabla f=[A]\mathbf X+\mathbf B$. Expanding along any direction gives</p>
+$$
 \phi_i(\lambda)=f(\mathbf X_i)
 +\lambda\nabla f_i^{\mathsf T}\mathbf S_i
 +\frac12\lambda^2\mathbf S_i^{\mathsf T}[A]\mathbf S_i.
-$$<p>Setting its derivative to zero yields</p>$$
+$$<p>Setting its derivative to zero yields</p>
+$$
 \boxed{\lambda_i^\ast=-\frac{\nabla f_i^{\mathsf T}\mathbf S_i}
 {\mathbf S_i^{\mathsf T}[A]\mathbf S_i}.}
-$$<p>For steepest descent this reduces to</p>$$
+$$<p>For steepest descent this reduces to</p>
+$$
 \lambda_i^\ast=\frac{\nabla f_i^{\mathsf T}\nabla f_i}
 {\nabla f_i^{\mathsf T}[A]\nabla f_i}.
-$$<p>The denominator is positive. For this quadratic the line search is exact, so no separate scalar minimizer is needed.</p><h3 id=decrease-in-the-quadratic-objective tabindex=-1>Decrease in the quadratic objective <a class=heading-link href=#decrease-in-the-quadratic-objective aria-label="Decrease in the quadratic objective">#</a></h3><p>Substitution of the exact steepest-descent step into the line model gives</p>$$
+$$<p>The denominator is positive. For this quadratic the line search is exact, so no separate scalar minimizer is needed.</p>
+<h3 id="decrease-in-the-quadratic-objective" tabindex="-1">Decrease in the quadratic objective
+  <a class="heading-link" href="#decrease-in-the-quadratic-objective" aria-label="Link to section Decrease in the quadratic objective">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>Substitution of the exact steepest-descent step into the line model gives</p>
+$$
 f(\mathbf X_{i+1})
 =f(\mathbf X_i)
 -\frac{(\nabla f_i^{\mathsf T}\nabla f_i)^2}
 {2\nabla f_i^{\mathsf T}[A]\nabla f_i}.
-$$<p>Unless the gradient is zero, the decrease is strictly positive. To understand its size, write $\mathbf e_i=\mathbf X_i-\mathbf X_\star$. Completing the square gives the objective error</p>$$
+$$<p>Unless the gradient is zero, the decrease is strictly positive. To understand its size, write $\mathbf e_i=\mathbf X_i-\mathbf X_\star$. Completing the square gives the objective error</p>
+$$
 E_i=f(\mathbf X_i)-f(\mathbf X_\star)
 =\frac12\mathbf e_i^{\mathsf T}[A]\mathbf e_i.
-$$<p>Let $\lambda_{\min}$ and $\lambda_{\max}$ be the smallest and largest eigenvalues of $[A]$, and set $\kappa=\lambda_{\max}/\lambda_{\min}$. A useful, though non-sharp, estimate is</p>$$
+$$<p>Let $\lambda_{\min}$ and $\lambda_{\max}$ be the smallest and largest eigenvalues of $[A]$, and set $\kappa=\lambda_{\max}/\lambda_{\min}$. A useful, though non-sharp, estimate is</p>
+$$
 \boxed{E_{i+1}\leq\left(1-\frac1\kappa\right)E_i.}
-$$<p><strong>Derivation.</strong> Since $\nabla f_i=[A]\mathbf e_i$,</p>$$
+$$<p><strong>Derivation.</strong> Since $\nabla f_i=[A]\mathbf e_i$,</p>
+$$
 \nabla f_i^{\mathsf T}[A]\nabla f_i
 \leq\lambda_{\max}\|\nabla f_i\|^2,
 \qquad
 \|\nabla f_i\|^2
 =\mathbf e_i^{\mathsf T}[A]^2\mathbf e_i
 \geq2\lambda_{\min}E_i.
-$$<p>The exact decrease is therefore at least</p>$$
+$$<p>The exact decrease is therefore at least</p>
+$$
 \frac{\|\nabla f_i\|^2}{2\lambda_{\max}}
 \geq\frac{\lambda_{\min}}{\lambda_{\max}}E_i,
-$$<p>which proves the estimate. $\square$</p><p>Large $\kappa$ means that curvature differs greatly between directions. The contours become elongated, and the guaranteed contraction can be close to one. A direction can therefore give the greatest local decrease while the resulting sequence still converges slowly.</p><h3 id=stopping-criteria tabindex=-1>Stopping criteria <a class=heading-link href=#stopping-criteria aria-label="Stopping criteria">#</a></h3><p>Three useful stopping tests check for a small change in objective, small gradient components, and a small displacement. In numerical code, their scales must be chosen deliberately. Representative forms are</p>$$
+$$<p>which proves the estimate. $\square$</p>
+<p>Large $\kappa$ means that curvature differs greatly between directions. The contours become elongated, and the guaranteed contraction can be close to one. A direction can therefore give the greatest local decrease while the resulting sequence still converges slowly.</p>
+<h3 id="stopping-criteria" tabindex="-1">Stopping criteria
+  <a class="heading-link" href="#stopping-criteria" aria-label="Link to section Stopping criteria">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>Three useful stopping tests check for a small change in objective, small gradient components, and a small displacement. In numerical code, their scales must be chosen deliberately. Representative forms are</p>
+$$
 \frac{|f(\mathbf X_{i+1})-f(\mathbf X_i)|}
 {\max(1,|f(\mathbf X_i)|)}\leq\varepsilon_f,
 $$$$
@@ -142,177 +587,384 @@ $$$$
 $$$$
 \frac{\|\mathbf X_{i+1}-\mathbf X_i\|}
 {\max(1,\|\mathbf X_i\|)}\leq\varepsilon_x.
-$$<p>The denominators above avoid division by zero and express changes relative to the current scale when that scale exceeds one. Different units or characteristic magnitudes may call for different scaling.</p><p>The gradient is the direct first-order stationarity test. Small changes in function value or position can instead mean that the line search is making little progress. They should be interpreted alongside the gradient, iteration limit, and line-search status. Our Julia routines use the Euclidean gradient norm, so their tolerance is not numerically identical to a componentwise infinity-norm tolerance.</p><h2 id=conjugate-directions tabindex=-1>Conjugate directions <a class=heading-link href=#conjugate-directions aria-label="Conjugate directions">#</a></h2><p>For a positive-definite quadratic, ordinary perpendicularity is not the most useful relation between search directions. The curvature is described by $[A]$, so define <strong>$[A]$-conjugacy</strong> by</p>$$
+$$<p>The denominators above avoid division by zero and express changes relative to the current scale when that scale exceeds one. Different units or characteristic magnitudes may call for different scaling.</p>
+<p>The gradient is the direct first-order stationarity test. Small changes in function value or position can instead mean that the line search is making little progress. They should be interpreted alongside the gradient, iteration limit, and line-search status. Our Julia routines use the Euclidean gradient norm, so their tolerance is not numerically identical to a componentwise infinity-norm tolerance.</p>
+<h2 id="conjugate-directions" tabindex="-1">Conjugate directions
+  <a class="heading-link" href="#conjugate-directions" aria-label="Link to section Conjugate directions">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>For a positive-definite quadratic, ordinary perpendicularity is not the most useful relation between search directions. The curvature is described by $[A]$, so define <strong>$[A]$-conjugacy</strong> by</p>
+$$
 \mathbf S_k^{\mathsf T}[A]\mathbf S_i=0
 \quad(k\ne i).
-$$<p>To see its effect, expand about a point using two directions. The quadratic contains a mixed term proportional to</p>$$
+$$<p>To see its effect, expand about a point using two directions. The quadratic contains a mixed term proportional to</p>
+$$
 s\,t\,\mathbf S_k^{\mathsf T}[A]\mathbf S_i.
-$$<p>Conjugacy removes this coupling. Changing the coordinate along one conjugate direction does not disturb the minimizing coordinate already chosen along another.</p><aside class=theorem-box aria-label="Finite termination on a quadratic"><strong class=theorem-title>Finite termination on a quadratic:</strong><p>Let $[A]$ be symmetric positive definite. Sequential exact minimization along $n$ nonzero, mutually $[A]$-conjugate directions reaches the unique minimum of the quadratic in at most $n$ steps, in exact arithmetic.</p></aside><p><strong>Proof.</strong> First, the directions are linearly independent. If $\sum_k c_k\mathbf S_k=\mathbf0$, multiply by $\mathbf S_\ell^{\mathsf T}[A]$. Conjugacy leaves</p>$$
+$$<p>Conjugacy removes this coupling. Changing the coordinate along one conjugate direction does not disturb the minimizing coordinate already chosen along another.</p>
+<aside class="theorem-box" aria-label="Finite termination on a quadratic">
+  <strong class="theorem-title">Finite termination on a quadratic:</strong>
+  <p>Let $[A]$ be symmetric positive definite. Sequential exact minimization along $n$ nonzero, mutually $[A]$-conjugate directions reaches the unique minimum of the quadratic in at most $n$ steps, in exact arithmetic.</p>
+
+</aside>
+
+<p><strong>Proof.</strong> First, the directions are linearly independent. If $\sum_k c_k\mathbf S_k=\mathbf0$, multiply by $\mathbf S_\ell^{\mathsf T}[A]$. Conjugacy leaves</p>
+$$
 c_\ell\mathbf S_\ell^{\mathsf T}[A]\mathbf S_\ell=0.
-$$<p>Positive definiteness implies $c_\ell=0$ for every $\ell$, so the $n$ directions form a basis.</p><p>An exact search along $\mathbf S_k$ makes $\mathbf S_k^{\mathsf T}\nabla f=0$. A later displacement $\lambda\mathbf S_\ell$ changes the gradient by $\lambda [A]\mathbf S_\ell$, leaving the earlier condition unchanged because</p>$$
+$$<p>Positive definiteness implies $c_\ell=0$ for every $\ell$, so the $n$ directions form a basis.</p>
+<p>An exact search along $\mathbf S_k$ makes $\mathbf S_k^{\mathsf T}\nabla f=0$. A later displacement $\lambda\mathbf S_\ell$ changes the gradient by $\lambda [A]\mathbf S_\ell$, leaving the earlier condition unchanged because</p>
+$$
 \mathbf S_k^{\mathsf T}(\nabla f+\lambda [A]\mathbf S_\ell)
 =\mathbf S_k^{\mathsf T}\nabla f.
-$$<p>After all directions have been searched, the gradient is orthogonal to a basis and hence is zero. The positive-definite quadratic has exactly one stationary point, its global minimum. $\square$</p><p>This is a finite-termination property for quadratics. It is not the same assertion as quadratic <em>local convergence</em> of Newton’s method, and it does not imply finite termination on a general nonlinear objective.</p><h2 id=the-fletcherreeves-direction tabindex=-1>The Fletcher–Reeves direction <a class=heading-link href=#the-fletcherreeves-direction aria-label="The Fletcher–Reeves direction">#</a></h2><p>Start with $\mathbf S_1=-\nabla f_1$. Rather than discarding the preceding direction, define</p>$$
+$$<p>After all directions have been searched, the gradient is orthogonal to a basis and hence is zero. The positive-definite quadratic has exactly one stationary point, its global minimum. $\square$</p>
+<p>This is a finite-termination property for quadratics. It is not the same assertion as quadratic <em>local convergence</em> of Newton’s method, and it does not imply finite termination on a general nonlinear objective.</p>
+<h2 id="the-fletcherreeves-direction" tabindex="-1">The Fletcher–Reeves direction
+  <a class="heading-link" href="#the-fletcherreeves-direction" aria-label="Link to section The Fletcher–Reeves direction">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Start with $\mathbf S_1=-\nabla f_1$. Rather than discarding the preceding direction, define</p>
+$$
 \mathbf S_{i+1}=-\nabla f_{i+1}+\beta_{i+1}\mathbf S_i.
-$$<p>On a quadratic, impose conjugacy with the previous direction:</p>$$
+$$<p>On a quadratic, impose conjugacy with the previous direction:</p>
+$$
 0=\mathbf S_{i+1}^{\mathsf T}[A]\mathbf S_i,
 \qquad
 \beta_{i+1}=
 \frac{\nabla f_{i+1}^{\mathsf T}[A]\mathbf S_i}
 {\mathbf S_i^{\mathsf T}[A]\mathbf S_i}.
-$$<p>The quadratic gradient update is</p>$$
+$$<p>The quadratic gradient update is</p>
+$$
 \nabla f_{i+1}-\nabla f_i=\lambda_i^\ast [A]\mathbf S_i.
-$$<p>Substitute the direction formula into the conjugacy condition before solving for the coefficient:</p>$$
+$$<p>Substitute the direction formula into the conjugacy condition before solving for the coefficient:</p>
+$$
 (-\nabla f_{i+1}+\beta_{i+1}\mathbf S_i)^{\mathsf T}[A]\mathbf S_i=0.
-$$<p>The two terms are $-\nabla f_{i+1}^{\mathsf T}[A]S_i$ and $\beta_{i+1}S_i^{\mathsf T}[A]S_i$. The second denominator is positive because $[A]$ is positive definite and $S_i$ is nonzero. Thus there is a unique coefficient that makes the proposed new direction conjugate to the previous one.</p><p>For exact conjugate-gradient iteration, consecutive gradients are orthogonal. Using that identity in the numerator gives $\|\nabla f_{i+1}\|^2/\lambda_i^\ast$. Also, exact line search and the direction recurrence give</p>$$
+$$<p>The two terms are $-\nabla f_{i+1}^{\mathsf T}[A]S_i$ and $\beta_{i+1}S_i^{\mathsf T}[A]S_i$. The second denominator is positive because $[A]$ is positive definite and $S_i$ is nonzero. Thus there is a unique coefficient that makes the proposed new direction conjugate to the previous one.</p>
+<p>For exact conjugate-gradient iteration, consecutive gradients are orthogonal. Using that identity in the numerator gives $\|\nabla f_{i+1}\|^2/\lambda_i^\ast$. Also, exact line search and the direction recurrence give</p>
+$$
 \nabla f_i^{\mathsf T}\mathbf S_i
 =-\|\nabla f_i\|^2,
 \qquad
 \mathbf S_i^{\mathsf T}[A]\mathbf S_i
 =\frac{\|\nabla f_i\|^2}{\lambda_i^\ast}.
-$$<p>The first identity follows by taking the dot product of $\nabla f_i$ with $S_i=-\nabla f_i+\beta_iS_{i-1}$. The previous exact line search makes $\nabla f_i^{\mathsf T}S_{i-1}=0$, so the term containing the old direction disappears. For $i=1$, the identity follows directly from $S_1=-\nabla f_1$. Combining it with the exact line-step formula gives the second identity. The common factor $1/\lambda_i^\ast$ then cancels between the numerator and denominator of the coefficient.</p><p>Therefore,</p><aside class=theorem-box aria-label="Fletcher–Reeves update"><strong class=theorem-title>Fletcher–Reeves update:</strong><p>After the line search,</p>$$
+$$<p>The first identity follows by taking the dot product of $\nabla f_i$ with $S_i=-\nabla f_i+\beta_iS_{i-1}$. The previous exact line search makes $\nabla f_i^{\mathsf T}S_{i-1}=0$, so the term containing the old direction disappears. For $i=1$, the identity follows directly from $S_1=-\nabla f_1$. Combining it with the exact line-step formula gives the second identity. The common factor $1/\lambda_i^\ast$ then cancels between the numerator and denominator of the coefficient.</p>
+<p>Therefore,</p>
+<aside class="theorem-box" aria-label="Fletcher–Reeves update">
+  <strong class="theorem-title">Fletcher–Reeves update:</strong>
+  <p>After the line search,</p>
+$$
 \boxed{\beta_{i+1}=\frac{\|\nabla f_{i+1}\|^2}{\|\nabla f_i\|^2},
 \qquad
 \mathbf S_{i+1}=-\nabla f_{i+1}+\beta_{i+1}\mathbf S_i.}
-$$<p>Stop if the gradient is zero; the coefficient is not to be evaluated with a zero denominator.</p></aside><h3 id=why-the-earlier-directions-remain-conjugate tabindex=-1>Why the earlier directions remain conjugate <a class=heading-link href=#why-the-earlier-directions-remain-conjugate aria-label="Why the earlier directions remain conjugate">#</a></h3><p>The orthogonality used above can be justified inductively. Suppose the directions through $\mathbf S_i$ are mutually conjugate. Exact minimization along them leaves $\nabla f_{i+1}$ orthogonal to their span, by the proof of finite termination. Every earlier gradient belongs to that span ($\nabla f_1=-\mathbf S_1$), since for subsequent indices the direction recurrence can be rearranged as $\nabla f_k=-\mathbf S_k+\beta_k\mathbf S_{k-1}$. Thus the new gradient is orthogonal to every earlier gradient.</p><p>For $k\lt i$, use the gradient update to write</p>$$
+$$<p>Stop if the gradient is zero; the coefficient is not to be evaluated with a zero denominator.</p>
+
+</aside>
+
+<h3 id="why-the-earlier-directions-remain-conjugate" tabindex="-1">Why the earlier directions remain conjugate
+  <a class="heading-link" href="#why-the-earlier-directions-remain-conjugate" aria-label="Link to section Why the earlier directions remain conjugate">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>The orthogonality used above can be justified inductively. Suppose the directions through $\mathbf S_i$ are mutually conjugate. Exact minimization along them leaves $\nabla f_{i+1}$ orthogonal to their span, by the proof of finite termination. Every earlier gradient belongs to that span ($\nabla f_1=-\mathbf S_1$), since for subsequent indices the direction recurrence can be rearranged as $\nabla f_k=-\mathbf S_k+\beta_k\mathbf S_{k-1}$. Thus the new gradient is orthogonal to every earlier gradient.</p>
+<p>For $k\lt i$, use the gradient update to write</p>
+$$
 \nabla f_{i+1}^{\mathsf T}[A]\mathbf S_k
 =\frac{\nabla f_{i+1}^{\mathsf T}(\nabla f_{k+1}-\nabla f_k)}{\lambda_k^\ast}=0.
-$$<p>Consequently, $-\nabla f_{i+1}+\beta_{i+1}\mathbf S_i$ is conjugate to every earlier direction; the chosen coefficient makes it conjugate to $\mathbf S_i$ as well. The first exact search supplies the base case. Induction establishes mutual conjugacy, and the preceding theorem gives termination in at most $n$ steps unless the minimum is reached sooner.</p><p>The stationarity condition is also the linear system $[A]\mathbf X=-\mathbf B$. This is why conjugate gradients is both a quadratic minimization method and a method for solving symmetric positive-definite linear systems.</p><h3 id=the-complete-iteration tabindex=-1>The complete iteration <a class=heading-link href=#the-complete-iteration aria-label="The complete iteration">#</a></h3><p>With exact line minimization, the Fletcher–Reeves procedure is:</p><ol><li>Choose $\mathbf X_1$, evaluate $\nabla f_1$, and stop if it is zero or sufficiently small.</li><li>Set $\mathbf S_1=-\nabla f_1$.</li><li>Find the minimizing step along $\mathbf S_i$ and form $\mathbf X_{i+1}=\mathbf X_i+\lambda_i^\ast\mathbf S_i$.</li><li>Evaluate $\nabla f_{i+1}$ and apply the stopping test <strong>before</strong> forming the next coefficient.</li><li>Compute $\beta_{i+1}=\|\nabla f_{i+1}\|^2/\|\nabla f_i\|^2$ and set $\mathbf S_{i+1}=-\nabla f_{i+1}+\beta_{i+1}\mathbf S_i$.</li><li>Increase $i$ and continue, with a restart when required by the implementation.</li></ol><p>Only the previous direction and gradient are needed to form the next direction; the algorithm does not store a full set of conjugate vectors. Each iteration requires a gradient at the accepted new point and one line search; an inexact line search may evaluate additional trial gradients. For a quadratic, products with $[A]$ suffice; an explicit inverse of $[A]$ is unnecessary.</p><p>Powell’s conjugate-direction procedure organizes several line searches into a cycle before updating its directions. Fletcher–Reeves uses the newly calculated gradient to update a direction after each line search. Its short recurrence is the practical advantage, not a claim that it must outperform every other method on every objective.</p><h2 id=a-two-variable-example tabindex=-1>A two-variable example <a class=heading-link href=#a-two-variable-example aria-label="A two-variable example">#</a></h2><p>Consider the quadratic function</p>$$
+$$<p>Consequently, $-\nabla f_{i+1}+\beta_{i+1}\mathbf S_i$ is conjugate to every earlier direction; the chosen coefficient makes it conjugate to $\mathbf S_i$ as well. The first exact search supplies the base case. Induction establishes mutual conjugacy, and the preceding theorem gives termination in at most $n$ steps unless the minimum is reached sooner.</p>
+<p>The stationarity condition is also the linear system $[A]\mathbf X=-\mathbf B$. This is why conjugate gradients is both a quadratic minimization method and a method for solving symmetric positive-definite linear systems.</p>
+<h3 id="the-complete-iteration" tabindex="-1">The complete iteration
+  <a class="heading-link" href="#the-complete-iteration" aria-label="Link to section The complete iteration">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>With exact line minimization, the Fletcher–Reeves procedure is:</p>
+<ol>
+<li>Choose $\mathbf X_1$, evaluate $\nabla f_1$, and stop if it is zero or sufficiently small.</li>
+<li>Set $\mathbf S_1=-\nabla f_1$.</li>
+<li>Find the minimizing step along $\mathbf S_i$ and form $\mathbf X_{i+1}=\mathbf X_i+\lambda_i^\ast\mathbf S_i$.</li>
+<li>Evaluate $\nabla f_{i+1}$ and apply the stopping test <strong>before</strong> forming the next coefficient.</li>
+<li>Compute $\beta_{i+1}=\|\nabla f_{i+1}\|^2/\|\nabla f_i\|^2$ and set $\mathbf S_{i+1}=-\nabla f_{i+1}+\beta_{i+1}\mathbf S_i$.</li>
+<li>Increase $i$ and continue, with a restart when required by the implementation.</li>
+</ol>
+<p>Only the previous direction and gradient are needed to form the next direction; the algorithm does not store a full set of conjugate vectors. Each iteration requires a gradient at the accepted new point and one line search; an inexact line search may evaluate additional trial gradients. For a quadratic, products with $[A]$ suffice; an explicit inverse of $[A]$ is unnecessary.</p>
+<p>Powell’s conjugate-direction procedure organizes several line searches into a cycle before updating its directions. Fletcher–Reeves uses the newly calculated gradient to update a direction after each line search. Its short recurrence is the practical advantage, not a claim that it must outperform every other method on every objective.</p>
+<h2 id="a-two-variable-example" tabindex="-1">A two-variable example
+  <a class="heading-link" href="#a-two-variable-example" aria-label="Link to section A two-variable example">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Consider the quadratic function</p>
+$$
 f(x_1,x_2)=x_1-x_2+2x_1^2+2x_1x_2+x_2^2.
-$$<p>Here</p>$$
+$$<p>Here</p>
+$$
 [A]=\begin{pmatrix}4&2\\2&2\end{pmatrix},
 \qquad\mathbf B=\begin{pmatrix}1\\-1\end{pmatrix},
 \qquad\mathbf X_\star=\begin{pmatrix}-1\\1.5\end{pmatrix}.
-$$<p>The gradient is</p>$$
+$$<p>The gradient is</p>
+$$
 \nabla f(x_1,x_2)
 =\begin{pmatrix}1+4x_1+2x_2\\-1+2x_1+2x_2\end{pmatrix}.
-$$<p>At the origin, $f(0,0)=0$ and $\nabla f_1=(1,-1)^{\mathsf T}$. Both methods begin with $\mathbf S_1=(-1,1)^{\mathsf T}$.</p><h3 id=steepest-descent-first-search tabindex=-1>Steepest descent: first search <a class=heading-link href=#steepest-descent-first-search aria-label="Steepest descent: first search">#</a></h3><p>Along the first line, $(x_1,x_2)=(-\lambda,\lambda)$, so</p>$$
+$$<p>At the origin, $f(0,0)=0$ and $\nabla f_1=(1,-1)^{\mathsf T}$. Both methods begin with $\mathbf S_1=(-1,1)^{\mathsf T}$.</p>
+<h3 id="steepest-descent-first-search" tabindex="-1">Steepest descent: first search
+  <a class="heading-link" href="#steepest-descent-first-search" aria-label="Link to section Steepest descent: first search">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>Along the first line, $(x_1,x_2)=(-\lambda,\lambda)$, so</p>
+$$
 \phi_1(\lambda)=f(-\lambda,\lambda)=\lambda^2-2\lambda.
-$$<p>Its derivative is $2\lambda-2$, giving $\lambda_1^\ast=1$. The first point is</p>$$
+$$<p>Its derivative is $2\lambda-2$, giving $\lambda_1^\ast=1$. The first point is</p>
+$$
 \mathbf X_2=\begin{pmatrix}-1\\1\end{pmatrix},
 \qquad f(\mathbf X_2)=-1,
 \qquad\nabla f_2=\begin{pmatrix}-1\\-1\end{pmatrix}.
-$$<p>The gradient is not zero, so another search is needed.</p><h3 id=steepest-descent-second-search tabindex=-1>Steepest descent: second search <a class=heading-link href=#steepest-descent-second-search aria-label="Steepest descent: second search">#</a></h3><p>The direction is now $\mathbf S_2=(1,1)^{\mathsf T}$. Substitute $(x_1,x_2)=(-1+\lambda,1+\lambda)$:</p>$$
+$$<p>The gradient is not zero, so another search is needed.</p>
+<h3 id="steepest-descent-second-search" tabindex="-1">Steepest descent: second search
+  <a class="heading-link" href="#steepest-descent-second-search" aria-label="Link to section Steepest descent: second search">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>The direction is now $\mathbf S_2=(1,1)^{\mathsf T}$. Substitute $(x_1,x_2)=(-1+\lambda,1+\lambda)$:</p>
+$$
 \phi_2(\lambda)=5\lambda^2-2\lambda-1.
-$$<p>Thus $10\lambda-2=0$ gives $\lambda_2^\ast=1/5$, and</p>$$
+$$<p>Thus $10\lambda-2=0$ gives $\lambda_2^\ast=1/5$, and</p>
+$$
 \mathbf X_3=\begin{pmatrix}-0.8\\1.2\end{pmatrix},
 \qquad f(\mathbf X_3)=-1.2,
 \qquad\nabla f_3=\begin{pmatrix}0.2\\-0.2\end{pmatrix}.
-$$<p>The direction has turned through a right angle, but the minimum has not been reached.</p><h3 id=steepest-descent-third-search tabindex=-1>Steepest descent: third search <a class=heading-link href=#steepest-descent-third-search aria-label="Steepest descent: third search">#</a></h3><p>Using $\mathbf S_3=(-0.2,0.2)^{\mathsf T}$,</p>$$
+$$<p>The direction has turned through a right angle, but the minimum has not been reached.</p>
+<h3 id="steepest-descent-third-search" tabindex="-1">Steepest descent: third search
+  <a class="heading-link" href="#steepest-descent-third-search" aria-label="Link to section Steepest descent: third search">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>Using $\mathbf S_3=(-0.2,0.2)^{\mathsf T}$,</p>
+$$
 \phi_3(\lambda)=0.04\lambda^2-0.08\lambda-1.2.
-$$<p>Its minimum occurs at $\lambda_3^\ast=1$. Hence</p>$$
+$$<p>Its minimum occurs at $\lambda_3^\ast=1$. Hence</p>
+$$
 \mathbf X_4=\begin{pmatrix}-1\\1.4\end{pmatrix},
 \qquad f(\mathbf X_4)=-1.24,
 \qquad\nabla f_4=\begin{pmatrix}-0.2\\-0.2\end{pmatrix}.
-$$<p>The minimum value is $f(-1,1.5)=-1.25$. The successive objective errors are $1.25$, $0.25$, $0.05$, and $0.01$: for this particular starting point, each exact steepest-descent step reduces the error by a factor of $0.2$. It still does not terminate after the two steps suggested by the dimension alone; that finite-step result requires conjugate directions.</p><h3 id=conjugate-gradients-second-search tabindex=-1>Conjugate gradients: second search <a class=heading-link href=#conjugate-gradients-second-search aria-label="Conjugate gradients: second search">#</a></h3><p>The first search is the same as before, ending at $\mathbf X_2=(-1,1)^{\mathsf T}$. But the next direction is different. Since $\|\nabla f_1\|^2=\|\nabla f_2\|^2=2$,</p>$$
+$$<p>The minimum value is $f(-1,1.5)=-1.25$. The successive objective errors are $1.25$, $0.25$, $0.05$, and $0.01$: for this particular starting point, each exact steepest-descent step reduces the error by a factor of $0.2$. It still does not terminate after the two steps suggested by the dimension alone; that finite-step result requires conjugate directions.</p>
+<h3 id="conjugate-gradients-second-search" tabindex="-1">Conjugate gradients: second search
+  <a class="heading-link" href="#conjugate-gradients-second-search" aria-label="Link to section Conjugate gradients: second search">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>The first search is the same as before, ending at $\mathbf X_2=(-1,1)^{\mathsf T}$. But the next direction is different. Since $\|\nabla f_1\|^2=\|\nabla f_2\|^2=2$,</p>
+$$
 \beta_2=1,
 \qquad
 \mathbf S_2
 =\begin{pmatrix}1\\1\end{pmatrix}
 +\begin{pmatrix}-1\\1\end{pmatrix}
 =\begin{pmatrix}0\\2\end{pmatrix}.
-$$<p>We can verify the conjugacy directly:</p>$$
+$$<p>We can verify the conjugacy directly:</p>
+$$
 [A]\mathbf S_2=\begin{pmatrix}4\\4\end{pmatrix},
 \qquad
 \mathbf S_1^{\mathsf T}[A]\mathbf S_2
 =(-1)(4)+(1)(4)=0.
-$$<p>The ordinary dot product is $\mathbf S_1\bullet\mathbf S_2=2$, so conjugacy here is clearly different from perpendicularity.</p><p>The second search line is $(x_1,x_2)=(-1,1+2\lambda)$. Along it,</p>$$
+$$<p>The ordinary dot product is $\mathbf S_1\bullet\mathbf S_2=2$, so conjugacy here is clearly different from perpendicularity.</p>
+<p>The second search line is $(x_1,x_2)=(-1,1+2\lambda)$. Along it,</p>
+$$
 \phi_2(\lambda)=4\lambda^2-2\lambda-1.
-$$<p>Solving $8\lambda-2=0$ gives $\lambda_2^\ast=1/4$. Therefore</p>$$
+$$<p>Solving $8\lambda-2=0$ gives $\lambda_2^\ast=1/4$. Therefore</p>
+$$
 \mathbf X_3=\begin{pmatrix}-1\\1.5\end{pmatrix},
 \qquad f(\mathbf X_3)=-1.25,
 \qquad\nabla f_3=\begin{pmatrix}0\\0\end{pmatrix}.
-$$<p>The gradient test stops the calculation. There is no need for a third search: formally the next Fletcher–Reeves coefficient would be zero, but the new direction would also be zero and no further improvement is possible.</p><figure class="tufte-wide article-figure" style=--figure-size:60em><div class=figure-viewer><div class=figure-media data-figure-scroll><a href=/images/optimization/descent-conjugate-paths.svg><img src=/images/optimization/descent-conjugate-paths.svg alt="Steepest-descent zigzag and two-step conjugate-gradient trajectory on identical quadratic contours" width=1080 height=665 loading=lazy decoding=async></a></div><a class=figure-expand href=/images/optimization/descent-conjugate-paths.svg aria-label="Open full-size figure" title="Open full-size figure"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div><figcaption><strong>Exact line searches on the same quadratic.</strong> Both panels start at the origin and use identical contours and coordinate scales. The left panel shows the first eight steepest-descent steps; the right reaches the minimum in two conjugate-gradient steps. The initial point is labelled $X_1$ in both panels.</figcaption></figure><p>The advantage here is not that conjugate gradients finds a steeper direction. It retains curvature information through conjugacy, so the second search preserves what the first search accomplished.</p><h2 id=nonlinear-objectives-and-line-searches tabindex=-1>Nonlinear objectives and line searches <a class=heading-link href=#nonlinear-objectives-and-line-searches aria-label="Nonlinear objectives and line searches">#</a></h2><p>For a general smooth objective, Fletcher–Reeves uses the same coefficient, but there is no single fixed matrix $[A]$. The directions are not generally exactly conjugate, and the finite-termination theorem no longer applies.</p><p>An inexact line search should control both objective decrease and the slope along the search direction. The <strong>strong Wolfe conditions</strong> are</p>$$
+$$<p>The gradient test stops the calculation. There is no need for a third search: formally the next Fletcher–Reeves coefficient would be zero, but the new direction would also be zero and no further improvement is possible.</p>
+<figure class="tufte-wide article-figure" style="--figure-size: 60em">
+  <div class="figure-viewer"><div class="figure-media" data-figure-scroll><a href="/images/optimization/descent-conjugate-paths.svg"><img src="/images/optimization/descent-conjugate-paths.svg" alt="Steepest-descent zigzag and two-step conjugate-gradient trajectory on identical quadratic contours" width="1080" height="665" loading="lazy" decoding="async" /></a></div>
+    <a class="figure-expand" href="/images/optimization/descent-conjugate-paths.svg" aria-label="Open full-size figure" title="Open full-size figure">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a></div>
+  <figcaption><strong>Exact line searches on the same quadratic.</strong> Both panels start at the origin and use identical contours and coordinate scales. The left panel shows the first eight steepest-descent steps; the right reaches the minimum in two conjugate-gradient steps. The initial point is labelled $X_1$ in both panels.</figcaption>
+</figure>
+
+<p>The advantage here is not that conjugate gradients finds a steeper direction. It retains curvature information through conjugacy, so the second search preserves what the first search accomplished.</p>
+<h2 id="nonlinear-objectives-and-line-searches" tabindex="-1">Nonlinear objectives and line searches
+  <a class="heading-link" href="#nonlinear-objectives-and-line-searches" aria-label="Link to section Nonlinear objectives and line searches">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>For a general smooth objective, Fletcher–Reeves uses the same coefficient, but there is no single fixed matrix $[A]$. The directions are not generally exactly conjugate, and the finite-termination theorem no longer applies.</p>
+<p>An inexact line search should control both objective decrease and the slope along the search direction. The <strong>strong Wolfe conditions</strong> are</p>
+$$
 \phi(\lambda)\leq\phi(0)+c_1\lambda\phi'(0),
 \qquad
 |\phi'(\lambda)|\leq c_2|\phi'(0)|,
-$$<p>with $0\lt c_1\lt c_2\lt1$. For the Fletcher–Reeves implementation below we use $c_2=0.4\lt1/2$, the stricter range associated with its descent-direction guarantee under the usual exact-arithmetic assumptions. Armijo decrease alone does not provide the curvature control needed for that argument.</p><p>Round-off and inaccurate searches can degrade the accumulated direction. Restarting periodically with $\mathbf S=-\nabla f$ limits that accumulation. The nonlinear example below restarts every $n+1$ steps.</p><p>The exact-arithmetic proof cannot simply be applied to computed directions. An error in a gradient or line minimizer enters the next coefficient and is carried into the new direction through $\beta_{i+1}\mathbf S_i$. Over many steps, the stored direction may lose its conjugacy with earlier ones. This is particularly noticeable for ill-conditioned problems. More than $n$ computed steps on an $n$-variable quadratic therefore do not contradict the exact-arithmetic theorem.</p><p>A restart explicitly discards that accumulated direction:</p>$$
+$$<p>with $0\lt c_1\lt c_2\lt1$. For the Fletcher–Reeves implementation below we use $c_2=0.4\lt1/2$, the stricter range associated with its descent-direction guarantee under the usual exact-arithmetic assumptions. Armijo decrease alone does not provide the curvature control needed for that argument.</p>
+<p>Round-off and inaccurate searches can degrade the accumulated direction. Restarting periodically with $\mathbf S=-\nabla f$ limits that accumulation. The nonlinear example below restarts every $n+1$ steps.</p>
+<p>The exact-arithmetic proof cannot simply be applied to computed directions. An error in a gradient or line minimizer enters the next coefficient and is carried into the new direction through $\beta_{i+1}\mathbf S_i$. Over many steps, the stored direction may lose its conjugacy with earlier ones. This is particularly noticeable for ill-conditioned problems. More than $n$ computed steps on an $n$-variable quadratic therefore do not contradict the exact-arithmetic theorem.</p>
+<p>A restart explicitly discards that accumulated direction:</p>
+$$
 \mathbf S_{i+1}=-\nabla f_{i+1},
-$$<p>rather than using the recurrence for that step. It may sacrifice useful information as well as remove errors, so a restart period is an algorithmic choice, not a theorem that every $n+1$ steps is universally best.</p><p>We stop on a small gradient norm. Small changes in position or objective may be useful secondary tests, but can also indicate stagnation. For a nonconvex objective, a small gradient indicates approximate stationarity, not a proof of a global minimum.</p><h2 id=julia-code tabindex=-1>Julia code <a class=heading-link href=#julia-code aria-label="Julia code">#</a></h2><p>In the Julia source, <code>X</code>, <code>S</code>, <code>g</code>, and <code>lambda</code> represent the current point, search direction, gradient, and step length. The routines assume valid inputs: a positive-definite matrix for the quadratic example, or a smooth objective with accurate gradients and successful line searches for the nonlinear example. They return only the final point.</p><p>The quadratic routine uses the exact line minimizer. The nonlinear routine uses the same Fletcher–Reeves update with a strong Wolfe search and a periodic restart. The line-search code first brackets an acceptable step, then bisects that bracket. These comparisons select the step; they are part of the algorithm rather than input validation. Only Julia’s standard <code>LinearAlgebra</code> library is needed.</p><p><a href=/code/optimization/gradient_methods.jl>Download the Julia source</a>.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=k>using</span> <span class=n>LinearAlgebra</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=c># Assume A is symmetric positive definite.</span>
-</span></span><span class=line><span class=cl><span class=k>function</span> <span class=n>quadratic_search</span><span class=p>(</span><span class=n>A</span><span class=p>,</span> <span class=n>B</span><span class=p>,</span> <span class=n>X</span><span class=p>;</span> <span class=n>method</span><span class=o>=</span><span class=ss>:cg</span><span class=p>,</span> <span class=n>tol</span><span class=o>=</span><span class=mf>1e-10</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>g</span> <span class=o>=</span> <span class=n>A</span><span class=o>*</span><span class=n>X</span> <span class=o>+</span> <span class=n>B</span>
-</span></span><span class=line><span class=cl>    <span class=n>S</span> <span class=o>=</span> <span class=o>-</span><span class=n>g</span>
-</span></span><span class=line><span class=cl>    <span class=k>while</span> <span class=n>norm</span><span class=p>(</span><span class=n>g</span><span class=p>)</span> <span class=o>&gt;</span> <span class=n>tol</span>
-</span></span><span class=line><span class=cl>        <span class=n>lambda</span> <span class=o>=</span> <span class=o>-</span><span class=n>dot</span><span class=p>(</span><span class=n>g</span><span class=p>,</span> <span class=n>S</span><span class=p>)</span> <span class=o>/</span> <span class=n>dot</span><span class=p>(</span><span class=n>S</span><span class=p>,</span> <span class=n>A</span><span class=o>*</span><span class=n>S</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>        <span class=n>X</span> <span class=o>=</span> <span class=n>X</span> <span class=o>+</span> <span class=n>lambda</span><span class=o>*</span><span class=n>S</span>
-</span></span><span class=line><span class=cl>        <span class=n>gnew</span> <span class=o>=</span> <span class=n>A</span><span class=o>*</span><span class=n>X</span> <span class=o>+</span> <span class=n>B</span>
-</span></span><span class=line><span class=cl>        <span class=n>beta</span> <span class=o>=</span> <span class=n>method</span> <span class=o>==</span> <span class=ss>:cg</span> <span class=o>?</span> <span class=n>dot</span><span class=p>(</span><span class=n>gnew</span><span class=p>,</span> <span class=n>gnew</span><span class=p>)</span> <span class=o>/</span> <span class=n>dot</span><span class=p>(</span><span class=n>g</span><span class=p>,</span> <span class=n>g</span><span class=p>)</span> <span class=o>:</span> <span class=mf>0.0</span>
-</span></span><span class=line><span class=cl>        <span class=n>S</span> <span class=o>=</span> <span class=o>-</span><span class=n>gnew</span> <span class=o>+</span> <span class=n>beta</span><span class=o>*</span><span class=n>S</span>
-</span></span><span class=line><span class=cl>        <span class=n>g</span> <span class=o>=</span> <span class=n>gnew</span>
-</span></span><span class=line><span class=cl>    <span class=k>end</span>
-</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>X</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=c># Strong Wolfe line search; assume a suitable step exists.</span>
-</span></span><span class=line><span class=cl><span class=k>function</span> <span class=n>strong_wolfe</span><span class=p>(</span><span class=n>f</span><span class=p>,</span> <span class=n>grad</span><span class=p>,</span> <span class=n>X</span><span class=p>,</span> <span class=n>S</span><span class=p>;</span> <span class=n>c1</span><span class=o>=</span><span class=mf>1e-4</span><span class=p>,</span> <span class=n>c2</span><span class=o>=</span><span class=mf>0.4</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>phi</span><span class=p>(</span><span class=n>t</span><span class=p>)</span> <span class=o>=</span> <span class=n>f</span><span class=p>(</span><span class=n>X</span> <span class=o>+</span> <span class=n>t</span><span class=o>*</span><span class=n>S</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>slope</span><span class=p>(</span><span class=n>t</span><span class=p>)</span> <span class=o>=</span> <span class=n>dot</span><span class=p>(</span><span class=n>grad</span><span class=p>(</span><span class=n>X</span> <span class=o>+</span> <span class=n>t</span><span class=o>*</span><span class=n>S</span><span class=p>),</span> <span class=n>S</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>f0</span><span class=p>,</span> <span class=n>d0</span> <span class=o>=</span> <span class=n>phi</span><span class=p>(</span><span class=mi>0</span><span class=p>),</span> <span class=n>slope</span><span class=p>(</span><span class=mi>0</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=k>function</span> <span class=n>zoom</span><span class=p>(</span><span class=n>lo</span><span class=p>,</span> <span class=n>hi</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>        <span class=k>while</span> <span class=nb>true</span>
-</span></span><span class=line><span class=cl>            <span class=n>t</span> <span class=o>=</span> <span class=p>(</span><span class=n>lo</span><span class=o>+</span><span class=n>hi</span><span class=p>)</span><span class=o>/</span><span class=mi>2</span>
-</span></span><span class=line><span class=cl>            <span class=k>if</span> <span class=n>phi</span><span class=p>(</span><span class=n>t</span><span class=p>)</span> <span class=o>&gt;</span> <span class=n>f0</span><span class=o>+</span><span class=n>c1</span><span class=o>*</span><span class=n>t</span><span class=o>*</span><span class=n>d0</span> <span class=o>||</span> <span class=n>phi</span><span class=p>(</span><span class=n>t</span><span class=p>)</span> <span class=o>&gt;=</span> <span class=n>phi</span><span class=p>(</span><span class=n>lo</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>                <span class=n>hi</span> <span class=o>=</span> <span class=n>t</span>
-</span></span><span class=line><span class=cl>            <span class=k>else</span>
-</span></span><span class=line><span class=cl>                <span class=n>abs</span><span class=p>(</span><span class=n>slope</span><span class=p>(</span><span class=n>t</span><span class=p>))</span> <span class=o>&lt;=</span> <span class=o>-</span><span class=n>c2</span><span class=o>*</span><span class=n>d0</span> <span class=o>&amp;&amp;</span> <span class=k>return</span> <span class=n>t</span>
-</span></span><span class=line><span class=cl>                <span class=n>slope</span><span class=p>(</span><span class=n>t</span><span class=p>)</span><span class=o>*</span><span class=p>(</span><span class=n>hi</span><span class=o>-</span><span class=n>lo</span><span class=p>)</span> <span class=o>&gt;=</span> <span class=mi>0</span> <span class=o>&amp;&amp;</span> <span class=p>(</span><span class=n>hi</span> <span class=o>=</span> <span class=n>lo</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>                <span class=n>lo</span> <span class=o>=</span> <span class=n>t</span>
-</span></span><span class=line><span class=cl>            <span class=k>end</span>
-</span></span><span class=line><span class=cl>        <span class=k>end</span>
-</span></span><span class=line><span class=cl>    <span class=k>end</span>
-</span></span><span class=line><span class=cl>    <span class=n>previous</span><span class=p>,</span> <span class=n>t</span> <span class=o>=</span> <span class=mf>0.0</span><span class=p>,</span> <span class=mf>1.0</span>
-</span></span><span class=line><span class=cl>    <span class=k>while</span> <span class=nb>true</span>
-</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=n>phi</span><span class=p>(</span><span class=n>t</span><span class=p>)</span> <span class=o>&gt;</span> <span class=n>f0</span><span class=o>+</span><span class=n>c1</span><span class=o>*</span><span class=n>t</span><span class=o>*</span><span class=n>d0</span> <span class=o>||</span> <span class=p>(</span><span class=n>previous</span> <span class=o>&gt;</span> <span class=mi>0</span> <span class=o>&amp;&amp;</span> <span class=n>phi</span><span class=p>(</span><span class=n>t</span><span class=p>)</span> <span class=o>&gt;=</span> <span class=n>phi</span><span class=p>(</span><span class=n>previous</span><span class=p>))</span>
-</span></span><span class=line><span class=cl>            <span class=k>return</span> <span class=n>zoom</span><span class=p>(</span><span class=n>previous</span><span class=p>,</span> <span class=n>t</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>        <span class=k>end</span>
-</span></span><span class=line><span class=cl>        <span class=n>abs</span><span class=p>(</span><span class=n>slope</span><span class=p>(</span><span class=n>t</span><span class=p>))</span> <span class=o>&lt;=</span> <span class=o>-</span><span class=n>c2</span><span class=o>*</span><span class=n>d0</span> <span class=o>&amp;&amp;</span> <span class=k>return</span> <span class=n>t</span>
-</span></span><span class=line><span class=cl>        <span class=n>slope</span><span class=p>(</span><span class=n>t</span><span class=p>)</span> <span class=o>&gt;=</span> <span class=mi>0</span> <span class=o>&amp;&amp;</span> <span class=k>return</span> <span class=n>zoom</span><span class=p>(</span><span class=n>t</span><span class=p>,</span> <span class=n>previous</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>        <span class=n>previous</span><span class=p>,</span> <span class=n>t</span> <span class=o>=</span> <span class=n>t</span><span class=p>,</span> <span class=mi>2</span><span class=n>t</span>
-</span></span><span class=line><span class=cl>    <span class=k>end</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=c># Assume smooth f, an accurate gradient, and successful line searches.</span>
-</span></span><span class=line><span class=cl><span class=k>function</span> <span class=n>gradient_search</span><span class=p>(</span><span class=n>f</span><span class=p>,</span> <span class=n>grad</span><span class=p>,</span> <span class=n>X</span><span class=p>;</span> <span class=n>method</span><span class=o>=</span><span class=ss>:fr</span><span class=p>,</span> <span class=n>tol</span><span class=o>=</span><span class=mf>1e-5</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>g</span> <span class=o>=</span> <span class=n>grad</span><span class=p>(</span><span class=n>X</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>    <span class=n>S</span> <span class=o>=</span> <span class=o>-</span><span class=n>g</span>
-</span></span><span class=line><span class=cl>    <span class=n>i</span> <span class=o>=</span> <span class=mi>1</span>
-</span></span><span class=line><span class=cl>    <span class=k>while</span> <span class=n>norm</span><span class=p>(</span><span class=n>g</span><span class=p>)</span> <span class=o>&gt;</span> <span class=n>tol</span>
-</span></span><span class=line><span class=cl>        <span class=n>lambda</span> <span class=o>=</span> <span class=n>strong_wolfe</span><span class=p>(</span><span class=n>f</span><span class=p>,</span> <span class=n>grad</span><span class=p>,</span> <span class=n>X</span><span class=p>,</span> <span class=n>S</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>        <span class=n>X</span> <span class=o>=</span> <span class=n>X</span> <span class=o>+</span> <span class=n>lambda</span><span class=o>*</span><span class=n>S</span>
-</span></span><span class=line><span class=cl>        <span class=n>gnew</span> <span class=o>=</span> <span class=n>grad</span><span class=p>(</span><span class=n>X</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>        <span class=n>beta</span> <span class=o>=</span> <span class=n>method</span> <span class=o>==</span> <span class=ss>:fr</span> <span class=o>?</span> <span class=n>dot</span><span class=p>(</span><span class=n>gnew</span><span class=p>,</span> <span class=n>gnew</span><span class=p>)</span> <span class=o>/</span> <span class=n>dot</span><span class=p>(</span><span class=n>g</span><span class=p>,</span> <span class=n>g</span><span class=p>)</span> <span class=o>:</span> <span class=mf>0.0</span>
-</span></span><span class=line><span class=cl>        <span class=n>i</span> <span class=o>%</span> <span class=p>(</span><span class=n>length</span><span class=p>(</span><span class=n>X</span><span class=p>)</span><span class=o>+</span><span class=mi>1</span><span class=p>)</span> <span class=o>==</span> <span class=mi>0</span> <span class=o>&amp;&amp;</span> <span class=p>(</span><span class=n>beta</span> <span class=o>=</span> <span class=mf>0.0</span><span class=p>)</span>  <span class=c># Periodic restart.</span>
-</span></span><span class=line><span class=cl>        <span class=n>S</span> <span class=o>=</span> <span class=o>-</span><span class=n>gnew</span> <span class=o>+</span> <span class=n>beta</span><span class=o>*</span><span class=n>S</span>
-</span></span><span class=line><span class=cl>        <span class=n>g</span> <span class=o>=</span> <span class=n>gnew</span>
-</span></span><span class=line><span class=cl>        <span class=n>i</span> <span class=o>+=</span> <span class=mi>1</span>
-</span></span><span class=line><span class=cl>    <span class=k>end</span>
-</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>X</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span></code></pre></div><h3 id=running-the-quadratic-example tabindex=-1>Running the quadratic example <a class=heading-link href=#running-the-quadratic-example aria-label="Running the quadratic example">#</a></h3><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>include</span><span class=p>(</span><span class=s>&#34;gradient_methods.jl&#34;</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>A</span> <span class=o>=</span> <span class=p>[</span><span class=mf>4.0</span> <span class=mf>2.0</span><span class=p>;</span> <span class=mf>2.0</span> <span class=mf>2.0</span><span class=p>]</span>
-</span></span><span class=line><span class=cl><span class=n>b</span> <span class=o>=</span> <span class=p>[</span><span class=mf>1.0</span><span class=p>,</span> <span class=o>-</span><span class=mf>1.0</span><span class=p>]</span>
-</span></span><span class=line><span class=cl><span class=n>x0</span> <span class=o>=</span> <span class=n>zeros</span><span class=p>(</span><span class=mi>2</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>sd</span> <span class=o>=</span> <span class=n>quadratic_search</span><span class=p>(</span><span class=n>A</span><span class=p>,</span> <span class=n>b</span><span class=p>,</span> <span class=n>x0</span><span class=p>;</span> <span class=n>method</span><span class=o>=</span><span class=ss>:sd</span><span class=p>)</span>
-</span></span><span class=line><span class=cl><span class=n>cg</span> <span class=o>=</span> <span class=n>quadratic_search</span><span class=p>(</span><span class=n>A</span><span class=p>,</span> <span class=n>b</span><span class=p>,</span> <span class=n>x0</span><span class=p>;</span> <span class=n>method</span><span class=o>=</span><span class=ss>:cg</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>println</span><span class=p>(</span><span class=s>&#34;Steepest descent: &#34;</span><span class=p>,</span> <span class=n>sd</span><span class=p>)</span>
-</span></span><span class=line><span class=cl><span class=n>println</span><span class=p>(</span><span class=s>&#34;Conjugate gradient: &#34;</span><span class=p>,</span> <span class=n>cg</span><span class=p>)</span>
-</span></span><span class=line><span class=cl><span class=n>println</span><span class=p>(</span><span class=s>&#34;Direct linear solve: &#34;</span><span class=p>,</span> <span class=o>-</span><span class=p>(</span><span class=n>A</span> <span class=o>\</span> <span class=n>b</span><span class=p>))</span>
-</span></span></code></pre></div><p>Both methods approach $(-1,1.5)$. Conjugate gradients reaches it in two exact line searches for this quadratic. That finite-step result does not apply to the nonlinear example below.</p><h3 id=a-nonlinear-example tabindex=-1>A nonlinear example <a class=heading-link href=#a-nonlinear-example aria-label="A nonlinear example">#</a></h3><p>The Rosenbrock function has a curved valley:</p>$$
+$$<p>rather than using the recurrence for that step. It may sacrifice useful information as well as remove errors, so a restart period is an algorithmic choice, not a theorem that every $n+1$ steps is universally best.</p>
+<p>We stop on a small gradient norm. Small changes in position or objective may be useful secondary tests, but can also indicate stagnation. For a nonconvex objective, a small gradient indicates approximate stationarity, not a proof of a global minimum.</p>
+<h2 id="julia-code" tabindex="-1">Julia code
+  <a class="heading-link" href="#julia-code" aria-label="Link to section Julia code">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>In the Julia source, <code>X</code>, <code>S</code>, <code>g</code>, and <code>lambda</code> represent the current point, search direction, gradient, and step length. The routines assume valid inputs: a positive-definite matrix for the quadratic example, or a smooth objective with accurate gradients and successful line searches for the nonlinear example. They return only the final point.</p>
+<p>The quadratic routine uses the exact line minimizer. The nonlinear routine uses the same Fletcher–Reeves update with a strong Wolfe search and a periodic restart. The line-search code first brackets an acceptable step, then bisects that bracket. These comparisons select the step; they are part of the algorithm rather than input validation. Only Julia’s standard <code>LinearAlgebra</code> library is needed.</p>
+<p><a href="/code/optimization/gradient_methods.jl">Download the Julia source</a>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">LinearAlgebra</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># Assume A is symmetric positive definite.</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="n">quadratic_search</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">X</span><span class="p">;</span> <span class="n">method</span><span class="o">=</span><span class="ss">:cg</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">g</span> <span class="o">=</span> <span class="n">A</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">B</span>
+</span></span><span class="line"><span class="cl">    <span class="n">S</span> <span class="o">=</span> <span class="o">-</span><span class="n">g</span>
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="n">norm</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">tol</span>
+</span></span><span class="line"><span class="cl">        <span class="n">lambda</span> <span class="o">=</span> <span class="o">-</span><span class="n">dot</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span> <span class="o">/</span> <span class="n">dot</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">A</span><span class="o">*</span><span class="n">S</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">X</span> <span class="o">=</span> <span class="n">X</span> <span class="o">+</span> <span class="n">lambda</span><span class="o">*</span><span class="n">S</span>
+</span></span><span class="line"><span class="cl">        <span class="n">gnew</span> <span class="o">=</span> <span class="n">A</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">B</span>
+</span></span><span class="line"><span class="cl">        <span class="n">beta</span> <span class="o">=</span> <span class="n">method</span> <span class="o">==</span> <span class="ss">:cg</span> <span class="o">?</span> <span class="n">dot</span><span class="p">(</span><span class="n">gnew</span><span class="p">,</span> <span class="n">gnew</span><span class="p">)</span> <span class="o">/</span> <span class="n">dot</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span> <span class="o">:</span> <span class="mf">0.0</span>
+</span></span><span class="line"><span class="cl">        <span class="n">S</span> <span class="o">=</span> <span class="o">-</span><span class="n">gnew</span> <span class="o">+</span> <span class="n">beta</span><span class="o">*</span><span class="n">S</span>
+</span></span><span class="line"><span class="cl">        <span class="n">g</span> <span class="o">=</span> <span class="n">gnew</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">X</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># Strong Wolfe line search; assume a suitable step exists.</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="n">strong_wolfe</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">S</span><span class="p">;</span> <span class="n">c1</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span> <span class="n">c2</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">phi</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">X</span> <span class="o">+</span> <span class="n">t</span><span class="o">*</span><span class="n">S</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">slope</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">grad</span><span class="p">(</span><span class="n">X</span> <span class="o">+</span> <span class="n">t</span><span class="o">*</span><span class="n">S</span><span class="p">),</span> <span class="n">S</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">f0</span><span class="p">,</span> <span class="n">d0</span> <span class="o">=</span> <span class="n">phi</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">slope</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="n">zoom</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">while</span> <span class="nb">true</span>
+</span></span><span class="line"><span class="cl">            <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span><span class="o">+</span><span class="n">hi</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span>
+</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="n">phi</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">f0</span><span class="o">+</span><span class="n">c1</span><span class="o">*</span><span class="n">t</span><span class="o">*</span><span class="n">d0</span> <span class="o">||</span> <span class="n">phi</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">phi</span><span class="p">(</span><span class="n">lo</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="n">hi</span> <span class="o">=</span> <span class="n">t</span>
+</span></span><span class="line"><span class="cl">            <span class="k">else</span>
+</span></span><span class="line"><span class="cl">                <span class="n">abs</span><span class="p">(</span><span class="n">slope</span><span class="p">(</span><span class="n">t</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="n">c2</span><span class="o">*</span><span class="n">d0</span> <span class="o">&amp;&amp;</span> <span class="k">return</span> <span class="n">t</span>
+</span></span><span class="line"><span class="cl">                <span class="n">slope</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">hi</span><span class="o">-</span><span class="n">lo</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="n">hi</span> <span class="o">=</span> <span class="n">lo</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="n">lo</span> <span class="o">=</span> <span class="n">t</span>
+</span></span><span class="line"><span class="cl">            <span class="k">end</span>
+</span></span><span class="line"><span class="cl">        <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="n">previous</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span>
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="nb">true</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">phi</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">f0</span><span class="o">+</span><span class="n">c1</span><span class="o">*</span><span class="n">t</span><span class="o">*</span><span class="n">d0</span> <span class="o">||</span> <span class="p">(</span><span class="n">previous</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="o">&amp;&amp;</span> <span class="n">phi</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">phi</span><span class="p">(</span><span class="n">previous</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="n">zoom</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">end</span>
+</span></span><span class="line"><span class="cl">        <span class="n">abs</span><span class="p">(</span><span class="n">slope</span><span class="p">(</span><span class="n">t</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="n">c2</span><span class="o">*</span><span class="n">d0</span> <span class="o">&amp;&amp;</span> <span class="k">return</span> <span class="n">t</span>
+</span></span><span class="line"><span class="cl">        <span class="n">slope</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">&amp;&amp;</span> <span class="k">return</span> <span class="n">zoom</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">previous</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">previous</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">t</span><span class="p">,</span> <span class="mi">2</span><span class="n">t</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># Assume smooth f, an accurate gradient, and successful line searches.</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="n">gradient_search</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="n">X</span><span class="p">;</span> <span class="n">method</span><span class="o">=</span><span class="ss">:fr</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">g</span> <span class="o">=</span> <span class="n">grad</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">S</span> <span class="o">=</span> <span class="o">-</span><span class="n">g</span>
+</span></span><span class="line"><span class="cl">    <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="n">norm</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">tol</span>
+</span></span><span class="line"><span class="cl">        <span class="n">lambda</span> <span class="o">=</span> <span class="n">strong_wolfe</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">X</span> <span class="o">=</span> <span class="n">X</span> <span class="o">+</span> <span class="n">lambda</span><span class="o">*</span><span class="n">S</span>
+</span></span><span class="line"><span class="cl">        <span class="n">gnew</span> <span class="o">=</span> <span class="n">grad</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">beta</span> <span class="o">=</span> <span class="n">method</span> <span class="o">==</span> <span class="ss">:fr</span> <span class="o">?</span> <span class="n">dot</span><span class="p">(</span><span class="n">gnew</span><span class="p">,</span> <span class="n">gnew</span><span class="p">)</span> <span class="o">/</span> <span class="n">dot</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span> <span class="o">:</span> <span class="mf">0.0</span>
+</span></span><span class="line"><span class="cl">        <span class="n">i</span> <span class="o">%</span> <span class="p">(</span><span class="n">length</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="n">beta</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span>  <span class="c"># Periodic restart.</span>
+</span></span><span class="line"><span class="cl">        <span class="n">S</span> <span class="o">=</span> <span class="o">-</span><span class="n">gnew</span> <span class="o">+</span> <span class="n">beta</span><span class="o">*</span><span class="n">S</span>
+</span></span><span class="line"><span class="cl">        <span class="n">g</span> <span class="o">=</span> <span class="n">gnew</span>
+</span></span><span class="line"><span class="cl">        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">X</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></div><h3 id="running-the-quadratic-example" tabindex="-1">Running the quadratic example
+  <a class="heading-link" href="#running-the-quadratic-example" aria-label="Link to section Running the quadratic example">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">include</span><span class="p">(</span><span class="s">&#34;gradient_methods.jl&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">A</span> <span class="o">=</span> <span class="p">[</span><span class="mf">4.0</span> <span class="mf">2.0</span><span class="p">;</span> <span class="mf">2.0</span> <span class="mf">2.0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">x0</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">sd</span> <span class="o">=</span> <span class="n">quadratic_search</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x0</span><span class="p">;</span> <span class="n">method</span><span class="o">=</span><span class="ss">:sd</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cg</span> <span class="o">=</span> <span class="n">quadratic_search</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x0</span><span class="p">;</span> <span class="n">method</span><span class="o">=</span><span class="ss">:cg</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">println</span><span class="p">(</span><span class="s">&#34;Steepest descent: &#34;</span><span class="p">,</span> <span class="n">sd</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">println</span><span class="p">(</span><span class="s">&#34;Conjugate gradient: &#34;</span><span class="p">,</span> <span class="n">cg</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">println</span><span class="p">(</span><span class="s">&#34;Direct linear solve: &#34;</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="n">A</span> <span class="o">\</span> <span class="n">b</span><span class="p">))</span>
+</span></span></code></pre></div><p>Both methods approach $(-1,1.5)$. Conjugate gradients reaches it in two exact line searches for this quadratic. That finite-step result does not apply to the nonlinear example below.</p>
+<h3 id="a-nonlinear-example" tabindex="-1">A nonlinear example
+  <a class="heading-link" href="#a-nonlinear-example" aria-label="Link to section A nonlinear example">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h3>
+<p>The Rosenbrock function has a curved valley:</p>
+$$
 f(x_1,x_2)=100(x_2-x_1^2)^2+(1-x_1)^2.
-$$<p>Its global minimum is zero at $(1,1)$, since both squared terms vanish there. Starting at $(-1.2,1)$:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-julia data-lang=julia><span class=line><span class=cl><span class=n>f</span><span class=p>(</span><span class=n>x</span><span class=p>)</span> <span class=o>=</span> <span class=mi>100</span><span class=p>(</span><span class=n>x</span><span class=p>[</span><span class=mi>2</span><span class=p>]</span><span class=o>-</span><span class=n>x</span><span class=p>[</span><span class=mi>1</span><span class=p>]</span><span class=o>^</span><span class=mi>2</span><span class=p>)</span><span class=o>^</span><span class=mi>2</span> <span class=o>+</span> <span class=p>(</span><span class=mi>1</span><span class=o>-</span><span class=n>x</span><span class=p>[</span><span class=mi>1</span><span class=p>])</span><span class=o>^</span><span class=mi>2</span>
-</span></span><span class=line><span class=cl><span class=n>grad</span><span class=p>(</span><span class=n>x</span><span class=p>)</span> <span class=o>=</span> <span class=p>[</span><span class=o>-</span><span class=mi>400</span><span class=n>x</span><span class=p>[</span><span class=mi>1</span><span class=p>]</span><span class=o>*</span><span class=p>(</span><span class=n>x</span><span class=p>[</span><span class=mi>2</span><span class=p>]</span><span class=o>-</span><span class=n>x</span><span class=p>[</span><span class=mi>1</span><span class=p>]</span><span class=o>^</span><span class=mi>2</span><span class=p>)</span> <span class=o>+</span> <span class=mi>2</span><span class=p>(</span><span class=n>x</span><span class=p>[</span><span class=mi>1</span><span class=p>]</span><span class=o>-</span><span class=mi>1</span><span class=p>),</span>
-</span></span><span class=line><span class=cl>            <span class=mi>200</span><span class=p>(</span><span class=n>x</span><span class=p>[</span><span class=mi>2</span><span class=p>]</span><span class=o>-</span><span class=n>x</span><span class=p>[</span><span class=mi>1</span><span class=p>]</span><span class=o>^</span><span class=mi>2</span><span class=p>)]</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=n>sd</span> <span class=o>=</span> <span class=n>gradient_search</span><span class=p>(</span><span class=n>f</span><span class=p>,</span> <span class=n>grad</span><span class=p>,</span> <span class=p>[</span><span class=o>-</span><span class=mf>1.2</span><span class=p>,</span> <span class=mf>1.0</span><span class=p>];</span> <span class=n>method</span><span class=o>=</span><span class=ss>:sd</span><span class=p>,</span> <span class=n>tol</span><span class=o>=</span><span class=mf>1e-5</span><span class=p>)</span>
-</span></span><span class=line><span class=cl><span class=n>fr</span> <span class=o>=</span> <span class=n>gradient_search</span><span class=p>(</span><span class=n>f</span><span class=p>,</span> <span class=n>grad</span><span class=p>,</span> <span class=p>[</span><span class=o>-</span><span class=mf>1.2</span><span class=p>,</span> <span class=mf>1.0</span><span class=p>];</span> <span class=n>method</span><span class=o>=</span><span class=ss>:fr</span><span class=p>,</span> <span class=n>tol</span><span class=o>=</span><span class=mf>1e-5</span><span class=p>)</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=k>for</span> <span class=p>(</span><span class=n>name</span><span class=p>,</span> <span class=n>result</span><span class=p>)</span> <span class=k>in</span> <span class=p>((</span><span class=s>&#34;Steepest descent&#34;</span><span class=p>,</span> <span class=n>sd</span><span class=p>),</span> <span class=p>(</span><span class=s>&#34;Fletcher–Reeves&#34;</span><span class=p>,</span> <span class=n>fr</span><span class=p>))</span>
-</span></span><span class=line><span class=cl>    <span class=n>println</span><span class=p>(</span><span class=n>name</span><span class=p>,</span> <span class=s>&#34;: X = &#34;</span><span class=p>,</span> <span class=n>result</span><span class=p>,</span> <span class=s>&#34;, f = &#34;</span><span class=p>,</span> <span class=n>f</span><span class=p>(</span><span class=n>result</span><span class=p>))</span>
-</span></span><span class=line><span class=cl><span class=k>end</span>
-</span></span></code></pre></div><p>Both runs approach $(1,1)$, where the objective is zero. Their paths and iteration counts depend on the line search, restart interval, starting point, and stopping tolerance.</p><p>The distinction between the methods is now precise. Steepest descent chooses the greatest local decrease per unit Euclidean distance. Conjugate gradients combines the new negative gradient with the preceding search direction. On a positive-definite quadratic with exact searches, that combination produces conjugate directions and finite termination. On nonlinear problems, line searches and restarts are essential parts of the algorithm rather than consequences of the quadratic theorem.</p><p>To compare gradient-descent and conjugate-gradient paths interactively, try my <a href=https://github.com/firman-qs/geophysical-inversion-lab>Geophysical Inversion Lab</a>. It shows the search paths alongside their convergence history; <a href=https://github.com/firman-qs/geophysical-inversion-lab/releases>desktop downloads</a> are available in the repository.</p><p><strong>Reference:</strong> Singiresu S. Rao, <em>Engineering Optimization: Theory and Practice</em>, 4th ed., Wiley, 2009.</p><nav lang=en class=article-categories aria-label=Categories><a class=category-label href=/tags/>Categories</a><ul><li><a href=/tags/optimization/ lang=en>Optimization</a></li><li><a href=/tags/mathematics/ lang=en>Mathematics</a></li><li><a href=/tags/numerical-methods/ lang=en>Numerical Methods</a></li><li><a href=/tags/julia/ lang=en>Julia</a></li></ul></nav></article></div></main><footer class=site-footer><a href=/>Firman Q. S.</a><div><a href=https://github.com/firman-qs>GitHub</a>
-<a href=/index.xml>RSS feed</a></div></footer><script defer src=/fieldnotes/interface.min.7ef96fa59b8bc12ed8fddb85717234a10099bc67406fb45cc46134888cac339d.js integrity="sha256-fvlvpZuLwS7Y/duFcXI0oQCZvGdAb7RcxGE0iIysM50="></script></body></html>
+$$<p>Its global minimum is zero at $(1,1)$, since both squared terms vanish there. Starting at $(-1.2,1)$:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">=</span> <span class="mi">100</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">^</span><span class="mi">2</span>
+</span></span><span class="line"><span class="cl"><span class="n">grad</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">400</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">            <span class="mi">200</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">sd</span> <span class="o">=</span> <span class="n">gradient_search</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">];</span> <span class="n">method</span><span class="o">=</span><span class="ss">:sd</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">fr</span> <span class="o">=</span> <span class="n">gradient_search</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">];</span> <span class="n">method</span><span class="o">=</span><span class="ss">:fr</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span> <span class="k">in</span> <span class="p">((</span><span class="s">&#34;Steepest descent&#34;</span><span class="p">,</span> <span class="n">sd</span><span class="p">),</span> <span class="p">(</span><span class="s">&#34;Fletcher–Reeves&#34;</span><span class="p">,</span> <span class="n">fr</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">    <span class="n">println</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s">&#34;: X = &#34;</span><span class="p">,</span> <span class="n">result</span><span class="p">,</span> <span class="s">&#34;, f = &#34;</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></div><p>Both runs approach $(1,1)$, where the objective is zero. Their paths and iteration counts depend on the line search, restart interval, starting point, and stopping tolerance.</p>
+<p>The distinction between the methods is now precise. Steepest descent chooses the greatest local decrease per unit Euclidean distance. Conjugate gradients combines the new negative gradient with the preceding search direction. On a positive-definite quadratic with exact searches, that combination produces conjugate directions and finite termination. On nonlinear problems, line searches and restarts are essential parts of the algorithm rather than consequences of the quadratic theorem.</p>
+<p>To compare gradient-descent and conjugate-gradient paths interactively, try my <a href="https://github.com/firman-qs/geophysical-inversion-lab">Geophysical Inversion Lab</a>. It shows the search paths alongside their convergence history; <a href="https://github.com/firman-qs/geophysical-inversion-lab/releases">desktop downloads</a> are available in the repository.</p>
+<p><strong>Reference:</strong> Singiresu S. Rao, <em>Engineering Optimization: Theory and Practice</em>, 4th ed., Wiley, 2009.</p>
+
+    
+    
+    
+    
+      <nav lang="en" class="article-categories" aria-label="Categories">
+        <a class="category-label" href="/tags/">Categories</a>
+        <ul><li><a href="/tags/optimization/" lang="en">Optimization</a></li><li><a href="/tags/mathematics/" lang="en">Mathematics</a></li><li><a href="/tags/numerical-methods/" lang="en">Numerical Methods</a></li><li><a href="/tags/julia/" lang="en">Julia</a></li></ul>
+      </nav>
+    
+  </article>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <a href="/">Firman Q. S.</a>
+  <div>
+    <a href="https://github.com/firman-qs">GitHub</a>
+    <a href="/index.xml">RSS feed</a>
+  </div>
+</footer>
+
+  
+  <script defer src="/fieldnotes/interface.min.4ada5351d12e230e057b4c2c12c678ceb5dbd24511f18b9c25948eeb7fd1f530.js" integrity="sha256-StpTUdEuIw4Fe0wsEsZ4zrXb0kUR8YucJZSO63/R9TA="></script>
+</body>
+</html>

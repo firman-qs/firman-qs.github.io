@@ -1,5 +1,19 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linear Regression on Firman Q. S.</title><link>https://firman-qs.github.io/id/tags/linear-regression/</link><description>Recent content in Linear Regression on Firman Q. S.</description><generator>Hugo</generator><language>id</language><lastBuildDate>Wed, 02 Dec 2026 10:00:00 +0700</lastBuildDate><atom:link href="https://firman-qs.github.io/id/tags/linear-regression/index.xml" rel="self" type="application/rss+xml"/><item><title>Optimization Series 1: Least Squares</title><link>https://firman-qs.github.io/id/posts/optimization-least-squares/</link><pubDate>Wed, 02 Dec 2026 10:00:00 +0700</pubDate><guid>https://firman-qs.github.io/id/posts/optimization-least-squares/</guid><description>&lt;blockquote&gt;
-&lt;p&gt;&lt;em&gt;Originally presented during weekly sessions with the &lt;a href="https://www.instagram.com/cah_geophysicsresearch/"&gt;CAH Geophysics&lt;/a&gt; research group.&lt;/em&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Suppose a set of measurements suggests a linear relation between two quantities. Because of measurement error or variation in the data, the points generally do not lie exactly on a straight line. We would like to find a line that represents them as closely as possible.&lt;/p&gt;
-&lt;p&gt;The method of least squares defines this line by minimizing the sum of the squared differences between the measured values and the values predicted by the line. This post derives the slope and intercept, proves that they minimize the sum, and gives a numerical example. It is the first post in a series on optimization.&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Linear Regression on Firman Q. S.</title>
+    <link>http://localhost:1313/id/tags/linear-regression/</link>
+    <description>Recent content in Linear Regression on Firman Q. S.</description>
+    <generator>Hugo</generator>
+    <language>id</language>
+    <lastBuildDate>Wed, 02 Dec 2026 10:00:00 +0700</lastBuildDate>
+    <atom:link href="http://localhost:1313/id/tags/linear-regression/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Optimization Series 1: Least Squares</title>
+      <link>http://localhost:1313/id/posts/optimization-least-squares/</link>
+      <pubDate>Wed, 02 Dec 2026 10:00:00 +0700</pubDate>
+      <guid>http://localhost:1313/id/posts/optimization-least-squares/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Originally presented during weekly sessions with the &lt;a href=&#34;https://www.instagram.com/cah_geophysicsresearch/&#34;&gt;CAH Geophysics&lt;/a&gt; research group.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Suppose a set of measurements suggests a linear relation between two quantities. Because of measurement error or variation in the data, the points generally do not lie exactly on a straight line. We would like to find a line that represents them as closely as possible.&lt;/p&gt;&#xA;&lt;p&gt;The method of least squares defines this line by minimizing the sum of the squared differences between the measured values and the values predicted by the line. This post derives the slope and intercept, proves that they minimize the sum, and gives a numerical example. It is the first post in a series on optimization.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

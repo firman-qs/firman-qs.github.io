@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration | Firman Q. S.</title>
+  <meta name="description" content="The complete configuration for the example solver.">
+  
+  
+  
+  
+    
+  
+  <link rel="canonical" href="http://localhost:1313/projects/example-lab/v1/reference/configuration/">
+  
+  
+  <meta property="og:url" content="http://localhost:1313/projects/example-lab/v1/reference/configuration/">
+  <meta property="og:site_name" content="Firman Q. S.">
+  <meta property="og:title" content="Configuration">
+  <meta property="og:description" content="The complete configuration for the example solver.">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="projects">
+
+  <script>
+    document.documentElement.classList.add("has-js");
+    try {
+      document.documentElement.toggleAttribute("data-contents-unpinned", localStorage.getItem("fieldnotes.contentsPinned") === "false");
+      const preferences = JSON.parse(localStorage.getItem("fieldnotes.appearance")) || {};
+      for (const key of ["theme", "text", "width"]) {
+        if (typeof preferences[key] === "string") document.documentElement.dataset[key] = preferences[key];
+      }
+    } catch {}
+  </script>
+  
+  
+  <link rel="stylesheet" href="/fieldnotes/site.min.7ed61243ee985c55c30cbf2123b971b1c20877f76d426e023cbe15f9e567ca62.css" integrity="sha256-ftYSQ&#43;6YXFXDDL8hI7lxscIId/dtQm4CPL4V&#43;eVnymI=">
+  
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+
+<header class="site-header">
+  <div class="masthead">
+    <div class="site-identity">
+      <details class="site-menu dropdown">
+        <summary class="icon-button" aria-label="Main menu" title="Main menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </summary>
+        <div class="menu-popup">
+          <nav aria-label="Site navigation">
+            <strong>Main menu</strong>
+            <a href="/">Home</a>
+            
+            
+              
+              
+              
+              
+              
+                <a href="/posts/">Writing</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/tags/">Topics</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/series/">Series</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/projects/">Projects</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/cv/">CV</a>
+              
+            
+          </nav>
+          <div class="saved-menu" hidden data-saved-menu><strong>Saved articles</strong><ul></ul></div>
+        </div>
+      </details>
+      <a href="/" class="wordmark">
+        <span>Firman Q. S.</span><small>Pengarden</small>
+      </a>
+    </div>
+    
+      <div class="masthead-search" data-suggest-index="/suggestions.json" data-search-for="Search for">
+        <form class="search-form" action="/search/" method="get" role="search" aria-label="Search this site">
+  <label class="visually-hidden" for="site-query">Search the notes</label>
+  <input type="search" id="site-query" name="q" placeholder="Search the notes" maxlength="160" required>
+  <button type="submit">Search</button>
+</form>
+
+        <ul class="search-suggestions" id="search-suggestions" hidden></ul>
+      </div>
+    
+    <div class="header-actions">
+      <a class="header-projects" href="/projects/">Projects &amp; Publications</a>
+      <a class="header-github" href="https://github.com/firman-qs/firman-qs.github.io">GitHub</a>
+      <nav class="site-languages" aria-label="Site languages">
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <span lang="en" aria-current="true" aria-label="English">EN</span>
+          
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <a href="/id/projects/example-lab/v1/reference/configuration/" lang="id" hreflang="id" aria-label="Bahasa Indonesia">ID</a>
+          
+        
+      </nav>
+      <details class="appearance dropdown" data-appearance hidden>
+  <summary title="Appearance">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5 0 0 0 0 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Appearance</span>
+  </summary>
+  <form class="menu-popup appearance-options">
+    <strong>Appearance</strong>
+    <fieldset>
+      <legend>Text</legend>
+      <label><input type="radio" name="text" value="small">Small</label>
+      <label><input type="radio" name="text" value="standard" checked>Standard</label>
+      <label><input type="radio" name="text" value="large">Large</label>
+    </fieldset>
+    <fieldset>
+      <legend>Width</legend>
+      <label><input type="radio" name="width" value="standard" checked>Standard</label>
+      <label><input type="radio" name="width" value="wide">Wide</label>
+    </fieldset>
+    <fieldset>
+      <legend>Color</legend>
+      <label><input type="radio" name="theme" value="auto" checked>Automatic</label>
+      <label><input type="radio" name="theme" value="light">Light</label>
+      <label><input type="radio" name="theme" value="dark">Dark</label>
+    </fieldset>
+  </form>
+</details>
+
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="site-main">
+    
+
+
+
+
+
+
+<div class="article-layout">
+  <header class="article-header">
+    
+    <nav class="breadcrumbs" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="/">Home</a></li>
+        
+          
+        
+          <li><a href="/projects/">Projects &amp; Publications</a></li>
+        
+          <li><a href="/projects/example-lab/">Example Lab</a></li>
+        
+          <li><a href="/projects/example-lab/v1/">v1.0</a></li>
+        
+          <li><a href="/projects/example-lab/v1/reference/">Reference</a></li>
+        
+      </ol>
+    </nav>
+    
+    <div class="article-title-row">
+      
+      <h1 id="article-title" lang="en">Configuration</h1>
+      
+    </div>
+    <div class="article-tabs">
+  <div class="article-tab-start"><span class="selected-tab">Article</span></div>
+  <div class="article-tab-end">
+    <span class="selected-tab">Read</span>
+    <div class="article-tools" data-article-tools hidden>
+      <button type="button" data-copy-link data-copied="Link copied">Permanent link</button>
+      <button type="button" data-print>Print</button>
+      <input class="permalink" type="url" aria-label="Permanent link" value="http://localhost:1313/projects/example-lab/v1/reference/configuration/" data-permalink readonly hidden>
+      <span role="status" class="tool-status"></span>
+    </div>
+    
+      <button type="button" class="icon-button bookmark" data-bookmark data-url="/projects/example-lab/v1/reference/configuration/" data-title="Configuration" data-save="Save article" data-remove="Remove saved article" aria-label="Save article" title="Save article" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    
+  </div>
+</div>
+
+    <div class="byline">
+      <span>From <a href="/">Firman Q. S.</a></span>
+      
+      
+    </div>
+    <p class="draft-message">Draft preview</p>
+  </header>
+  
+    <aside class="article-rail" id="article-contents-rail">
+      
+
+
+<details class="docs-menu" open>
+  <summary>Documentation navigation</summary>
+  <nav aria-label="Documentation navigation">
+    <p class="docs-project"><a href="/projects/example-lab/">Example Lab</a></p>
+    
+      <details class="docs-versions">
+        <summary>Version: v1.0</summary>
+        <ul>
+          
+            <li><a href="/projects/example-lab/v1/" aria-current="page">v1.0</a></li>
+          
+            <li><a href="/projects/example-lab/v0/">v0.9</a></li>
+          
+        </ul>
+      </details>
+      <a class="docs-overview" href="/projects/example-lab/v1/">Overview</a>
+      <ul>
+  
+  
+    <li>
+      <a href="/projects/example-lab/v1/getting-started/">Getting started</a>
+      
+    </li>
+  
+    <li>
+      <a href="/projects/example-lab/v1/guides/">Guides</a>
+      <ul>
+  
+  
+    <li>
+      <a href="/projects/example-lab/v1/guides/damped-oscillator/">Damped oscillator</a>
+      
+    </li>
+  
+</ul>
+
+    </li>
+  
+    <li>
+      <a href="/projects/example-lab/v1/reference/">Reference</a>
+      <ul>
+  
+  
+    <li>
+      <a href="/projects/example-lab/v1/reference/configuration/" aria-current="page">Configuration</a>
+      
+    </li>
+  
+</ul>
+
+    </li>
+  
+</ul>
+
+    
+  </nav>
+</details>
+
+      
+        <nav class="contents" id="article-contents" data-contents aria-label="Contents">
+          <div class="contents-heading">
+            <strong>Contents</strong>
+            
+          </div>
+          <a class="contents-top" href="#top">(Top)</a>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#oscillator-parameters">Oscillator parameters</a></li>
+        <li><a href="#solver-parameters">Solver parameters</a></li>
+        <li><a href="#example-configuration">Example configuration</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      
+    </aside>
+  
+  <article class="article-body prose" aria-labelledby="article-title" lang="en">
+    <p class="article-deck">The complete configuration for the example solver.</p>
+    
+    <h2 id="oscillator-parameters" tabindex="-1">Oscillator parameters
+  <a class="heading-link" href="#oscillator-parameters" aria-label="Link to section Oscillator parameters">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table">
+  <table>
+    <thead>
+      <tr><th scope="col">Key</th><th scope="col">Unit</th><th scope="col">Example</th><th scope="col">Constraint</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>mass</code></td><td>kg</td><td><code>1.0</code></td><td>Greater than zero</td></tr><tr><td><code>damping</code></td><td>kg/s</td><td><code>0.2</code></td><td>Zero or positive</td></tr><tr><td><code>stiffness</code></td><td>N/m</td><td><code>4.0</code></td><td>Greater than zero</td></tr>
+    </tbody>
+  </table>
+</div>
+<h2 id="solver-parameters" tabindex="-1">Solver parameters
+  <a class="heading-link" href="#solver-parameters" aria-label="Link to section Solver parameters">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table">
+  <table>
+    <thead>
+      <tr><th scope="col">Key</th><th scope="col">Unit</th><th scope="col">Example</th><th scope="col">Meaning</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>time_step</code></td><td>s</td><td><code>0.01</code></td><td>Interval between steps</td></tr><tr><td><code>duration</code></td><td>s</td><td><code>10.0</code></td><td>Total simulated time</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Both solver parameters must be positive. Check convergence by reducing
+<code>time_step</code> and comparing the resulting trajectory.</p>
+<h2 id="example-configuration" tabindex="-1">Example configuration
+  <a class="heading-link" href="#example-configuration" aria-label="Link to section Example configuration">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">oscillator</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">mass</span> <span class="p">=</span> <span class="mf">1.0</span>
+</span></span><span class="line"><span class="cl"><span class="nx">damping</span> <span class="p">=</span> <span class="mf">0.2</span>
+</span></span><span class="line"><span class="cl"><span class="nx">stiffness</span> <span class="p">=</span> <span class="mf">4.0</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">solver</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">time_step</span> <span class="p">=</span> <span class="mf">0.01</span>
+</span></span><span class="line"><span class="cl"><span class="nx">duration</span> <span class="p">=</span> <span class="mf">10.0</span>
+</span></span></code></pre></div>
+    
+    
+      
+      
+      <nav lang="en" class="docs-pager" aria-label="Documentation pages">
+        
+          
+        
+          
+        
+          
+            
+              
+                <a rel="prev" href="/projects/example-lab/v1/guides/damped-oscillator/"><span class="pager-label">Previous</span>Damped oscillator</a>
+              
+            
+            
+          
+        
+      </nav>
+    
+    
+    
+  </article>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <a href="/">Firman Q. S.</a>
+  <div>
+    <a href="https://github.com/firman-qs">GitHub</a>
+    <a href="/index.xml">RSS feed</a>
+  </div>
+</footer>
+
+  
+  <script defer src="/fieldnotes/interface.min.4ada5351d12e230e057b4c2c12c678ceb5dbd24511f18b9c25948eeb7fd1f530.js" integrity="sha256-StpTUdEuIw4Fe0wsEsZ4zrXb0kUR8YucJZSO63/R9TA="></script>
+</body>
+</html>

@@ -1,40 +1,364 @@
-<!doctype html><html lang=id><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Understanding Griffiths' First Four Chapters Through Only One Beautiful Question · Firman Q. S.</title><meta name=description content="An English translation of my worked capacitor problem, with the original equation steps and figures."><link rel=canonical href=https://firman-qs.github.io/posts/griffiths-electrostatics-questions/><meta property="og:url" content="https://firman-qs.github.io/id/posts/griffiths-electrostatics-questions/"><meta property="og:site_name" content="Firman Q. S."><meta property="og:title" content="Understanding Griffiths' First Four Chapters Through Only One Beautiful Question"><meta property="og:description" content="An English translation of my worked capacitor problem, with the original equation steps and figures."><meta property="og:locale" content="id"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-10-26T00:00:00+00:00"><meta property="article:modified_time" content="2026-10-26T00:00:00+00:00"><meta property="article:tag" content="Physics"><meta property="article:tag" content="Electrostatics"><meta property="article:tag" content="Learning"><script>document.documentElement.classList.add("has-js");try{document.documentElement.toggleAttribute("data-contents-unpinned",localStorage.getItem("fieldnotes.contentsPinned")==="false");const e=JSON.parse(localStorage.getItem("fieldnotes.appearance"))||{};for(const t of["theme","text","width"])typeof e[t]=="string"&&(document.documentElement.dataset[t]=e[t])}catch{}</script><link rel=stylesheet href=/fieldnotes/site.min.b5c4d022efc41da123f29c59997f7bda28b680ff09ee373008dad851adddd6bd.css integrity="sha256-tcTQIu/EHaEj8pxZmX972ii2gP8J7jcwCNrYUa3d1r0="><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"],["$$","$$"]]},output:{displayAlign:"left",displayIndent:"1.5em"},loader:{load:["ui/safe"]}}</script><script async id=MathJax-script src=https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js></script></head><body id=top><a class=skip-link href=#main>Langsung ke isi</a><header class=site-header><div class=masthead><div class=site-identity><details class="site-menu dropdown"><summary class=icon-button aria-label="Menu utama" title="Menu utama"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div class=menu-popup><nav aria-label="Navigasi situs"><strong>Menu utama</strong>
-<a href=/id/>Beranda</a>
-<a href=/id/posts/>Tulisan</a>
-<a href=/id/tags/>Topik</a>
-<a href=/id/series/>Seri</a>
-<a href=/id/projects/>Proyek</a>
-<a href=/id/cv/>CV</a></nav><div class=saved-menu hidden data-saved-menu><strong>Artikel tersimpan</strong><ul></ul></div></div></details><a href=/id/ class=wordmark><span>Firman Q. S.</span><small>Pengarden</small></a></div><div class=masthead-search data-suggest-index=/id/suggestions.json data-search-for=Cari><form class=search-form action=/id/search/ method=get role=search aria-label="Cari di situs ini"><label class=visually-hidden for=site-query>Cari di catatan</label>
-<input type=search id=site-query name=q placeholder="Cari di catatan" maxlength=160 required>
-<button type=submit>Cari</button></form><ul class=search-suggestions id=search-suggestions hidden></ul></div><div class=header-actions><a class=header-projects href=/id/projects/>Proyek & Publikasi</a>
-<a class=header-github href=https://github.com/firman-qs/firman-qs.github.io>GitHub</a><nav class=site-languages aria-label="Bahasa situs"><a href=/posts/griffiths-electrostatics-questions/ lang=en hreflang=en aria-label=English>EN</a>
-<span lang=id aria-current=true aria-label="Bahasa Indonesia">ID</span></nav><details class="appearance dropdown" data-appearance hidden><summary title=Tampilan><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5.0 000 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span>Tampilan</span></summary><form class="menu-popup appearance-options"><strong>Tampilan</strong><fieldset><legend>Teks</legend><label><input type=radio name=text value=small>Kecil</label>
-<label><input type=radio name=text value=standard checked>Standar</label>
-<label><input type=radio name=text value=large>Besar</label></fieldset><fieldset><legend>Lebar</legend><label><input type=radio name=width value=standard checked>Standar</label>
-<label><input type=radio name=width value=wide>Lebar</label></fieldset><fieldset><legend>Warna</legend><label><input type=radio name=theme value=auto checked>Otomatis</label>
-<label><input type=radio name=theme value=light>Terang</label>
-<label><input type=radio name=theme value=dark>Gelap</label></fieldset></form></details></div></div></header><main id=main class=site-main><div class=article-layout><header class=article-header><div class=article-title-row><button class="title-contents icon-button" type=button data-title-contents aria-label="Daftar isi" title="Daftar isi" aria-controls=article-contents aria-expanded=false hidden>
-<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="4" r="1"/><circle cx="2" cy="10" r="1"/><circle cx="2" cy="16" r="1"/></svg></button><h1 id=article-title lang=en>Understanding Griffiths' First Four Chapters Through Only One Beautiful Question</h1></div><div class=article-tabs><div class=article-tab-start><span class=selected-tab>Artikel</span></div><div class=article-tab-end><span class=selected-tab>Baca</span><div class=article-tools data-article-tools hidden><button type=button data-copy-link data-copied="Tautan disalin">Tautan permanen</button>
-<button type=button data-print>Cetak</button>
-<input class=permalink type=url aria-label="Tautan permanen" value=https://firman-qs.github.io/id/posts/griffiths-electrostatics-questions/ data-permalink readonly hidden>
-<span role=status class=tool-status></span></div><button type=button class="icon-button bookmark" data-bookmark data-url=/id/posts/griffiths-electrostatics-questions/ data-title="Understanding Griffiths' First Four Chapters Through Only One Beautiful Question" data-save="Simpan artikel" data-remove="Hapus artikel tersimpan" aria-label="Simpan artikel" title="Simpan artikel" aria-pressed=false hidden>
-<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div><div class=byline><span>Dari <a href=/id/>Firman Q. S.</a></span>
-<time datetime=2026-10-26>26 Oktober 2026</time>
-<span class=original-language>Bahasa artikel <span lang=en>English</span></span></div></header><aside class=article-rail id=article-contents-rail><nav class=contents id=article-contents data-contents aria-label="Daftar isi"><div class=contents-heading><strong>Daftar isi</strong>
-<button type=button class=contents-hide data-hide-contents hidden>sembunyikan</button>
-<button type=button class=contents-move data-pin-contents hidden>pindahkan ke bilah sisi</button></div><a class=contents-top href=#top>(Atas)</a><nav id=TableOfContents><ul><li><ul><li><a href=#example-question-1>Example Question 1.</a></li><li><a href=#answer>Answer</a></li><li><a href=#answer-a>Answer (a)</a></li><li><a href=#answer-b>Answer (b)</a></li><li><a href=#answer-c>Answer (c)</a></li><li><a href=#answer-d>Answer (d)</a></li><li><a href=#answer-e>Answer (e)</a></li><li><a href=#answer-f>Answer (f)</a></li></ul></li></ul></nav></nav></aside><article class="article-body prose" aria-labelledby=article-title lang=en><p class=article-deck>One capacitor, six connected questions</p><p>We can understand the first four chapters of Griffiths&rsquo; <em>Introduction to Electrodynamics</em> through this one powerful question.</p><p><em>This post is translated from my worked notes in Bahasa Indonesia, so the original figures retain their Indonesian labels: “lapisan” means “layer”, “atas” means “top”, and “bawah” means “bottom”. The decimal comma in $1{,}5$ means $1.5$.</em></p><p><em>When I say “plates”, I mean the two capacitor plates, which carry charges $+\sigma$ and $-\sigma$; “layers” means the two dielectric materials between the plates.</em></p><h2 id=example-question-1 tabindex=-1>Example Question 1. <a class=heading-link href=#example-question-1 aria-label="Example Question 1.">#</a></h2><p>The space between the two plates of a parallel-plate capacitor (Figure 1) is filled with two layers of linear dielectric material. Each layer has thickness $a$, so the total distance between the two plates is $2a$. The first layer has a dielectric constant of $2$, while the second layer has a dielectric constant of $1.5$. The free surface charge density on the upper plate is $\sigma$, while that on the lower plate is $-\sigma$.</p><figure class=article-figure style=--figure-size:35em><div class=figure-viewer><div class=figure-media data-figure-scroll><a href=/images/griffiths-electrostatics/capacitor-problem.webp><img src=/images/griffiths-electrostatics/capacitor-problem_hu_34f7367cd8338651.webp srcset="/images/griffiths-electrostatics/capacitor-problem_hu_c9f983878a075ae5.webp 480w, /images/griffiths-electrostatics/capacitor-problem_hu_39b2efa68e644f.webp 720w, /images/griffiths-electrostatics/capacitor-problem_hu_2ff3785e5e440a5a.webp 960w, /images/griffiths-electrostatics/capacitor-problem_hu_37b2a46aa8cd1d6.webp 1280w, /images/griffiths-electrostatics/capacitor-problem_hu_bdd4dbb8e8aa3d4a.webp 1600w, /images/griffiths-electrostatics/capacitor-problem_hu_34f7367cd8338651.webp 1605w" sizes=35em alt="The capacitor in Figure 1: two dielectric layers, each of thickness a, between plates carrying positive sigma and negative sigma. Layer 1 has relative permittivity 2, and layer 2 has relative permittivity 1.5." width=1605 height=980 loading=lazy decoding=async></a></div><a class=figure-expand href=/images/griffiths-electrostatics/capacitor-problem.webp aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div><figcaption><h4>Figure 1. The problem.</h4><p>Two dielectric layers between the charged capacitor plates.</p></figcaption></figure><p>(a) Determine the electric displacement field $\vec{\mathbf D}$ in each dielectric layer.</p><p>(b) Determine the electric field $\vec{\mathbf E}$ in each dielectric layer.</p><p>(c) Determine the electric polarisation $\vec{\mathbf P}$ in each dielectric layer.</p><p>(d) Determine the potential difference between the two capacitor plates.</p><p>(e) Determine the locations and magnitudes of all bound charges.</p><p>(f) After finding all the free and bound charges in the previous parts, calculate the electric field in each dielectric layer again and show that the results agree with the answers in part (b).</p><hr><h2 id=answer tabindex=-1>Answer <a class=heading-link href=#answer aria-label=Answer>#</a></h2><p>There are several conventions I will establish in answering this question. Each dielectric layer has thickness $a$, so the distance between the two capacitor plates is $2a$. The dielectric constant (relative permittivity) of layer 1 is $\varepsilon_{r1}=2$ and that of layer 2 is $\varepsilon_{r2}=1.5$. Meanwhile, the free surface charge densities on the upper and lower conducting plates are</p>$$
+<!doctype html>
+<html lang="id">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding Griffiths&#39; First Four Chapters Through Only One Beautiful Question | Firman Q. S.</title>
+  <meta name="description" content="An English translation of my worked capacitor problem, with the original equation steps and figures.">
+  
+  
+  
+  
+    
+  
+  <link rel="canonical" href="http://localhost:1313/posts/griffiths-electrostatics-questions/">
+  
+  
+  <meta property="og:url" content="http://localhost:1313/id/posts/griffiths-electrostatics-questions/">
+  <meta property="og:site_name" content="Firman Q. S.">
+  <meta property="og:title" content="Understanding Griffiths&#39; First Four Chapters Through Only One Beautiful Question">
+  <meta property="og:description" content="An English translation of my worked capacitor problem, with the original equation steps and figures.">
+  <meta property="og:locale" content="id">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-26T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-26T00:00:00+00:00">
+    <meta property="article:tag" content="Physics">
+    <meta property="article:tag" content="Electrostatics">
+    <meta property="article:tag" content="Learning">
+
+  <script>
+    document.documentElement.classList.add("has-js");
+    try {
+      document.documentElement.toggleAttribute("data-contents-unpinned", localStorage.getItem("fieldnotes.contentsPinned") === "false");
+      const preferences = JSON.parse(localStorage.getItem("fieldnotes.appearance")) || {};
+      for (const key of ["theme", "text", "width"]) {
+        if (typeof preferences[key] === "string") document.documentElement.dataset[key] = preferences[key];
+      }
+    } catch {}
+  </script>
+  
+  
+  <link rel="stylesheet" href="/fieldnotes/site.min.7ed61243ee985c55c30cbf2123b971b1c20877f76d426e023cbe15f9e567ca62.css" integrity="sha256-ftYSQ&#43;6YXFXDDL8hI7lxscIId/dtQm4CPL4V&#43;eVnymI=">
+  <script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+    output: { displayAlign: 'left', displayIndent: '1.5em' },
+    loader: { load: ['ui/safe'] }
+  };
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+  
+
+<header class="site-header">
+  <div class="masthead">
+    <div class="site-identity">
+      <details class="site-menu dropdown">
+        <summary class="icon-button" aria-label="Menu utama" title="Menu utama">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </summary>
+        <div class="menu-popup">
+          <nav aria-label="Navigasi situs">
+            <strong>Menu utama</strong>
+            <a href="/id/">Beranda</a>
+            
+            
+              
+              
+              
+              
+              
+                <a href="/id/posts/">Tulisan</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/tags/">Topik</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/series/">Seri</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/projects/">Proyek</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/cv/">CV</a>
+              
+            
+          </nav>
+          <div class="saved-menu" hidden data-saved-menu><strong>Artikel tersimpan</strong><ul></ul></div>
+        </div>
+      </details>
+      <a href="/id/" class="wordmark">
+        <span>Firman Q. S.</span><small>Pengarden</small>
+      </a>
+    </div>
+    
+      <div class="masthead-search" data-suggest-index="/id/suggestions.json" data-search-for="Cari">
+        <form class="search-form" action="/id/search/" method="get" role="search" aria-label="Cari di situs ini">
+  <label class="visually-hidden" for="site-query">Cari di catatan</label>
+  <input type="search" id="site-query" name="q" placeholder="Cari di catatan" maxlength="160" required>
+  <button type="submit">Cari</button>
+</form>
+
+        <ul class="search-suggestions" id="search-suggestions" hidden></ul>
+      </div>
+    
+    <div class="header-actions">
+      <a class="header-projects" href="/id/projects/">Proyek &amp; Publikasi</a>
+      <a class="header-github" href="https://github.com/firman-qs/firman-qs.github.io">GitHub</a>
+      <nav class="site-languages" aria-label="Bahasa situs">
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <a href="/posts/griffiths-electrostatics-questions/" lang="en" hreflang="en" aria-label="English">EN</a>
+          
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <span lang="id" aria-current="true" aria-label="Bahasa Indonesia">ID</span>
+          
+        
+      </nav>
+      <details class="appearance dropdown" data-appearance hidden>
+  <summary title="Tampilan">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5 0 0 0 0 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Tampilan</span>
+  </summary>
+  <form class="menu-popup appearance-options">
+    <strong>Tampilan</strong>
+    <fieldset>
+      <legend>Teks</legend>
+      <label><input type="radio" name="text" value="small">Kecil</label>
+      <label><input type="radio" name="text" value="standard" checked>Standar</label>
+      <label><input type="radio" name="text" value="large">Besar</label>
+    </fieldset>
+    <fieldset>
+      <legend>Lebar</legend>
+      <label><input type="radio" name="width" value="standard" checked>Standar</label>
+      <label><input type="radio" name="width" value="wide">Lebar</label>
+    </fieldset>
+    <fieldset>
+      <legend>Warna</legend>
+      <label><input type="radio" name="theme" value="auto" checked>Otomatis</label>
+      <label><input type="radio" name="theme" value="light">Terang</label>
+      <label><input type="radio" name="theme" value="dark">Gelap</label>
+    </fieldset>
+  </form>
+</details>
+
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="site-main">
+    
+
+
+
+
+
+
+<div class="article-layout">
+  <header class="article-header">
+    
+    <div class="article-title-row">
+      
+        <button class="title-contents icon-button" type="button" data-title-contents aria-label="Daftar isi" title="Daftar isi" aria-controls="article-contents" aria-expanded="false" hidden>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="4" r="1"/><circle cx="2" cy="10" r="1"/><circle cx="2" cy="16" r="1"/></svg>
+        </button>
+      
+      <h1 id="article-title" lang="en">Understanding Griffiths&#39; First Four Chapters Through Only One Beautiful Question</h1>
+      
+    </div>
+    <div class="article-tabs">
+  <div class="article-tab-start"><span class="selected-tab">Artikel</span></div>
+  <div class="article-tab-end">
+    <span class="selected-tab">Baca</span>
+    <div class="article-tools" data-article-tools hidden>
+      <button type="button" data-copy-link data-copied="Tautan disalin">Tautan permanen</button>
+      <button type="button" data-print>Cetak</button>
+      <input class="permalink" type="url" aria-label="Tautan permanen" value="http://localhost:1313/id/posts/griffiths-electrostatics-questions/" data-permalink readonly hidden>
+      <span role="status" class="tool-status"></span>
+    </div>
+    
+      <button type="button" class="icon-button bookmark" data-bookmark data-url="/id/posts/griffiths-electrostatics-questions/" data-title="Understanding Griffiths&#39; First Four Chapters Through Only One Beautiful Question" data-save="Simpan artikel" data-remove="Hapus artikel tersimpan" aria-label="Simpan artikel" title="Simpan artikel" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    
+  </div>
+</div>
+
+    <div class="byline">
+      <span>Dari <a href="/id/">Firman Q. S.</a></span>
+      <time datetime="2026-10-26">26 Oktober 2026</time>
+      
+        
+          <span class="original-language">Bahasa artikel <span lang="en">English</span></span>
+        
+          
+        
+      
+    </div>
+    
+  </header>
+  
+    <aside class="article-rail" id="article-contents-rail">
+      
+      
+        <nav class="contents" id="article-contents" data-contents aria-label="Daftar isi">
+          <div class="contents-heading">
+            <strong>Daftar isi</strong>
+            
+              <button type="button" class="contents-hide" data-hide-contents hidden>sembunyikan</button>
+              <button type="button" class="contents-move" data-pin-contents hidden>pindahkan ke bilah sisi</button>
+            
+          </div>
+          <a class="contents-top" href="#top">(Atas)</a>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#example-question-1">Example Question 1.</a></li>
+        <li><a href="#answer">Answer</a></li>
+        <li><a href="#answer-a">Answer (a)</a></li>
+        <li><a href="#answer-b">Answer (b)</a></li>
+        <li><a href="#answer-c">Answer (c)</a></li>
+        <li><a href="#answer-d">Answer (d)</a></li>
+        <li><a href="#answer-e">Answer (e)</a></li>
+        <li><a href="#answer-f">Answer (f)</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      
+    </aside>
+  
+  <article class="article-body prose" aria-labelledby="article-title" lang="en">
+    <p class="article-deck">One capacitor, six connected questions</p>
+    
+    <p>We can understand the first four chapters of Griffiths&rsquo; <em>Introduction to Electrodynamics</em> through this one powerful question.</p>
+<p><em>This post is translated from my worked notes in Bahasa Indonesia, so the original figures retain their Indonesian labels: “lapisan” means “layer”, “atas” means “top”, and “bawah” means “bottom”. The decimal comma in $1{,}5$ means $1.5$.</em></p>
+<p><em>When I say “plates”, I mean the two capacitor plates, which carry charges $+\sigma$ and $-\sigma$; “layers” means the two dielectric materials between the plates.</em></p>
+<h2 id="example-question-1" tabindex="-1">Example Question 1.
+  <a class="heading-link" href="#example-question-1" aria-label="Tautan ke bagian Example Question 1.">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>The space between the two plates of a parallel-plate capacitor (Figure 1) is filled with two layers of linear dielectric material. Each layer has thickness $a$, so the total distance between the two plates is $2a$. The first layer has a dielectric constant of $2$, while the second layer has a dielectric constant of $1.5$. The free surface charge density on the upper plate is $\sigma$, while that on the lower plate is $-\sigma$.</p>
+<figure class="article-figure" style="--figure-size: 35em">
+  <div class="figure-viewer"><div class="figure-media" data-figure-scroll><a href="/images/griffiths-electrostatics/capacitor-problem.webp"><img src="/images/griffiths-electrostatics/capacitor-problem_hu_34f7367cd8338651.webp" srcset="/images/griffiths-electrostatics/capacitor-problem_hu_c9f983878a075ae5.webp 480w, /images/griffiths-electrostatics/capacitor-problem_hu_39b2efa68e644f.webp 720w, /images/griffiths-electrostatics/capacitor-problem_hu_2ff3785e5e440a5a.webp 960w, /images/griffiths-electrostatics/capacitor-problem_hu_37b2a46aa8cd1d6.webp 1280w, /images/griffiths-electrostatics/capacitor-problem_hu_bdd4dbb8e8aa3d4a.webp 1600w, /images/griffiths-electrostatics/capacitor-problem_hu_34f7367cd8338651.webp 1605w" sizes="35em" alt="The capacitor in Figure 1: two dielectric layers, each of thickness a, between plates carrying positive sigma and negative sigma. Layer 1 has relative permittivity 2, and layer 2 has relative permittivity 1.5." width="1605" height="980" loading="lazy" decoding="async" /></a></div>
+    <a class="figure-expand" href="/images/griffiths-electrostatics/capacitor-problem.webp" aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a></div><figcaption><h4>Figure 1. The problem.</h4><p>Two dielectric layers between the charged capacitor plates.</p></figcaption></figure>
+
+<p>(a) Determine the electric displacement field $\vec{\mathbf D}$ in each dielectric layer.</p>
+<p>(b) Determine the electric field $\vec{\mathbf E}$ in each dielectric layer.</p>
+<p>(c) Determine the electric polarisation $\vec{\mathbf P}$ in each dielectric layer.</p>
+<p>(d) Determine the potential difference between the two capacitor plates.</p>
+<p>(e) Determine the locations and magnitudes of all bound charges.</p>
+<p>(f) After finding all the free and bound charges in the previous parts, calculate the electric field in each dielectric layer again and show that the results agree with the answers in part (b).</p>
+<hr>
+<h2 id="answer" tabindex="-1">Answer
+  <a class="heading-link" href="#answer" aria-label="Tautan ke bagian Answer">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>There are several conventions I will establish in answering this question. Each dielectric layer has thickness $a$, so the distance between the two capacitor plates is $2a$. The dielectric constant (relative permittivity) of layer 1 is $\varepsilon_{r1}=2$ and that of layer 2 is $\varepsilon_{r2}=1.5$. Meanwhile, the free surface charge densities on the upper and lower conducting plates are</p>
+$$
 \sigma_{\text{free-top}}=+\sigma
 \qquad\text{and}\qquad
 \sigma_{\text{free-bottom}}=-\sigma.
-$$<p>Thus, the total electric field between the two plates (which passes through layers 1 and 2) points downward,</p>$$
+$$<p>Thus, the total electric field between the two plates (which passes through layers 1 and 2) points downward,</p>
+$$
 \vec{\mathbf E}=E(-\hat z).
 \tag{1}
-$$<p>Of course, the magnitude of $\vec{\mathbf E}$ passing through layer 1 differs from that passing through layer 2, because their relative permittivities differ.</p><figure class=article-figure style=--figure-size:35em><div class=figure-viewer><div class=figure-media data-figure-scroll><a href=/images/griffiths-electrostatics/two-layer-capacitor.webp><img src=/images/griffiths-electrostatics/two-layer-capacitor_hu_f00a42bb588b3802.webp srcset="/images/griffiths-electrostatics/two-layer-capacitor_hu_59ab79061468a101.webp 480w, /images/griffiths-electrostatics/two-layer-capacitor_hu_6d84d627200b0b85.webp 720w, /images/griffiths-electrostatics/two-layer-capacitor_hu_1e242ea2fc74c815.webp 960w, /images/griffiths-electrostatics/two-layer-capacitor_hu_15ea263c9721d185.webp 1280w, /images/griffiths-electrostatics/two-layer-capacitor_hu_f00a42bb588b3802.webp 1454w" sizes=35em alt="The two-layer capacitor with an upward z axis: the lower plate is at z equals zero, the interface is at z equals a, and the upper plate is at z equals two a." width=1454 height=1082 loading=lazy decoding=async></a></div><a class=figure-expand href=/images/griffiths-electrostatics/two-layer-capacitor.webp aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div><figcaption><h4>Coordinate convention.</h4><p>The upward z axis starts at the lower plate; the interface is at z = a.</p></figcaption></figure><p>We treat this capacitor as an ideal (infinite) parallel-plate capacitor, with no external electric field around it.</p><hr><h2 id=answer-a tabindex=-1>Answer (a) <a class=heading-link href=#answer-a aria-label="Answer (a)">#</a></h2><p>To answer (a), we begin with Gauss&rsquo;s law for the electric displacement field,<a class=note-reference id=ref-note-3 href=#note-3 role=doc-noteref aria-label="Read note 3">3</a><span class=sidenote id=note-3 role=note><a class=note-number href=#ref-note-3 aria-label="Back to reference 3">3</a>Can we use a spherical Gaussian surface? Yes! We can use any shape we want, at the cost of making the solution of Gauss&rsquo;s law more complicated.</span></p>$$
+$$<p>Of course, the magnitude of $\vec{\mathbf E}$ passing through layer 1 differs from that passing through layer 2, because their relative permittivities differ.</p>
+<figure class="article-figure" style="--figure-size: 35em">
+  <div class="figure-viewer"><div class="figure-media" data-figure-scroll><a href="/images/griffiths-electrostatics/two-layer-capacitor.webp"><img src="/images/griffiths-electrostatics/two-layer-capacitor_hu_f00a42bb588b3802.webp" srcset="/images/griffiths-electrostatics/two-layer-capacitor_hu_59ab79061468a101.webp 480w, /images/griffiths-electrostatics/two-layer-capacitor_hu_6d84d627200b0b85.webp 720w, /images/griffiths-electrostatics/two-layer-capacitor_hu_1e242ea2fc74c815.webp 960w, /images/griffiths-electrostatics/two-layer-capacitor_hu_15ea263c9721d185.webp 1280w, /images/griffiths-electrostatics/two-layer-capacitor_hu_f00a42bb588b3802.webp 1454w" sizes="35em" alt="The two-layer capacitor with an upward z axis: the lower plate is at z equals zero, the interface is at z equals a, and the upper plate is at z equals two a." width="1454" height="1082" loading="lazy" decoding="async" /></a></div>
+    <a class="figure-expand" href="/images/griffiths-electrostatics/two-layer-capacitor.webp" aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a></div><figcaption><h4>Coordinate convention.</h4><p>The upward z axis starts at the lower plate; the interface is at z = a.</p></figcaption></figure>
+
+<p>We treat this capacitor as an ideal (infinite) parallel-plate capacitor, with no external electric field around it.</p>
+<hr>
+<h2 id="answer-a" tabindex="-1">Answer (a)
+  <a class="heading-link" href="#answer-a" aria-label="Tautan ke bagian Answer (a)">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>To answer (a), we begin with Gauss&rsquo;s law for the electric displacement field,<a class="note-reference" id="ref-note-3" href="#note-3" role="doc-noteref" aria-label="Read note 3">3</a><span class="sidenote" id="note-3" role="note"><a class="note-number" href="#ref-note-3" aria-label="Back to reference 3">3</a>Can we use a spherical Gaussian surface? Yes! We can use any shape we want, at the cost of making the solution of Gauss&rsquo;s law more complicated.</span>
+</p>
+$$
 \oint_{\mathcal S}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}
 =Q_{\text{free-enc}}.
 \tag{2}
-$$<p>As you know, to use Gauss&rsquo;s law, we need to choose a suitable Gaussian surface that makes our calculation easier. The first way is to choose a Gaussian surface because “the book uses it; I don&rsquo;t care why” — 👀. A better way is first to identify the region where we want to calculate the field $\vec{\mathbf E}$ or $\vec{\mathbf D}$. Next, choose a Gaussian surface (a cylinder, sphere, cube, etc.) whose surface (both its symmetry and its orientation) makes it easier for us to solve $\oint_{\mathcal S}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}=Q_{\text{free-enc}}$. Ideally, we choose and position the Gaussian surface so that the field $\vec{\mathbf E}$ or $\vec{\mathbf D}$ we seek is perpendicular to every part of the Gaussian surface; or perpendicular to some parts of the Gaussian surface and parallel to others, with any remaining parts of the Gaussian surface (if any) lying in a region where the electric field is already known.</p><p><strong>Example:</strong> In this parallel-plate capacitor case, to find $\vec{\mathbf D}$ in layer 1, a pillbox (a thin cylinder) extending from inside the upper plate to layer 1 is a Gaussian surface that makes things easier for us. We know that the field produced by this ideal capacitor has only a $\hat z$ component. This means:</p><ul><li><p>$\displaystyle\int_{\substack{\text{curved}\\\text{cylinder surface}}}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}_{\substack{\text{curved}\\\text{cylinder surface}}}=0$ (because $\mathrm d\vec{\mathbf a}_{\substack{\text{curved}\\\text{cylinder surface}}}\perp\hat z$).</p></li><li><p>$\displaystyle\int_{\substack{\text{upper}\\\text{cylinder face}}}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}_{\substack{\text{upper}\\\text{cylinder face}}}=0$ (because it is inside the conductor).</p></li><li><p>$\displaystyle\int_{\substack{\text{lower}\\\text{cylinder face}}}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}_{\substack{\text{lower}\\\text{cylinder face}}}=\text{some value}$ (this surface is in layer 1 and perpendicular to $\hat z$, representing any point in layer 1 that we are looking for).</p></li><li><p>Determining $\vec{\mathbf D}$ in layer 1</p></li></ul><figure class=article-figure style=--figure-size:33em><div class=figure-viewer><div class=figure-media data-figure-scroll><a href=/images/griffiths-electrostatics/displacement-pillbox.webp><img src=/images/griffiths-electrostatics/displacement-pillbox_hu_6099f548d791f98.webp srcset="/images/griffiths-electrostatics/displacement-pillbox_hu_94008cd8e4e4614a.webp 480w, /images/griffiths-electrostatics/displacement-pillbox_hu_eb5e6d9f5ab53b19.webp 720w, /images/griffiths-electrostatics/displacement-pillbox_hu_a8b5aacb766b3d75.webp 960w, /images/griffiths-electrostatics/displacement-pillbox_hu_8836958b06f1af93.webp 1280w, /images/griffiths-electrostatics/displacement-pillbox_hu_2c157dbd41b87b94.webp 1600w, /images/griffiths-electrostatics/displacement-pillbox_hu_6099f548d791f98.webp 1662w" sizes=33em alt="A pillbox extends from inside the upper conducting plate into layer 1. Its cross-sectional area is A." width=1662 height=946 loading=lazy decoding=async></a></div><a class=figure-expand href=/images/griffiths-electrostatics/displacement-pillbox.webp aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div><figcaption><h4>Layer 1.</h4><p>The Gaussian pillbox crosses the upper conducting plate.</p></figcaption></figure><p>Let us use the pillbox surface shown in the figure. The upper face of the pillbox is inside the upper conducting plate, while its lower face is inside layer 1. The cross-sectional area of the pillbox is $A$. Using Equation 2 and splitting it into three surface parts:</p><section class=tufte-wide aria-label="Electrostatics derivation"><div class=wide-scroll tabindex=0 role=region aria-label="Electrostatics derivation">$$
+$$<p>As you know, to use Gauss&rsquo;s law, we need to choose a suitable Gaussian surface that makes our calculation easier. The first way is to choose a Gaussian surface because “the book uses it; I don&rsquo;t care why” — 👀. A better way is first to identify the region where we want to calculate the field $\vec{\mathbf E}$ or $\vec{\mathbf D}$. Next, choose a Gaussian surface (a cylinder, sphere, cube, etc.) whose surface (both its symmetry and its orientation) makes it easier for us to solve $\oint_{\mathcal S}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}=Q_{\text{free-enc}}$. Ideally, we choose and position the Gaussian surface so that the field $\vec{\mathbf E}$ or $\vec{\mathbf D}$ we seek is perpendicular to every part of the Gaussian surface; or perpendicular to some parts of the Gaussian surface and parallel to others, with any remaining parts of the Gaussian surface (if any) lying in a region where the electric field is already known.</p>
+<p><strong>Example:</strong> In this parallel-plate capacitor case, to find $\vec{\mathbf D}$ in layer 1, a pillbox (a thin cylinder) extending from inside the upper plate to layer 1 is a Gaussian surface that makes things easier for us. We know that the field produced by this ideal capacitor has only a $\hat z$ component. This means:</p>
+<ul>
+<li>
+<p>$\displaystyle\int_{\substack{\text{curved}\\\text{cylinder surface}}}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}_{\substack{\text{curved}\\\text{cylinder surface}}}=0$ (because $\mathrm d\vec{\mathbf a}_{\substack{\text{curved}\\\text{cylinder surface}}}\perp\hat z$).</p>
+</li>
+<li>
+<p>$\displaystyle\int_{\substack{\text{upper}\\\text{cylinder face}}}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}_{\substack{\text{upper}\\\text{cylinder face}}}=0$ (because it is inside the conductor).</p>
+</li>
+<li>
+<p>$\displaystyle\int_{\substack{\text{lower}\\\text{cylinder face}}}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}_{\substack{\text{lower}\\\text{cylinder face}}}=\text{some value}$ (this surface is in layer 1 and perpendicular to $\hat z$, representing any point in layer 1 that we are looking for).</p>
+</li>
+<li>
+<p>Determining $\vec{\mathbf D}$ in layer 1</p>
+</li>
+</ul>
+<figure class="article-figure" style="--figure-size: 33em">
+  <div class="figure-viewer"><div class="figure-media" data-figure-scroll><a href="/images/griffiths-electrostatics/displacement-pillbox.webp"><img src="/images/griffiths-electrostatics/displacement-pillbox_hu_6099f548d791f98.webp" srcset="/images/griffiths-electrostatics/displacement-pillbox_hu_94008cd8e4e4614a.webp 480w, /images/griffiths-electrostatics/displacement-pillbox_hu_eb5e6d9f5ab53b19.webp 720w, /images/griffiths-electrostatics/displacement-pillbox_hu_a8b5aacb766b3d75.webp 960w, /images/griffiths-electrostatics/displacement-pillbox_hu_8836958b06f1af93.webp 1280w, /images/griffiths-electrostatics/displacement-pillbox_hu_2c157dbd41b87b94.webp 1600w, /images/griffiths-electrostatics/displacement-pillbox_hu_6099f548d791f98.webp 1662w" sizes="33em" alt="A pillbox extends from inside the upper conducting plate into layer 1. Its cross-sectional area is A." width="1662" height="946" loading="lazy" decoding="async" /></a></div>
+    <a class="figure-expand" href="/images/griffiths-electrostatics/displacement-pillbox.webp" aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a></div><figcaption><h4>Layer 1.</h4><p>The Gaussian pillbox crosses the upper conducting plate.</p></figcaption></figure>
+
+<p>Let us use the pillbox surface shown in the figure. The upper face of the pillbox is inside the upper conducting plate, while its lower face is inside layer 1. The cross-sectional area of the pillbox is $A$. Using Equation 2 and splitting it into three surface parts:</p>
+<section class="tufte-wide" aria-label="Electrostatics derivation">
+  <div class="wide-scroll" tabindex="0" role="region" aria-label="Electrostatics derivation">$$
 \begin{aligned}
 \oint_{\mathcal S}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}
 &=Q_{\text{free-enc}}\\[6pt]
@@ -55,9 +379,25 @@ D(-\hat z)\bullet(-\hat z)\,\mathrm da
 DA&=\sigma A\\
 D&=\sigma.
 \end{aligned}
-$$</div></section><p>Since the electric field inside this capacitor points in the $-\hat z$ direction,</p>$$
+$$</div>
+  
+</section>
+
+<p>Since the electric field inside this capacitor points in the $-\hat z$ direction,</p>
+$$
 \boxed{\vec{\mathbf D}_1=\sigma(-\hat z)}
-$$<ul><li>Determining $\vec{\mathbf D}$ in layer 2</li></ul><figure class=article-figure style=--figure-size:33em><div class=figure-viewer><div class=figure-media data-figure-scroll><a href=/images/griffiths-electrostatics/displacement-pillbox-layer-2.webp><img src=/images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_6779b737c0bce9f6.webp srcset="/images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_9ba5f7d4a3e043e5.webp 480w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_db191980fc5bb252.webp 720w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_316429411fb67791.webp 960w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_fd08c30ee4d73628.webp 1280w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_53d81936ca34780a.webp 1600w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_6779b737c0bce9f6.webp 1662w" sizes=33em alt="A pillbox extends upward from inside the lower conducting plate into the lower dielectric layer." width=1662 height=946 loading=lazy decoding=async></a></div><a class=figure-expand href=/images/griffiths-electrostatics/displacement-pillbox-layer-2.webp aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div><figcaption><h4>Layer 2.</h4><p>The Gaussian pillbox crosses the lower conducting plate.</p></figcaption></figure><p>For layer 2, we use a pillbox whose lower face is inside the lower conducting plate, while its upper face is in layer 2. In the same way as before:</p><section class=tufte-wide aria-label="Electrostatics derivation"><div class=wide-scroll tabindex=0 role=region aria-label="Electrostatics derivation">$$
+$$<ul>
+<li>Determining $\vec{\mathbf D}$ in layer 2</li>
+</ul>
+<figure class="article-figure" style="--figure-size: 33em">
+  <div class="figure-viewer"><div class="figure-media" data-figure-scroll><a href="/images/griffiths-electrostatics/displacement-pillbox-layer-2.webp"><img src="/images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_6779b737c0bce9f6.webp" srcset="/images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_9ba5f7d4a3e043e5.webp 480w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_db191980fc5bb252.webp 720w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_316429411fb67791.webp 960w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_fd08c30ee4d73628.webp 1280w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_53d81936ca34780a.webp 1600w, /images/griffiths-electrostatics/displacement-pillbox-layer-2_hu_6779b737c0bce9f6.webp 1662w" sizes="33em" alt="A pillbox extends upward from inside the lower conducting plate into the lower dielectric layer." width="1662" height="946" loading="lazy" decoding="async" /></a></div>
+    <a class="figure-expand" href="/images/griffiths-electrostatics/displacement-pillbox-layer-2.webp" aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a></div><figcaption><h4>Layer 2.</h4><p>The Gaussian pillbox crosses the lower conducting plate.</p></figcaption></figure>
+
+<p>For layer 2, we use a pillbox whose lower face is inside the lower conducting plate, while its upper face is in layer 2. In the same way as before:</p>
+<section class="tufte-wide" aria-label="Electrostatics derivation">
+  <div class="wide-scroll" tabindex="0" role="region" aria-label="Electrostatics derivation">$$
 \begin{aligned}
 \oint_{\mathcal S}\vec{\mathbf D}\bullet\mathrm d\vec{\mathbf a}
 &=Q_{\text{free-enc}}\\[6pt]
@@ -78,51 +418,106 @@ D(-\hat z)\bullet(\hat z)\,\mathrm da
 -DA&=-\sigma A\\
 D&=\sigma.
 \end{aligned}
-$$</div></section><p>Since the electric field inside this capacitor points in the $-\hat z$ direction,</p>$$
+$$</div>
+  
+</section>
+
+<p>Since the electric field inside this capacitor points in the $-\hat z$ direction,</p>
+$$
 \boxed{\vec{\mathbf D}_2=\sigma(-\hat z)}
-$$<hr><h2 id=answer-b tabindex=-1>Answer (b) <a class=heading-link href=#answer-b aria-label="Answer (b)">#</a></h2><p>For a uniform linear dielectric material, its polarisation is proportional to the electric field: $\vec{\mathbf P}=\varepsilon_0\chi_e\vec{\mathbf E}$. From the definition</p>$$
+$$<hr>
+<h2 id="answer-b" tabindex="-1">Answer (b)
+  <a class="heading-link" href="#answer-b" aria-label="Tautan ke bagian Answer (b)">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>For a uniform linear dielectric material, its polarisation is proportional to the electric field: $\vec{\mathbf P}=\varepsilon_0\chi_e\vec{\mathbf E}$. From the definition</p>
+$$
 \vec{\mathbf D}\equiv\varepsilon_0\vec{\mathbf E}+\vec{\mathbf P}
 \tag{3}
-$$<p>we have</p>$$
+$$<p>we have</p>
+$$
 \vec{\mathbf D}
 =\varepsilon_0\vec{\mathbf E}+\varepsilon_0\chi_e\vec{\mathbf E}
 =\varepsilon_0(1+\chi_e)\vec{\mathbf E},
-$$<p>with $(1+\chi_e)=\varepsilon_r$. Thus,</p>$$
+$$<p>with $(1+\chi_e)=\varepsilon_r$. Thus,</p>
+$$
 \vec{\mathbf D}=\varepsilon_0\varepsilon_r\vec{\mathbf E}
 \quad\Rightarrow\quad
 \vec{\mathbf E}=\frac{1}{\varepsilon_0\varepsilon_r}\vec{\mathbf D}.
 \tag{4}
-$$<p>We will use Equation 4 to find $\vec{\mathbf E}$ from the information about $\vec{\mathbf D}$ that we obtained in (a).</p><ul><li>$\vec{\mathbf E}$ in layer 1:</li></ul>$$
+$$<p>We will use Equation 4 to find $\vec{\mathbf E}$ from the information about $\vec{\mathbf D}$ that we obtained in (a).</p>
+<ul>
+<li>$\vec{\mathbf E}$ in layer 1:</li>
+</ul>
+$$
 \vec{\mathbf E}_1
 =\frac{1}{\varepsilon_0\varepsilon_{r1}}\vec{\mathbf D}_1
 =\boxed{\frac{\sigma}{2\varepsilon_0}(-\hat z)}
-$$<ul><li>$\vec{\mathbf E}$ in layer 2:</li></ul>$$
+$$<ul>
+<li>$\vec{\mathbf E}$ in layer 2:</li>
+</ul>
+$$
 \vec{\mathbf E}_2
 =\frac{1}{\varepsilon_0\varepsilon_{r2}}\vec{\mathbf D}_2
 =\frac{\sigma}{1.5\varepsilon_0}(-\hat z)
 =\boxed{\frac{2\sigma}{3\varepsilon_0}(-\hat z)}
-$$<p><em>Physically, a dielectric material becomes polarised when exposed to an external electric field. This polarisation produces bound charges that generate an additional field in the direction opposite to the external field (the field from the capacitor plates). Layer 1 has a larger relative permittivity, so it gives a stronger polarisation response and a greater reduction in the electric field. That&rsquo;s why: $\varepsilon_{r1}>\varepsilon_{r2}\Rightarrow|\vec{\mathbf E}_1|<|\vec{\mathbf E}_2|$.</em></p><hr><h2 id=answer-c tabindex=-1>Answer (c) <a class=heading-link href=#answer-c aria-label="Answer (c)">#</a></h2><p>To answer (c), we only need to use the information about $\vec{\mathbf D}$ and $\vec{\mathbf E}$ provided by (a) and (b), substituting it into Equation 3.</p><ul><li>Polarisation of slab 1</li></ul>$$
+$$<p><em>Physically, a dielectric material becomes polarised when exposed to an external electric field. This polarisation produces bound charges that generate an additional field in the direction opposite to the external field (the field from the capacitor plates). Layer 1 has a larger relative permittivity, so it gives a stronger polarisation response and a greater reduction in the electric field. That&rsquo;s why: $\varepsilon_{r1}>\varepsilon_{r2}\Rightarrow|\vec{\mathbf E}_1|<|\vec{\mathbf E}_2|$.</em></p>
+<hr>
+<h2 id="answer-c" tabindex="-1">Answer (c)
+  <a class="heading-link" href="#answer-c" aria-label="Tautan ke bagian Answer (c)">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>To answer (c), we only need to use the information about $\vec{\mathbf D}$ and $\vec{\mathbf E}$ provided by (a) and (b), substituting it into Equation 3.</p>
+<ul>
+<li>Polarisation of slab 1</li>
+</ul>
+$$
 \vec{\mathbf P}_1
 =\vec{\mathbf D}_1-\varepsilon_0\vec{\mathbf E}_1
 =\sigma(-\hat z)-\varepsilon_0\left(\frac{\sigma}{2\varepsilon_0}\right)(-\hat z)
 =\boxed{\frac{\sigma}{2}(-\hat z)}
-$$<ul><li>Polarisation of slab 2</li></ul>$$
+$$<ul>
+<li>Polarisation of slab 2</li>
+</ul>
+$$
 \vec{\mathbf P}_2
 =\vec{\mathbf D}_2-\varepsilon_0\vec{\mathbf E}_2
 =\sigma(-\hat z)-\varepsilon_0\left(\frac{2\sigma}{3\varepsilon_0}\right)(-\hat z)
 =\boxed{\frac{\sigma}{3}(-\hat z)}
-$$<p>Both polarisation vectors point toward $-\hat z$ (downward). This means that the positive parts of the dipoles inside the dielectric slab tend to gather on the lower side of the layer, while the negative parts gather on the upper side of each dielectric layer. Notice also that $|\vec{\mathbf P}_1|>|\vec{\mathbf P}_2|$, which shows that layer 1 gives a stronger polarisation response.</p><hr><h2 id=answer-d tabindex=-1>Answer (d) <a class=heading-link href=#answer-d aria-label="Answer (d)">#</a></h2><p>We are asked to obtain the potential difference. Here, potential difference means the difference between the values of the potential at $V(\vec{\mathbf r}=\text{position of plate 1})$ and $V(\vec{\mathbf r}=\text{position of plate 2})$. To solve (d), we can use the definition of potential,</p>$$
+$$<p>Both polarisation vectors point toward $-\hat z$ (downward). This means that the positive parts of the dipoles inside the dielectric slab tend to gather on the lower side of the layer, while the negative parts gather on the upper side of each dielectric layer. Notice also that $|\vec{\mathbf P}_1|>|\vec{\mathbf P}_2|$, which shows that layer 1 gives a stronger polarisation response.</p>
+<hr>
+<h2 id="answer-d" tabindex="-1">Answer (d)
+  <a class="heading-link" href="#answer-d" aria-label="Tautan ke bagian Answer (d)">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>We are asked to obtain the potential difference. Here, potential difference means the difference between the values of the potential at $V(\vec{\mathbf r}=\text{position of plate 1})$ and $V(\vec{\mathbf r}=\text{position of plate 2})$. To solve (d), we can use the definition of potential,</p>
+$$
 V(\vec{\mathbf r})\equiv-\int_{\mathcal O}^{\vec{\mathbf r}}
 \vec{\mathbf E}\bullet\mathrm d\vec{\mathbf l}
 \tag{5}
-$$<p>However, we need to determine the reference point $\mathcal O$. In most electrostatics problems, we use $\mathcal O=\infty$ as a convention, much as we use “metres above sea level” to measure the elevation of a place. Usually, we then set the point $\mathcal O=\infty$ as the point of zero potential (choosing the reference point $\mathcal O$ is the same as choosing the point where $V$ will be zero). I will show that choosing any point $\mathcal O$ will still give the same result in this case.</p><p><strong>In this part, we will solve (d) by setting the point $\mathcal O$ at $z=0$ (at the lower plate).</strong> This means</p>$$
+$$<p>However, we need to determine the reference point $\mathcal O$. In most electrostatics problems, we use $\mathcal O=\infty$ as a convention, much as we use “metres above sea level” to measure the elevation of a place. Usually, we then set the point $\mathcal O=\infty$ as the point of zero potential (choosing the reference point $\mathcal O$ is the same as choosing the point where $V$ will be zero). I will show that choosing any point $\mathcal O$ will still give the same result in this case.</p>
+<p><strong>In this part, we will solve (d) by setting the point $\mathcal O$ at $z=0$ (at the lower plate).</strong> This means</p>
+$$
 V(z=0)=0.
-$$<p>From Equation 5 (here we use $z$ because the electric field in this system has only a $\hat z$ component. Thus $\mathrm d\vec{\mathbf l}=\mathrm d\vec{\mathbf z}=\mathrm dz\,\hat z$),</p>$$
+$$<p>From Equation 5 (here we use $z$ because the electric field in this system has only a $\hat z$ component. Thus $\mathrm d\vec{\mathbf l}=\mathrm d\vec{\mathbf z}=\mathrm dz\,\hat z$),</p>
+$$
 V(z)=-\int_0^z\vec{\mathbf E}(z)\bullet\hat z\,\mathrm dz.
 \tag{6}
-$$<p>Since we have set the lower plate as the zero reference point, the <strong>potential at the lower plate</strong> is</p>$$
+$$<p>Since we have set the lower plate as the zero reference point, the <strong>potential at the lower plate</strong> is</p>
+$$
 \boxed{V_{\text{bottom}}=V(z=0)=0}
-$$<p><strong>For the potential at the upper plate</strong>, we need to calculate $\int_0^{z=a}\vec{\mathbf E}_2\bullet\hat z\,\mathrm dz$ (while passing through layer 2), followed by $\int_a^{z=2a}\vec{\mathbf E}_1\bullet\hat z\,\mathrm dz$ (while passing through layer 1), separately because $\vec{\mathbf E}_1\ne\vec{\mathbf E}_2$. Thus,</p><section class=tufte-wide aria-label="Electrostatics derivation"><div class=wide-scroll tabindex=0 role=region aria-label="Electrostatics derivation">$$
+$$<p><strong>For the potential at the upper plate</strong>, we need to calculate $\int_0^{z=a}\vec{\mathbf E}_2\bullet\hat z\,\mathrm dz$ (while passing through layer 2), followed by $\int_a^{z=2a}\vec{\mathbf E}_1\bullet\hat z\,\mathrm dz$ (while passing through layer 1), separately because $\vec{\mathbf E}_1\ne\vec{\mathbf E}_2$. Thus,</p>
+<section class="tufte-wide" aria-label="Electrostatics derivation">
+  <div class="wide-scroll" tabindex="0" role="region" aria-label="Electrostatics derivation">$$
 \begin{aligned}
 V_{\text{top}}=V(z=2a)
 &=-\int_0^{z=2a}\vec{\mathbf E}(z)\bullet\hat z\,\mathrm dz\\[6pt]
@@ -135,17 +530,26 @@ V_{\text{top}}=V(z=2a)
 &=\frac{2\sigma}{3\varepsilon_0}a+\frac{\sigma}{2\varepsilon_0}a\\[6pt]
 &=\boxed{\frac{7\sigma a}{6\varepsilon_0}}
 \end{aligned}
-$$</div></section><p>The potential difference between the upper and lower plates is therefore</p>$$
+$$</div>
+  
+</section>
+
+<p>The potential difference between the upper and lower plates is therefore</p>
+$$
 \Delta V=V_{\text{top}}-V_{\text{bottom}}
 =\frac{7\sigma a}{6\varepsilon_0}-0
 =\boxed{\frac{7\sigma a}{6\varepsilon_0}}
-$$<hr><p><strong>Next, we will try to solve (d) by choosing a point $\mathcal C$ somewhere in layer 2.</strong> We will show that the result is the same as the one above. So,</p>$$
+$$<hr>
+<p><strong>Next, we will try to solve (d) by choosing a point $\mathcal C$ somewhere in layer 2.</strong> We will show that the result is the same as the one above. So,</p>
+$$
 \mathcal O\equiv\mathcal C
 \quad\text{where}\quad
 0\lt\mathcal C\lt a
 \quad\text{and}\quad
 V(\mathcal C)\equiv0.
-$$<p>With this reference point, the potential at the lower plate is</p><section class=tufte-wide aria-label="Electrostatics derivation"><div class=wide-scroll tabindex=0 role=region aria-label="Electrostatics derivation">$$
+$$<p>With this reference point, the potential at the lower plate is</p>
+<section class="tufte-wide" aria-label="Electrostatics derivation">
+  <div class="wide-scroll" tabindex="0" role="region" aria-label="Electrostatics derivation">$$
 \begin{aligned}
 V_{\text{bottom}}=V(z=0)
 &=-\int_{\mathcal C}^{z=0}\vec{\mathbf E}_2\bullet\hat z\,\mathrm dz\\[6pt]
@@ -153,7 +557,13 @@ V_{\text{bottom}}=V(z=0)
 &=\frac{2\sigma}{3\varepsilon_0}(0-\mathcal C)\\[6pt]
 &=\boxed{-\frac{2\sigma}{3\varepsilon_0}\mathcal C.}
 \end{aligned}
-$$</div></section><p>Meanwhile, the potential at the upper plate is</p><section class=tufte-wide aria-label="Electrostatics derivation"><div class=wide-scroll tabindex=0 role=region aria-label="Electrostatics derivation">$$
+$$</div>
+  
+</section>
+
+<p>Meanwhile, the potential at the upper plate is</p>
+<section class="tufte-wide" aria-label="Electrostatics derivation">
+  <div class="wide-scroll" tabindex="0" role="region" aria-label="Electrostatics derivation">$$
 \begin{aligned}
 V_{\text{top}}=V(z=2a)
 &=-\int_{\mathcal C}^{z=2a}\vec{\mathbf E}(z)\bullet\hat z\,\mathrm dz\\[6pt]
@@ -165,45 +575,106 @@ V_{\text{top}}=V(z=2a)
 +\frac{\sigma}{2\varepsilon_0}\int_a^{2a}\mathrm dz\\[6pt]
 &=\boxed{\frac{2\sigma}{3\varepsilon_0}(a-\mathcal C)+\frac{\sigma}{2\varepsilon_0}a.}
 \end{aligned}
-$$</div></section><p>Thus, the potential difference is</p>$$
+$$</div>
+  
+</section>
+
+<p>Thus, the potential difference is</p>
+$$
 \Delta V=V_{\text{top}}-V_{\text{bottom}}
 =\left[\frac{2\sigma}{3\varepsilon_0}(a-\mathcal C)+\frac{\sigma}{2\varepsilon_0}a\right]
 -\left[-\frac{2\sigma}{3\varepsilon_0}\mathcal C\right]
 =\boxed{\frac{7\sigma a}{6\varepsilon_0}}
-$$<p><em>The result is the same. Try using another reference point and integrating with the limits reversed; check the result!</em></p><hr><h2 id=answer-e tabindex=-1>Answer (e) <a class=heading-link href=#answer-e aria-label="Answer (e)">#</a></h2><p>In (c), we obtained $\vec{\mathbf P}_1$ and $\vec{\mathbf P}_2$. Both polarisation vectors point downward ($-\hat z$), toward the lower plate/negative plate. Physically, polarisation describes the electric dipole moment per unit volume of a dielectric. When the capacitor produces a downward electric field, the positive and negative bound charges in the dielectric shift slightly relative to each other, producing microscopic electric dipoles aligned with that field. Although these microscopic dipoles are distributed throughout the dielectric, their positive and negative charges largely cancel each other (rather than being absent) inside the material. Mathematically, we can show this with</p>$$
+$$<p><em>The result is the same. Try using another reference point and integrating with the limits reversed; check the result!</em></p>
+<hr>
+<h2 id="answer-e" tabindex="-1">Answer (e)
+  <a class="heading-link" href="#answer-e" aria-label="Tautan ke bagian Answer (e)">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>In (c), we obtained $\vec{\mathbf P}_1$ and $\vec{\mathbf P}_2$. Both polarisation vectors point downward ($-\hat z$), toward the lower plate/negative plate. Physically, polarisation describes the electric dipole moment per unit volume of a dielectric. When the capacitor produces a downward electric field, the positive and negative bound charges in the dielectric shift slightly relative to each other, producing microscopic electric dipoles aligned with that field. Although these microscopic dipoles are distributed throughout the dielectric, their positive and negative charges largely cancel each other (rather than being absent) inside the material. Mathematically, we can show this with</p>
+$$
 \rho_b=-\nabla\bullet\vec{\mathbf P}.
-$$<p>Since the polarisation in each dielectric ($\vec{\mathbf P}_1$ and $\vec{\mathbf P}_2$) is uniform,</p>$$
+$$<p>Since the polarisation in each dielectric ($\vec{\mathbf P}_1$ and $\vec{\mathbf P}_2$) is uniform,</p>
+$$
 \rho_{b1}=-\nabla\bullet\vec{\mathbf P}_1=0
 \qquad\text{and}\qquad
 \rho_{b2}=-\nabla\bullet\vec{\mathbf P}_2=0.
-$$<p>The divergence of a constant is zero.</p><p>However, at the material&rsquo;s surface, this cancellation is incomplete, so bound surface charge can appear. It is this bound surface charge density that we need to find. Mathematically,</p>$$
+$$<p>The divergence of a constant is zero.</p>
+<p>However, at the material&rsquo;s surface, this cancellation is incomplete, so bound surface charge can appear. It is this bound surface charge density that we need to find. Mathematically,</p>
+$$
 \sigma_b=\vec{\mathbf P}\bullet\hat n
 \tag{7}
-$$<p>where $\hat n$ is the outward normal vector of the dielectric slab.</p><figure class="tufte-wide article-figure" style=--figure-size:42em><div class=figure-viewer><div class=figure-media data-figure-scroll><a href=/images/griffiths-electrostatics/polarisation-bound-charge.webp><img src=/images/griffiths-electrostatics/polarisation-bound-charge_hu_93388ba924e53e36.webp srcset="/images/griffiths-electrostatics/polarisation-bound-charge_hu_47e608810272ba34.webp 480w, /images/griffiths-electrostatics/polarisation-bound-charge_hu_df45643d21a7d5a0.webp 720w, /images/griffiths-electrostatics/polarisation-bound-charge_hu_f641cd26106e571b.webp 960w, /images/griffiths-electrostatics/polarisation-bound-charge_hu_a31c63ff4ed79745.webp 1280w, /images/griffiths-electrostatics/polarisation-bound-charge_hu_93388ba924e53e36.webp 1579w" sizes=42em alt="The original diagram of polarisation, bound surface charges, and outward normals on both dielectric slabs." width=1579 height=996 loading=lazy decoding=async></a></div><a class=figure-expand href=/images/griffiths-electrostatics/polarisation-bound-charge.webp aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div><figcaption><strong>Bound charges and normals.</strong> The original diagram from my worked notes.</figcaption></figure><ul><li>At the upper surface of slab 1,</li></ul>$$
+$$<p>where $\hat n$ is the outward normal vector of the dielectric slab.</p>
+<figure class="tufte-wide article-figure" style="--figure-size: 42em">
+  <div class="figure-viewer"><div class="figure-media" data-figure-scroll><a href="/images/griffiths-electrostatics/polarisation-bound-charge.webp"><img src="/images/griffiths-electrostatics/polarisation-bound-charge_hu_93388ba924e53e36.webp" srcset="/images/griffiths-electrostatics/polarisation-bound-charge_hu_47e608810272ba34.webp 480w, /images/griffiths-electrostatics/polarisation-bound-charge_hu_df45643d21a7d5a0.webp 720w, /images/griffiths-electrostatics/polarisation-bound-charge_hu_f641cd26106e571b.webp 960w, /images/griffiths-electrostatics/polarisation-bound-charge_hu_a31c63ff4ed79745.webp 1280w, /images/griffiths-electrostatics/polarisation-bound-charge_hu_93388ba924e53e36.webp 1579w" sizes="42em" alt="The original diagram of polarisation, bound surface charges, and outward normals on both dielectric slabs." width="1579" height="996" loading="lazy" decoding="async" /></a></div>
+    <a class="figure-expand" href="/images/griffiths-electrostatics/polarisation-bound-charge.webp" aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a></div>
+  <figcaption><strong>Bound charges and normals.</strong> The original diagram from my worked notes.</figcaption>
+</figure>
+
+<ul>
+<li>At the upper surface of slab 1,</li>
+</ul>
+$$
 \sigma_{b1\text{-top}}
 =\vec{\mathbf P}_1\bullet\hat n_{1\text{-top}}
 =\frac{\sigma}{2}(-\hat z)\bullet(\hat z)
 =\boxed{-\frac{\sigma}{2}}.
-$$<ul><li>At the lower surface of slab 1,</li></ul>$$
+$$<ul>
+<li>At the lower surface of slab 1,</li>
+</ul>
+$$
 \sigma_{b1\text{-bottom}}
 =\vec{\mathbf P}_1\bullet\hat n_{1\text{-bottom}}
 =\frac{\sigma}{2}(-\hat z)\bullet(-\hat z)
 =\boxed{\frac{\sigma}{2}}.
-$$<ul><li>At the upper surface of slab 2,</li></ul>$$
+$$<ul>
+<li>At the upper surface of slab 2,</li>
+</ul>
+$$
 \sigma_{b2\text{-top}}
 =\vec{\mathbf P}_2\bullet\hat n_{2\text{-top}}
 =\frac{\sigma}{3}(-\hat z)\bullet(\hat z)
 =\boxed{-\frac{\sigma}{3}}.
-$$<ul><li>At the lower surface of slab 2,</li></ul>$$
+$$<ul>
+<li>At the lower surface of slab 2,</li>
+</ul>
+$$
 \sigma_{b2\text{-bottom}}
 =\vec{\mathbf P}_2\bullet\hat n_{2\text{-bottom}}
 =\frac{\sigma}{3}(-\hat z)\bullet(-\hat z)
 =\boxed{\frac{\sigma}{3}}.
-$$<hr><h2 id=answer-f tabindex=-1>Answer (f) <a class=heading-link href=#answer-f aria-label="Answer (f)">#</a></h2><p>In problem (f), we use Gauss&rsquo;s law</p>$$
+$$<hr>
+<h2 id="answer-f" tabindex="-1">Answer (f)
+  <a class="heading-link" href="#answer-f" aria-label="Tautan ke bagian Answer (f)">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>In problem (f), we use Gauss&rsquo;s law</p>
+$$
 \oint_{\mathcal S}\vec{\mathbf E}\bullet\mathrm d\vec{\mathbf a}
 =\frac{1}{\varepsilon_0}Q_{\text{enc}},
 \tag{8}
-$$<p>where $Q_{\text{enc}}=Q_{\text{free-enc}}+Q_{\text{bound-enc}}$.</p><figure class="tufte-wide article-figure" style=--figure-size:48em><div class=figure-viewer><div class=figure-media data-figure-scroll><a href=/images/griffiths-electrostatics/electric-field-pillboxes.webp><img src=/images/griffiths-electrostatics/electric-field-pillboxes_hu_870bd9a795b83930.webp srcset="/images/griffiths-electrostatics/electric-field-pillboxes_hu_a5c9a870483b8c12.webp 480w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_af1a0da1e5a5ca1c.webp 720w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_e782a3d377466701.webp 960w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_a0e6717270645559.webp 1280w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_aec52cdd0c4fa149.webp 1600w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_870bd9a795b83930.webp 1816w" sizes=48em alt="The original diagram of Gaussian surfaces (i) and (ii), together with the free and bound surface charges." width=1816 height=866 loading=lazy decoding=async></a></div><a class=figure-expand href=/images/griffiths-electrostatics/electric-field-pillboxes.webp aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div><figcaption><strong>Free and bound charges.</strong> Gaussian surfaces (i) and (ii) used to recover the electric field.</figcaption></figure><ul><li>The field inside slab 1 using Gaussian surface (i),</li></ul><section class=tufte-wide aria-label="Electrostatics derivation"><div class=wide-scroll tabindex=0 role=region aria-label="Electrostatics derivation">$$
+$$<p>where $Q_{\text{enc}}=Q_{\text{free-enc}}+Q_{\text{bound-enc}}$.</p>
+<figure class="tufte-wide article-figure" style="--figure-size: 48em">
+  <div class="figure-viewer"><div class="figure-media" data-figure-scroll><a href="/images/griffiths-electrostatics/electric-field-pillboxes.webp"><img src="/images/griffiths-electrostatics/electric-field-pillboxes_hu_870bd9a795b83930.webp" srcset="/images/griffiths-electrostatics/electric-field-pillboxes_hu_a5c9a870483b8c12.webp 480w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_af1a0da1e5a5ca1c.webp 720w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_e782a3d377466701.webp 960w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_a0e6717270645559.webp 1280w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_aec52cdd0c4fa149.webp 1600w, /images/griffiths-electrostatics/electric-field-pillboxes_hu_870bd9a795b83930.webp 1816w" sizes="48em" alt="The original diagram of Gaussian surfaces (i) and (ii), together with the free and bound surface charges." width="1816" height="866" loading="lazy" decoding="async" /></a></div>
+    <a class="figure-expand" href="/images/griffiths-electrostatics/electric-field-pillboxes.webp" aria-label="Buka gambar ukuran penuh" title="Buka gambar ukuran penuh">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 4H4v12h12v-4m-6-8h6v6m0-6-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a></div>
+  <figcaption><strong>Free and bound charges.</strong> Gaussian surfaces (i) and (ii) used to recover the electric field.</figcaption>
+</figure>
+
+<ul>
+<li>The field inside slab 1 using Gaussian surface (i),</li>
+</ul>
+<section class="tufte-wide" aria-label="Electrostatics derivation">
+  <div class="wide-scroll" tabindex="0" role="region" aria-label="Electrostatics derivation">$$
 \begin{aligned}
 \oint_{\mathcal S}\vec{\mathbf E}\bullet\mathrm d\vec{\mathbf a}
 &=\frac{1}{\varepsilon_0}Q_{\text{enc}}\\[6pt]
@@ -218,9 +689,18 @@ $$<p>where $Q_{\text{enc}}=Q_{\text{free-enc}}+Q_{\text{bound-enc}}$.</p><figure
 &=\frac{1}{\varepsilon_0}\left(\sigma-\frac{\sigma}{2}\right)A\\[6pt]
 E&=\frac{\sigma}{2\varepsilon_0}
 \end{aligned}
-$$</div></section><p>Thus,</p>$$
+$$</div>
+  
+</section>
+
+<p>Thus,</p>
+$$
 \boxed{\vec{\mathbf E}_1=\frac{\sigma}{2\varepsilon_0}(-\hat z)}
-$$<ul><li>The field inside slab 2 using Gaussian surface (ii),</li></ul><section class=tufte-wide aria-label="Electrostatics derivation"><div class=wide-scroll tabindex=0 role=region aria-label="Electrostatics derivation">$$
+$$<ul>
+<li>The field inside slab 2 using Gaussian surface (ii),</li>
+</ul>
+<section class="tufte-wide" aria-label="Electrostatics derivation">
+  <div class="wide-scroll" tabindex="0" role="region" aria-label="Electrostatics derivation">$$
 \begin{aligned}
 \oint_{\mathcal S}\vec{\mathbf E}\bullet\mathrm d\vec{\mathbf a}
 &=\frac{1}{\varepsilon_0}Q_{\text{enc}}\\[6pt]
@@ -235,7 +715,41 @@ E(-\hat z)\bullet(\hat z)A+0+0
 &=\frac{1}{\varepsilon_0}\left(\frac{\sigma}{3}-\sigma\right)A\\[6pt]
 -E&=-\frac{2\sigma}{3\varepsilon_0}
 \end{aligned}
-$$</div></section><p>Thus,</p>$$
+$$</div>
+  
+</section>
+
+<p>Thus,</p>
+$$
 \boxed{\vec{\mathbf E}_2=\frac{2\sigma}{3\varepsilon_0}(-\hat z)}
-$$<section class=article-related lang=id><h2>Lihat juga</h2><ul><li><a href=/id/posts/kapan-data-dibuang/ lang=id>Kapan Data Pengukuran Boleh Dibuang?</a></li><li><a href=/id/posts/menuliskan-hasil-pengukuran/ lang=id>Menuliskan Hasil Pengukuran: Ketidakpastian dan Angka Penting</a></li><li><a href=/id/posts/lol-license/ lang=en>All Rights Unreserved: The LOL License</a></li><li><a href=/id/posts/how-maxwell-fixed-amperes-law/ lang=en>How Maxwell Fixed Ampère’s Law?</a></li><li><a href=/id/posts/what-maxwells-equations-mean/ lang=en>What Do Maxwell’s Equations Actually Mean?</a></li></ul></section><nav lang=id class=article-categories aria-label=Kategori><a class=category-label href=/id/tags/>Kategori</a><ul><li><a href=/id/tags/physics/ lang=id>Physics</a></li><li><a href=/id/tags/electrostatics/ lang=id>Electrostatics</a></li><li><a href=/id/tags/learning/ lang=id>Learning</a></li></ul></nav></article></div></main><footer class=site-footer><a href=/id/>Firman Q. S.</a><div><a href=https://github.com/firman-qs>GitHub</a>
-<a href=/id/index.xml>Umpan RSS</a></div></footer><script defer src=/fieldnotes/interface.min.7ef96fa59b8bc12ed8fddb85717234a10099bc67406fb45cc46134888cac339d.js integrity="sha256-fvlvpZuLwS7Y/duFcXI0oQCZvGdAb7RcxGE0iIysM50="></script></body></html>
+$$
+    
+    
+    
+      <section class="article-related" lang="id">
+        <h2>Lihat juga</h2>
+        <ul><li><a href="/id/posts/kapan-data-dibuang/" lang="id">Kapan Data Pengukuran Boleh Dibuang?</a></li><li><a href="/id/posts/menuliskan-hasil-pengukuran/" lang="id">Menuliskan Hasil Pengukuran: Ketidakpastian dan Angka Penting</a></li><li><a href="/id/posts/lol-license/" lang="en">All Rights Unreserved: The LOL License</a></li><li><a href="/id/posts/how-maxwell-fixed-amperes-law/" lang="en">How Maxwell Fixed Ampère’s Law?</a></li><li><a href="/id/posts/what-maxwells-equations-mean/" lang="en">What Do Maxwell’s Equations Actually Mean?</a></li></ul>
+      </section>
+    
+    
+      <nav lang="id" class="article-categories" aria-label="Kategori">
+        <a class="category-label" href="/id/tags/">Kategori</a>
+        <ul><li><a href="/id/tags/physics/" lang="id">Physics</a></li><li><a href="/id/tags/electrostatics/" lang="id">Electrostatics</a></li><li><a href="/id/tags/learning/" lang="id">Learning</a></li></ul>
+      </nav>
+    
+  </article>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <a href="/id/">Firman Q. S.</a>
+  <div>
+    <a href="https://github.com/firman-qs">GitHub</a>
+    <a href="/id/index.xml">Umpan RSS</a>
+  </div>
+</footer>
+
+  
+  <script defer src="/fieldnotes/interface.min.4ada5351d12e230e057b4c2c12c678ceb5dbd24511f18b9c25948eeb7fd1f530.js" integrity="sha256-StpTUdEuIw4Fe0wsEsZ4zrXb0kUR8YucJZSO63/R9TA="></script>
+</body>
+</html>

@@ -1,19 +1,26 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Programming on Firman Q. S.</title><link>https://firman-qs.github.io/tags/programming/</link><description>Recent content in Programming on Firman Q. S.</description><generator>Hugo</generator><language>en</language><lastBuildDate>Sun, 13 Dec 2026 14:21:00 +0700</lastBuildDate><atom:link href="https://firman-qs.github.io/tags/programming/index.xml" rel="self" type="application/rss+xml"/><item><title>Why I Love Julia</title><link>https://firman-qs.github.io/posts/why-i-love-julia/</link><pubDate>Sun, 13 Dec 2026 14:21:00 +0700</pubDate><guid>https://firman-qs.github.io/posts/why-i-love-julia/</guid><description>&lt;p&gt;For most of the computational problems I encounter in physics, I do not need to build a particularly complex piece of software. I need to evaluate a mathematical model, solve a system of equations, analyze experimental data, or implement a numerical method. For applications with more demanding systems-level performance requirements, or when building a larger general-purpose application, I would usually prefer C++ or Rust. This is not because Julia is incapable of high-performance computing; it is a matter of what I want from a language for a particular kind of work. Here, I am more interested in the sort of scientific computing for which one would typically reach for Python or MATLAB.&lt;/p&gt;</description></item><item><title>Plotting Fresnel Equation</title><link>https://firman-qs.github.io/posts/fresnel-plot-py/</link><pubDate>Mon, 11 Dec 2023 00:00:00 +0000</pubDate><guid>https://firman-qs.github.io/posts/fresnel-plot-py/</guid><description>&lt;h2 id="introduction-simple-equation-derivation" tabindex="-1"&gt;Introduction: Simple Equation Derivation &lt;a class="heading-link" href="#introduction-simple-equation-derivation" aria-label="Introduction: Simple Equation Derivation"&gt;#&lt;/a&gt;&lt;/h2&gt;
-&lt;p&gt;We start with Fresnel Equations&lt;/p&gt;
-$$
-\tilde{E}_{0_R}
-= \left(\frac{\alpha-\beta}{\alpha+\beta}\right)\tilde{E}_{0_I}, ~~~~~~ \tilde{E}_{0_T}
-= \left(\frac{2}{\alpha + \beta}\right) \tilde{E}_{0_I}. \tag{1}
-$$&lt;p&gt;where&lt;/p&gt;
-$$
-\alpha\equiv \frac{\cos\theta_T}{\cos\theta_I}, \tag{2}
-$$&lt;p&gt;and&lt;/p&gt;
-$$
-\beta \equiv \frac{\mu_1 v_1}{\mu_2 v_2} = \frac{\mu_1 n_2}{\mu_2 n_1}. \tag{3}
-$$&lt;p&gt;If we assume the special case where $\mu_1 \cong \mu_2 \cong \mu_0$ then&lt;/p&gt;
-$$
-\beta \cong \frac{n_2}{n_1}. \tag{4}
-$$&lt;p&gt;Based on Snell&amp;rsquo;s law we know that&lt;/p&gt;
-$$
-\sin\theta_T = \frac{n_1}{n_2} \sin\theta_I. \tag{5}
-$$&lt;p&gt;Using identity $\cos^2\theta_T+\sin^2\theta_T = 1$ then the previous $ \alpha $ equation (2) becomes&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Programming on Firman Q. S.</title>
+    <link>http://localhost:1313/tags/programming/</link>
+    <description>Recent content in Programming on Firman Q. S.</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sun, 13 Dec 2026 14:21:00 +0700</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/programming/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Why I Love Julia</title>
+      <link>http://localhost:1313/posts/why-i-love-julia/</link>
+      <pubDate>Sun, 13 Dec 2026 14:21:00 +0700</pubDate>
+      <guid>http://localhost:1313/posts/why-i-love-julia/</guid>
+      <description>&lt;p&gt;For most of the computational problems I encounter in physics, I do not need to build a particularly complex piece of software. I need to evaluate a mathematical model, solve a system of equations, analyze experimental data, or implement a numerical method. For applications with more demanding systems-level performance requirements, or when building a larger general-purpose application, I would usually prefer C++ or Rust. This is not because Julia is incapable of high-performance computing; it is a matter of what I want from a language for a particular kind of work. Here, I am more interested in the sort of scientific computing for which one would typically reach for Python or MATLAB.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Plotting Fresnel Equation</title>
+      <link>http://localhost:1313/posts/fresnel-plot-py/</link>
+      <pubDate>Mon, 11 Dec 2023 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/fresnel-plot-py/</guid>
+      <description>&lt;h2 id=&#34;introduction-simple-equation-derivation&#34; tabindex=&#34;-1&#34;&gt;Introduction: Simple Equation Derivation&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#introduction-simple-equation-derivation&#34; aria-label=&#34;Link to section Introduction: Simple Equation Derivation&#34;&gt;&#xA;    &lt;svg viewBox=&#34;0 0 20 20&#34; width=&#34;1em&#34; height=&#34;1em&#34; fill=&#34;none&#34; stroke=&#34;currentColor&#34; stroke-width=&#34;1.7&#34; stroke-linecap=&#34;round&#34; aria-hidden=&#34;true&#34;&gt;&#xA;      &lt;path d=&#34;M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6&#34;/&gt;&#xA;    &lt;/svg&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;We start with Fresnel Equations&lt;/p&gt;&#xA;$$&#xA;\tilde{E}_{0_R}&#xA;= \left(\frac{\alpha-\beta}{\alpha+\beta}\right)\tilde{E}_{0_I}, ~~~~~~ \tilde{E}_{0_T}&#xA;= \left(\frac{2}{\alpha + \beta}\right) \tilde{E}_{0_I}. \tag{1}&#xA;$$&lt;p&gt;where&lt;/p&gt;&#xA;$$&#xA;\alpha\equiv \frac{\cos\theta_T}{\cos\theta_I}, \tag{2}&#xA;$$&lt;p&gt;and&lt;/p&gt;&#xA;$$&#xA;\beta \equiv \frac{\mu_1 v_1}{\mu_2 v_2} = \frac{\mu_1 n_2}{\mu_2 n_1}. \tag{3}&#xA;$$&lt;p&gt;If we assume the special case where $\mu_1 \cong \mu_2 \cong \mu_0$ then&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

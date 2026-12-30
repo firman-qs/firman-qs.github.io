@@ -1,3 +1,19 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Typst on Firman Q. S.</title><link>https://firman-qs.github.io/id/tags/typst/</link><description>Recent content in Typst on Firman Q. S.</description><generator>Hugo</generator><language>id</language><lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://firman-qs.github.io/id/tags/typst/index.xml" rel="self" type="application/rss+xml"/><item><title>Typst vs. LaTeX: My Experience So Far</title><link>https://firman-qs.github.io/id/posts/typst-vs-latex/</link><pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate><guid>https://firman-qs.github.io/id/posts/typst-vs-latex/</guid><description>&lt;p&gt;TLDR: My first impression of Typst matched everyone else’s. The source files are clean, writing prose feels natural, and very little punctuation sits between the thoughts and the PDF. Coming from LaTeX, that immediacy makes the appeal easy to understand.
-Extended use, however, complicates that view. Dense mathematics remains cumbersome, and I still reach for TikZ whenever I need diagrams. Splitting a project across multiple files proves unexpectedly awkward, and I have come to miss the rigid predictability of LaTeX’s standard document classes. Even so, Typst has Lilaq, a plotting library I genuinely enjoy using. I remain invested enough to keep working in Typst, yet reluctant to call it a strict upgrade over LaTeX.
-More unexpectedly, I am no longer convinced that terse syntax is always an advantage. In practice, I often prefer typing out an explicit LaTeX command over its compressed Typst counterpart.&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Typst on Firman Q. S.</title>
+    <link>http://localhost:1313/id/tags/typst/</link>
+    <description>Recent content in Typst on Firman Q. S.</description>
+    <generator>Hugo</generator>
+    <language>id</language>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/id/tags/typst/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Typst vs. LaTeX: My Experience So Far</title>
+      <link>http://localhost:1313/id/posts/typst-vs-latex/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/id/posts/typst-vs-latex/</guid>
+      <description>&lt;p&gt;TLDR: My first impression of Typst matched everyone else’s. The source files are clean, writing prose feels natural, and very little punctuation sits between the thoughts and the PDF. Coming from LaTeX, that immediacy makes the appeal easy to understand.&#xA;Extended use, however, complicates that view. Dense mathematics remains cumbersome, and I still reach for TikZ whenever I need diagrams. Splitting a project across multiple files proves unexpectedly awkward, and I have come to miss the rigid predictability of LaTeX’s standard document classes. Even so, Typst has Lilaq, a plotting library I genuinely enjoy using. I remain invested enough to keep working in Typst, yet reluctant to call it a strict upgrade over LaTeX.&#xA;More unexpectedly, I am no longer convinced that terse syntax is always an advantage. In practice, I often prefer typing out an explicit LaTeX command over its compressed Typst counterpart.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -20,7 +20,7 @@ class DocumentationTests(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory()
         cls.site = Path(cls.temp.name) / "site"
         cls.site.mkdir()
-        for name in ("content", "layouts", "static", "themes", "legacy"):
+        for name in ("content", "layouts", "static", "themes"):
             shutil.copytree(ROOT / name, cls.site / name, ignore=shutil.ignore_patterns(".git"))
         shutil.copy2(ROOT / "hugo.toml", cls.site)
         fixtures = {
@@ -42,7 +42,6 @@ class DocumentationTests(unittest.TestCase):
         for mode, flags in (
             ("production", []),
             ("preview", ["--buildDrafts"]),
-            ("modus", ["--config", "legacy/modus/hugo.toml"]),
         ):
             result = subprocess.run(
                 ["hugo", "--panicOnWarning", "--source", str(cls.site), "--cacheDir", str(cls.site / "cache"), "--destination", str(cls.site / mode), *flags],
@@ -63,46 +62,8 @@ class DocumentationTests(unittest.TestCase):
             entries = json.loads((self.site / mode / "index.json").read_text())
             self.assertTrue(any(e["title"] == "Ferron" and e["url"].endswith("/projects/#ferron") for e in entries))
             self.assertTrue(any("Fibonacci" in e["title"] for e in entries))
-            self.assertFalse(any(e["title"] in ("Secret", "Child of Draft Kit", "A Field Guide to the Tufte Theme") for e in entries))
+            self.assertFalse(any(e["title"] in ("Secret", "Child of Draft Kit", "Review Series: The Vanity of Changing Your Mind") for e in entries))
             self.assertIn('id="ferron"', self.html("projects", mode))
-
-    def test_font_stylesheet_changes_get_a_new_url_on_every_page(self):
-        def stylesheet(html):
-            return re.search(r'href="([^"]*/css/reading-[0-9a-f]+\.min\.[^"]+\.css)"', html).group(1)
-
-        old_url = stylesheet(self.html("", "modus"))
-        css = self.site / "static/css/custom.css"
-        original = css.read_text()
-        try:
-            css.write_text(original + "\nbody { font-family: serif; }\n")
-            destination = self.site / "font-cache-check"
-            subprocess.run(
-                ["hugo", "--panicOnWarning", "--source", str(self.site),
-                 "--config", "legacy/modus/hugo.toml", "--cacheDir", str(self.site / "cache"),
-                 "--destination", str(destination)], check=True, capture_output=True,
-            )
-            for page in ("index.html", "cv/index.html", "posts/lol-license/index.html"):
-                new_url = stylesheet((destination / page).read_text())
-                self.assertNotEqual(old_url, new_url, page)
-        finally:
-            css.write_text(original)
-
-    def test_modus_static_assets_are_versioned_and_rss_head_is_valid(self):
-        home = self.html("", "modus")
-        self.assertNotIn('rel=""alternate""', home)
-        self.assertRegex(home, r'rel="alternate"\s+type="application/rss\+xml"')
-        for asset in ("js/theme.js", "js/toc.js", "js/notebook.js"):
-            self.assertRegex(home, rf'{re.escape(asset)}\?v=[0-9a-f]{{12}}')
-        projects = self.html("projects", "modus")
-        self.assertRegex(projects, r'js/docs\.js\?v=[0-9a-f]{12}')
-        self.assertRegex(home, r'/css/reading-[0-9a-f]+\.min\.[0-9a-f]+\.css')
-        self.assertNotIn('href="/css/custom.css', home)
-        # Only the selected family's fonts are preloaded, before CSS is parsed.
-        self.assertIn("dataset.typography === 'iwona'", home)
-        self.assertIn('/fonts/eb-garamond/roman.woff2', home)
-        self.assertIn('/fonts/iwona/regular.woff2', home)
-        css = (self.site / "static/css/custom.css").read_text()
-        self.assertIn('font-family: "Source Code Pro"', css)
 
     def test_project_and_figure_images_are_optimized_and_mathjax_is_scoped(self):
         projects = self.html("projects")
@@ -120,13 +81,6 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("MathJax-script", post)
         self.assertRegex(post, r'src="/images/griffiths-electrostatics/capacitor-problem_hu_[^"]+\.webp"')
         self.assertIn('href="/images/griffiths-electrostatics/capacitor-problem.webp"', post)
-
-    def test_modus_math_engine_and_font_packages_use_the_same_pinned_release(self):
-        post = self.html("posts/what-maxwells-equations-mean", "modus")
-        version = re.search(r'mathjax@([0-9.]+)/tex-mml-chtml.js', post).group(1)
-        typography = (self.site / "static/js/typography.js").read_text()
-        self.assertIn(f'-font@{version}', typography)
-        self.assertIn(f'-extension@{version}', typography)
 
     def test_nested_markdown_automatically_uses_docs_navigation(self):
         html = self.html("projects/test-kit/v1/guides/usage")
@@ -219,7 +173,7 @@ class DocumentationTests(unittest.TestCase):
         for mode in ("production", "preview"):
             entries = json.loads((self.site / mode / "suggestions.json").read_text())
             self.assertTrue(any(entry["lang"] == "id" and entry["url"] == "/posts/menuliskan-hasil-pengukuran/" for entry in entries))
-            self.assertFalse(any(entry["title"] in ("Secret", "Child of Draft Kit", "A Field Guide to the Tufte Theme") for entry in entries))
+            self.assertFalse(any(entry["title"] in ("Secret", "Child of Draft Kit", "Review Series: The Vanity of Changing Your Mind") for entry in entries))
             self.assertTrue(all("text" not in entry for entry in entries))
 
     def test_home_shows_fifteen_recent_posts_and_measurement_feature(self):
@@ -245,6 +199,7 @@ class DocumentationTests(unittest.TestCase):
     def test_fieldnotes_loads_scripts_only_when_needed(self):
         home = self.html("")
         self.assertIn("data-appearance", home)
+        self.assertRegex(home, r'rel="alternate"\s+type="application/rss\+xml"')
         self.assertRegex(home, r'/fieldnotes/interface\.min\.[0-9a-f]+\.js')
         self.assertNotIn("MathJax-script", home)
         self.assertNotIn("/fieldnotes/find.", home)

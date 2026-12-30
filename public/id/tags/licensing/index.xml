@@ -1,5 +1,19 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Licensing on Firman Q. S.</title><link>https://firman-qs.github.io/id/tags/licensing/</link><description>Recent content in Licensing on Firman Q. S.</description><generator>Hugo</generator><language>id</language><lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://firman-qs.github.io/id/tags/licensing/index.xml" rel="self" type="application/rss+xml"/><item><title>All Rights Unreserved: The LOL License</title><link>https://firman-qs.github.io/id/posts/lol-license/</link><pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate><guid>https://firman-qs.github.io/id/posts/lol-license/</guid><description>&lt;p&gt;Want to publish a git repo just because someone might find it useful? You expect neither attribution nor reciprocity, or perhaps you are just a freedom extremist. In either case, I propose, the &lt;strong&gt;Law of Least Obligation (LOL)&lt;/strong&gt;, &lt;a href="https://firman-qs.github.io/licenses/LOL-1.0.txt"&gt;license&lt;/a&gt;:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;LAW OF LEAST OBLIGATION (LOL)&lt;br&gt;
-Copyright (c) 2026 &amp;lt;author&amp;gt;&lt;/p&gt;
-&lt;p&gt;In accordance with the Law of Least Obligation, permission is hereby granted, free of charge, to any observer obtaining a copy of this software and its associated documentation, to use, copy, modify, merge, publish, distribute, sublicense, and sell the software without restriction or obligation of attribution.&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Licensing on Firman Q. S.</title>
+    <link>http://localhost:1313/id/tags/licensing/</link>
+    <description>Recent content in Licensing on Firman Q. S.</description>
+    <generator>Hugo</generator>
+    <language>id</language>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/id/tags/licensing/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>All Rights Unreserved: The LOL License</title>
+      <link>http://localhost:1313/id/posts/lol-license/</link>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/id/posts/lol-license/</guid>
+      <description>&lt;p&gt;Want to publish a git repo just because someone might find it useful? You expect neither attribution nor reciprocity, or perhaps you are just a freedom extremist. In either case, I propose, the &lt;strong&gt;Law of Least Obligation (LOL)&lt;/strong&gt;, &lt;a href=&#34;http://localhost:1313/licenses/LOL-1.0.txt&#34;&gt;license&lt;/a&gt;:&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;LAW OF LEAST OBLIGATION (LOL)&lt;br&gt;&#xA;Copyright (c) 2026 &amp;lt;author&amp;gt;&lt;/p&gt;&#xA;&lt;p&gt;In accordance with the Law of Least Obligation, permission is hereby granted, free of charge, to any observer obtaining a copy of this software and its associated documentation, to use, copy, modify, merge, publish, distribute, sublicense, and sell the software without restriction or obligation of attribution.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

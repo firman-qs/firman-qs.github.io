@@ -8,7 +8,7 @@
 
   input.value = query;
   status.textContent = results.dataset.loading;
-  const engine = globalThis.NotebookSearch;
+  const engine = globalThis.FieldnotesSearch;
 
   function appendHighlighted(element, value, fuzzy) {
     for (const part of engine.parts(value, query, fuzzy)) {

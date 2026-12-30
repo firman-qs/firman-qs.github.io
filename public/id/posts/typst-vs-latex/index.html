@@ -1,97 +1,407 @@
-<!doctype html><html lang=id><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Typst vs. LaTeX: My Experience So Far · Firman Q. S.</title><meta name=description content="Why Typst's nicer syntax and Lilaq have won me over in places, while LaTeX still feels more natural for complex mathematics and academic writing."><link rel=canonical href=https://firman-qs.github.io/posts/typst-vs-latex/><meta property="og:url" content="https://firman-qs.github.io/id/posts/typst-vs-latex/"><meta property="og:site_name" content="Firman Q. S."><meta property="og:title" content="Typst vs. LaTeX: My Experience So Far"><meta property="og:description" content="Why Typst's nicer syntax and Lilaq have won me over in places, while LaTeX still feels more natural for complex mathematics and academic writing."><meta property="og:locale" content="id"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-12-05T00:00:00+00:00"><meta property="article:modified_time" content="2026-12-05T00:00:00+00:00"><meta property="article:tag" content="Typst"><meta property="article:tag" content="Latex"><meta property="article:tag" content="Writing"><meta property="article:tag" content="Physics"><script>document.documentElement.classList.add("has-js");try{document.documentElement.toggleAttribute("data-contents-unpinned",localStorage.getItem("fieldnotes.contentsPinned")==="false");const e=JSON.parse(localStorage.getItem("fieldnotes.appearance"))||{};for(const t of["theme","text","width"])typeof e[t]=="string"&&(document.documentElement.dataset[t]=e[t])}catch{}</script><link rel=stylesheet href=/fieldnotes/site.min.b5c4d022efc41da123f29c59997f7bda28b680ff09ee373008dad851adddd6bd.css integrity="sha256-tcTQIu/EHaEj8pxZmX972ii2gP8J7jcwCNrYUa3d1r0="></head><body id=top><a class=skip-link href=#main>Langsung ke isi</a><header class=site-header><div class=masthead><div class=site-identity><details class="site-menu dropdown"><summary class=icon-button aria-label="Menu utama" title="Menu utama"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div class=menu-popup><nav aria-label="Navigasi situs"><strong>Menu utama</strong>
-<a href=/id/>Beranda</a>
-<a href=/id/posts/>Tulisan</a>
-<a href=/id/tags/>Topik</a>
-<a href=/id/series/>Seri</a>
-<a href=/id/projects/>Proyek</a>
-<a href=/id/cv/>CV</a></nav><div class=saved-menu hidden data-saved-menu><strong>Artikel tersimpan</strong><ul></ul></div></div></details><a href=/id/ class=wordmark><span>Firman Q. S.</span><small>Pengarden</small></a></div><div class=masthead-search data-suggest-index=/id/suggestions.json data-search-for=Cari><form class=search-form action=/id/search/ method=get role=search aria-label="Cari di situs ini"><label class=visually-hidden for=site-query>Cari di catatan</label>
-<input type=search id=site-query name=q placeholder="Cari di catatan" maxlength=160 required>
-<button type=submit>Cari</button></form><ul class=search-suggestions id=search-suggestions hidden></ul></div><div class=header-actions><a class=header-projects href=/id/projects/>Proyek & Publikasi</a>
-<a class=header-github href=https://github.com/firman-qs/firman-qs.github.io>GitHub</a><nav class=site-languages aria-label="Bahasa situs"><a href=/posts/typst-vs-latex/ lang=en hreflang=en aria-label=English>EN</a>
-<span lang=id aria-current=true aria-label="Bahasa Indonesia">ID</span></nav><details class="appearance dropdown" data-appearance hidden><summary title=Tampilan><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5.0 000 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span>Tampilan</span></summary><form class="menu-popup appearance-options"><strong>Tampilan</strong><fieldset><legend>Teks</legend><label><input type=radio name=text value=small>Kecil</label>
-<label><input type=radio name=text value=standard checked>Standar</label>
-<label><input type=radio name=text value=large>Besar</label></fieldset><fieldset><legend>Lebar</legend><label><input type=radio name=width value=standard checked>Standar</label>
-<label><input type=radio name=width value=wide>Lebar</label></fieldset><fieldset><legend>Warna</legend><label><input type=radio name=theme value=auto checked>Otomatis</label>
-<label><input type=radio name=theme value=light>Terang</label>
-<label><input type=radio name=theme value=dark>Gelap</label></fieldset></form></details></div></div></header><main id=main class=site-main><div class=article-layout><header class=article-header><div class=article-title-row><button class="title-contents icon-button" type=button data-title-contents aria-label="Daftar isi" title="Daftar isi" aria-controls=article-contents aria-expanded=false hidden>
-<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="4" r="1"/><circle cx="2" cy="10" r="1"/><circle cx="2" cy="16" r="1"/></svg></button><h1 id=article-title lang=en>Typst vs. LaTeX: My Experience So Far</h1></div><div class=article-tabs><div class=article-tab-start><span class=selected-tab>Artikel</span></div><div class=article-tab-end><span class=selected-tab>Baca</span><div class=article-tools data-article-tools hidden><button type=button data-copy-link data-copied="Tautan disalin">Tautan permanen</button>
-<button type=button data-print>Cetak</button>
-<input class=permalink type=url aria-label="Tautan permanen" value=https://firman-qs.github.io/id/posts/typst-vs-latex/ data-permalink readonly hidden>
-<span role=status class=tool-status></span></div><button type=button class="icon-button bookmark" data-bookmark data-url=/id/posts/typst-vs-latex/ data-title="Typst vs. LaTeX: My Experience So Far" data-save="Simpan artikel" data-remove="Hapus artikel tersimpan" aria-label="Simpan artikel" title="Simpan artikel" aria-pressed=false hidden>
-<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div><div class=byline><span>Dari <a href=/id/>Firman Q. S.</a></span>
-<time datetime=2026-12-05>5 Desember 2026</time>
-<span class=original-language>Bahasa artikel <span lang=en>English</span></span></div></header><aside class=article-rail id=article-contents-rail><nav class=contents id=article-contents data-contents aria-label="Daftar isi"><div class=contents-heading><strong>Daftar isi</strong>
-<button type=button class=contents-hide data-hide-contents hidden>sembunyikan</button>
-<button type=button class=contents-move data-pin-contents hidden>pindahkan ke bilah sisi</button></div><a class=contents-top href=#top>(Atas)</a><nav id=TableOfContents><ul><li><ul><li><a href=#shorter-syntax-isnt-always-better>Shorter syntax isn&rsquo;t always better</a></li><li><a href=#dense-mathematics-numbering-friction-and-lilaq>Dense mathematics, numbering friction, and Lilaq</a></li><li><a href=#eventually-the-paper-has-to-leave-your-editor>Eventually, the paper has to leave your editor</a></li></ul></li></ul></nav></nav></aside><article class="article-body prose" aria-labelledby=article-title lang=en><p>TLDR: My first impression of Typst matched everyone else’s. The source files are clean, writing prose feels natural, and very little punctuation sits between the thoughts and the PDF. Coming from LaTeX, that immediacy makes the appeal easy to understand.
+<!doctype html>
+<html lang="id">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typst vs. LaTeX: My Experience So Far | Firman Q. S.</title>
+  <meta name="description" content="Why Typst&#39;s nicer syntax and Lilaq have won me over in places, while LaTeX still feels more natural for complex mathematics and academic writing.">
+  
+  
+  
+  
+    
+  
+  <link rel="canonical" href="http://localhost:1313/posts/typst-vs-latex/">
+  
+  
+  <meta property="og:url" content="http://localhost:1313/id/posts/typst-vs-latex/">
+  <meta property="og:site_name" content="Firman Q. S.">
+  <meta property="og:title" content="Typst vs. LaTeX: My Experience So Far">
+  <meta property="og:description" content="Why Typst&#39;s nicer syntax and Lilaq have won me over in places, while LaTeX still feels more natural for complex mathematics and academic writing.">
+  <meta property="og:locale" content="id">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-05T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-05T00:00:00+00:00">
+    <meta property="article:tag" content="Typst">
+    <meta property="article:tag" content="Latex">
+    <meta property="article:tag" content="Writing">
+    <meta property="article:tag" content="Physics">
+
+  <script>
+    document.documentElement.classList.add("has-js");
+    try {
+      document.documentElement.toggleAttribute("data-contents-unpinned", localStorage.getItem("fieldnotes.contentsPinned") === "false");
+      const preferences = JSON.parse(localStorage.getItem("fieldnotes.appearance")) || {};
+      for (const key of ["theme", "text", "width"]) {
+        if (typeof preferences[key] === "string") document.documentElement.dataset[key] = preferences[key];
+      }
+    } catch {}
+  </script>
+  
+  
+  <link rel="stylesheet" href="/fieldnotes/site.min.7ed61243ee985c55c30cbf2123b971b1c20877f76d426e023cbe15f9e567ca62.css" integrity="sha256-ftYSQ&#43;6YXFXDDL8hI7lxscIId/dtQm4CPL4V&#43;eVnymI=">
+  
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+  
+
+<header class="site-header">
+  <div class="masthead">
+    <div class="site-identity">
+      <details class="site-menu dropdown">
+        <summary class="icon-button" aria-label="Menu utama" title="Menu utama">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </summary>
+        <div class="menu-popup">
+          <nav aria-label="Navigasi situs">
+            <strong>Menu utama</strong>
+            <a href="/id/">Beranda</a>
+            
+            
+              
+              
+              
+              
+              
+                <a href="/id/posts/">Tulisan</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/tags/">Topik</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/series/">Seri</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/projects/">Proyek</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/cv/">CV</a>
+              
+            
+          </nav>
+          <div class="saved-menu" hidden data-saved-menu><strong>Artikel tersimpan</strong><ul></ul></div>
+        </div>
+      </details>
+      <a href="/id/" class="wordmark">
+        <span>Firman Q. S.</span><small>Pengarden</small>
+      </a>
+    </div>
+    
+      <div class="masthead-search" data-suggest-index="/id/suggestions.json" data-search-for="Cari">
+        <form class="search-form" action="/id/search/" method="get" role="search" aria-label="Cari di situs ini">
+  <label class="visually-hidden" for="site-query">Cari di catatan</label>
+  <input type="search" id="site-query" name="q" placeholder="Cari di catatan" maxlength="160" required>
+  <button type="submit">Cari</button>
+</form>
+
+        <ul class="search-suggestions" id="search-suggestions" hidden></ul>
+      </div>
+    
+    <div class="header-actions">
+      <a class="header-projects" href="/id/projects/">Proyek &amp; Publikasi</a>
+      <a class="header-github" href="https://github.com/firman-qs/firman-qs.github.io">GitHub</a>
+      <nav class="site-languages" aria-label="Bahasa situs">
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <a href="/posts/typst-vs-latex/" lang="en" hreflang="en" aria-label="English">EN</a>
+          
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <span lang="id" aria-current="true" aria-label="Bahasa Indonesia">ID</span>
+          
+        
+      </nav>
+      <details class="appearance dropdown" data-appearance hidden>
+  <summary title="Tampilan">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5 0 0 0 0 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Tampilan</span>
+  </summary>
+  <form class="menu-popup appearance-options">
+    <strong>Tampilan</strong>
+    <fieldset>
+      <legend>Teks</legend>
+      <label><input type="radio" name="text" value="small">Kecil</label>
+      <label><input type="radio" name="text" value="standard" checked>Standar</label>
+      <label><input type="radio" name="text" value="large">Besar</label>
+    </fieldset>
+    <fieldset>
+      <legend>Lebar</legend>
+      <label><input type="radio" name="width" value="standard" checked>Standar</label>
+      <label><input type="radio" name="width" value="wide">Lebar</label>
+    </fieldset>
+    <fieldset>
+      <legend>Warna</legend>
+      <label><input type="radio" name="theme" value="auto" checked>Otomatis</label>
+      <label><input type="radio" name="theme" value="light">Terang</label>
+      <label><input type="radio" name="theme" value="dark">Gelap</label>
+    </fieldset>
+  </form>
+</details>
+
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="site-main">
+    
+
+
+
+
+
+
+<div class="article-layout">
+  <header class="article-header">
+    
+    <div class="article-title-row">
+      
+        <button class="title-contents icon-button" type="button" data-title-contents aria-label="Daftar isi" title="Daftar isi" aria-controls="article-contents" aria-expanded="false" hidden>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="4" r="1"/><circle cx="2" cy="10" r="1"/><circle cx="2" cy="16" r="1"/></svg>
+        </button>
+      
+      <h1 id="article-title" lang="en">Typst vs. LaTeX: My Experience So Far</h1>
+      
+    </div>
+    <div class="article-tabs">
+  <div class="article-tab-start"><span class="selected-tab">Artikel</span></div>
+  <div class="article-tab-end">
+    <span class="selected-tab">Baca</span>
+    <div class="article-tools" data-article-tools hidden>
+      <button type="button" data-copy-link data-copied="Tautan disalin">Tautan permanen</button>
+      <button type="button" data-print>Cetak</button>
+      <input class="permalink" type="url" aria-label="Tautan permanen" value="http://localhost:1313/id/posts/typst-vs-latex/" data-permalink readonly hidden>
+      <span role="status" class="tool-status"></span>
+    </div>
+    
+      <button type="button" class="icon-button bookmark" data-bookmark data-url="/id/posts/typst-vs-latex/" data-title="Typst vs. LaTeX: My Experience So Far" data-save="Simpan artikel" data-remove="Hapus artikel tersimpan" aria-label="Simpan artikel" title="Simpan artikel" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    
+  </div>
+</div>
+
+    <div class="byline">
+      <span>Dari <a href="/id/">Firman Q. S.</a></span>
+      <time datetime="2026-12-05">5 Desember 2026</time>
+      
+        
+          <span class="original-language">Bahasa artikel <span lang="en">English</span></span>
+        
+          
+        
+      
+    </div>
+    
+  </header>
+  
+    <aside class="article-rail" id="article-contents-rail">
+      
+      
+        <nav class="contents" id="article-contents" data-contents aria-label="Daftar isi">
+          <div class="contents-heading">
+            <strong>Daftar isi</strong>
+            
+              <button type="button" class="contents-hide" data-hide-contents hidden>sembunyikan</button>
+              <button type="button" class="contents-move" data-pin-contents hidden>pindahkan ke bilah sisi</button>
+            
+          </div>
+          <a class="contents-top" href="#top">(Atas)</a>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#shorter-syntax-isnt-always-better">Shorter syntax isn&rsquo;t always better</a></li>
+        <li><a href="#dense-mathematics-numbering-friction-and-lilaq">Dense mathematics, numbering friction, and Lilaq</a></li>
+        <li><a href="#eventually-the-paper-has-to-leave-your-editor">Eventually, the paper has to leave your editor</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      
+    </aside>
+  
+  <article class="article-body prose" aria-labelledby="article-title" lang="en">
+    
+    
+    <p>TLDR: My first impression of Typst matched everyone else’s. The source files are clean, writing prose feels natural, and very little punctuation sits between the thoughts and the PDF. Coming from LaTeX, that immediacy makes the appeal easy to understand.
 Extended use, however, complicates that view. Dense mathematics remains cumbersome, and I still reach for TikZ whenever I need diagrams. Splitting a project across multiple files proves unexpectedly awkward, and I have come to miss the rigid predictability of LaTeX’s standard document classes. Even so, Typst has Lilaq, a plotting library I genuinely enjoy using. I remain invested enough to keep working in Typst, yet reluctant to call it a strict upgrade over LaTeX.
-More unexpectedly, I am no longer convinced that terse syntax is always an advantage. In practice, I often prefer typing out an explicit LaTeX command over its compressed Typst counterpart.</p><h2 id=shorter-syntax-isnt-always-better tabindex=-1>Shorter syntax isn&rsquo;t always better <a class=heading-link href=#shorter-syntax-isnt-always-better aria-label="Shorter syntax isn’t always better">#</a></h2><p>Consider section headings. LaTeX requires explicit commands.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-latex data-lang=latex><span class=line><span class=cl><span class=k>\section</span><span class=nb>{</span>Results<span class=nb>}</span>
-</span></span><span class=line><span class=cl><span class=k>\subsection</span><span class=nb>{</span>Electric field<span class=nb>}</span>
-</span></span></code></pre></div><p>Typst reduces this to lightweight symbols.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-typst data-lang=typst><span class=line><span class=cl><span class=gh>= Results</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=gh>== Electric field</span><span class=w>
-</span></span></span></code></pre></div><p>By any superficial metric, Typst has the advantage here—fewer keystrokes, less visual clutter, and faster drafting. Even so, I still prefer <code>\section{}</code> and <code>\subsection{}</code>, and the reason goes beyond muscle memory.</p><p>Explicit words anchor the document&rsquo;s architecture. Scanning a source file and seeing <code>\section{Results}</code> immediately signals the structure of a formal paper. Seeing <code>= Results</code> evokes a Markdown README or quick notes in Obsidian. Both compile to identical typography, yet the former frames the work as a manuscript while the latter feels like scratchpad text.</p><p>LaTeX’s standard document classes reinforce that framing. A single declaration provides a complete academic baseline with numbered sections, balanced margins, a title block, and justified serif type.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-latex data-lang=latex><span class=line><span class=cl><span class=k>\documentclass</span><span class=nb>{</span>article<span class=nb>}</span>
-</span></span><span class=line><span class=cl><span class=k>\begin</span><span class=nb>{</span>document<span class=nb>}</span>
-</span></span><span class=line><span class=cl><span class=k>\title</span><span class=nb>{</span>Electric Field Measurements<span class=nb>}</span>
-</span></span><span class=line><span class=cl><span class=k>\maketitle</span>
-</span></span><span class=line><span class=cl><span class=k>\section</span><span class=nb>{</span>Results<span class=nb>}</span>
-</span></span><span class=line><span class=cl>...
-</span></span><span class=line><span class=cl><span class=k>\end</span><span class=nb>{</span>document<span class=nb>}</span>
-</span></span></code></pre></div><p>A blank Typst file offers no such scaffolding. Section numbering, title formatting, and paragraph indentation remain absent until you configure them explicitly or import an external template.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-typst data-lang=typst><span class=line><span class=cl><span class=kd>#set</span><span class=w> </span><span class=nf>page</span><span class=p>(</span><span class=nv>paper</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;a4&#34;</span><span class=p>,</span><span class=w> </span><span class=nv>margin</span><span class=p>:</span><span class=w> </span><span class=m>1</span><span class=kr>in</span><span class=p>)</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=kd>#set</span><span class=w> </span><span class=nf>text</span><span class=p>(</span><span class=nv>font</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;New Computer Modern&#34;</span><span class=p>,</span><span class=w> </span><span class=nv>size</span><span class=p>:</span><span class=w> </span><span class=m>11</span><span class=kr>pt</span><span class=p>)</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=kd>#set</span><span class=w> </span><span class=nf>par</span><span class=p>(</span><span class=nv>justify</span><span class=p>:</span><span class=w> </span><span class=kc>true</span><span class=p>,</span><span class=w> </span><span class=nv>first-line-indent</span><span class=p>:</span><span class=w> </span><span class=m>1.5</span><span class=kr>em</span><span class=p>)</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=kd>#set</span><span class=w> </span><span class=nf>heading</span><span class=p>(</span><span class=nv>numbering</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;1.1&#34;</span><span class=p>)</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>
-</span></span></span><span class=line><span class=cl><span class=nf>#align</span><span class=p>(</span><span class=nv>center</span><span class=p>,</span><span class=w> </span><span class=nf>text</span><span class=p>(</span><span class=m>17</span><span class=kr>pt</span><span class=p>)[</span><span class=gs>*Electric Field Measurements*</span><span class=p>])</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=gh>
-</span></span></span><span class=line><span class=cl><span class=gh>= Results</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=p>...</span><span class=w>
-</span></span></span></code></pre></div><p>Styling in Typst is undeniably cleaner than wrestling with brittle LaTeX packages. Still, I have little desire to design a layout every time I start a draft; I prefer sensible defaults that stay out of the way.</p><p>Similar friction emerges once a project grows large enough to span multiple files. In LaTeX, you place your packages and macros in a central preamble, include chapters via <code>\input</code>, and the compiler treats the entire project as a single continuous scope.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-latex data-lang=latex><span class=line><span class=cl><span class=c>% main.tex
-</span></span></span><span class=line><span class=cl><span class=k>\documentclass</span><span class=nb>{</span>report<span class=nb>}</span>
-</span></span><span class=line><span class=cl><span class=k>\newcommand</span><span class=nb>{</span><span class=k>\Efield</span><span class=nb>}{</span><span class=k>\mathbf</span><span class=nb>{</span>E<span class=nb>}}</span>
-</span></span><span class=line><span class=cl><span class=k>\begin</span><span class=nb>{</span>document<span class=nb>}</span>
-</span></span><span class=line><span class=cl>  <span class=k>\input</span><span class=nb>{</span>chapters/chapter1<span class=nb>}</span>
-</span></span><span class=line><span class=cl><span class=k>\end</span><span class=nb>{</span>document<span class=nb>}</span>
-</span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=c>% chapters/chapter1.tex
-</span></span></span><span class=line><span class=cl><span class=c>% \Efield is available without any local import
-</span></span></span><span class=line><span class=cl>The measured field is <span class=s>$</span><span class=nv>\Efield</span><span class=s>$</span>.
-</span></span></code></pre></div><p>Typst treats each file as an isolated module. Custom mathematical macros defined in a central file remain invisible to individual chapters unless you explicitly <code>#import</code> that shared file at the top of every subdocument.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-typst data-lang=typst><span class=line><span class=cl><span class=c1>// preamble.typ</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=kd>#let</span><span class=w> </span><span class=nv>Efield</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=err>$</span><span class=nf>bold</span><span class=p>(</span><span class=nv>E</span><span class=p>)</span><span class=err>$</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>
-</span></span></span><span class=line><span class=cl><span class=c1>// main.typ</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=kn>#include</span><span class=w> </span><span class=s2>&#34;chapters/chapter1.typ&#34;</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>
-</span></span></span><span class=line><span class=cl><span class=c1>// chapters/chapter1.typ</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=c1>// Required in every chapter file that uses these macros</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=kn>#import</span><span class=w> </span><span class=s2>&#34;../preamble.typ&#34;</span><span class=p>:</span><span class=w> </span><span class=o>*</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>
-</span></span></span><span class=line><span class=cl>The<span class=w> </span>measured<span class=w> </span>field<span class=w> </span>is<span class=w> </span><span class=nv>#Efield</span>.<span class=w>
-</span></span></span></code></pre></div><p>Users have repeatedly requested global imports akin to <code>\usepackage</code> on GitHub and the Typst forums, and the developers have consistently declined because global state compromises module isolation. From a software engineering standpoint, that decision is entirely sound. When drafting a multi-chapter paper, however, those mandatory imports serve as a constant reminder that I am managing software dependencies while trying to write prose.</p><h2 id=dense-mathematics-numbering-friction-and-lilaq tabindex=-1>Dense mathematics, numbering friction, and Lilaq <a class=heading-link href=#dense-mathematics-numbering-friction-and-lilaq aria-label="Dense mathematics, numbering friction, and Lilaq">#</a></h2><p>Mathematics is where Typst’s promise of simpler syntax begins to break down. For brief inline expressions, typing <code>1/x</code> instead of <code>\frac{1}{x}</code> with auto-scaling parentheses is genuinely pleasant.
-Once you move into multi-line derivations or heavily subscripted physics expressions, however, that brevity stops saving time. LaTeX relies on explicit braces to make grouping unambiguous. Typst assigns semantic weight to whitespace and multi-letter identifiers, forcing you to manage quotation marks and extra parentheses to keep variables from merging. Writing <code>f_i(x)</code>, for instance, places the entire <code>i(x)</code> into the subscript unless you insert a space, as in <code>f_i (x)</code>.</p><p>In LaTeX, braces keep grouping explicit across multi-line equations.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-latex data-lang=latex><span class=line><span class=cl><span class=k>\begin</span><span class=nb>{</span>align<span class=nb>}</span>
-</span></span><span class=line><span class=cl>  E<span class=nb>_{</span><span class=k>\text</span><span class=nb>{</span>kin<span class=nb>}}</span> <span class=nb>&amp;</span>= <span class=k>\frac</span><span class=nb>{</span>1<span class=nb>}{</span>2<span class=nb>}</span> m v<span class=nb>^</span>2 <span class=k>\\</span>
-</span></span><span class=line><span class=cl>  <span class=k>\nabla</span> <span class=k>\times</span> <span class=k>\mathbf</span><span class=nb>{</span>E<span class=nb>}</span> <span class=nb>&amp;</span>= -<span class=k>\frac</span><span class=nb>{</span><span class=k>\partial</span> <span class=k>\mathbf</span><span class=nb>{</span>B<span class=nb>}}{</span><span class=k>\partial</span> t<span class=nb>}</span>
-</span></span><span class=line><span class=cl><span class=k>\end</span><span class=nb>{</span>align<span class=nb>}</span>
-</span></span></code></pre></div><p>In Typst, the same lines require careful delimiting.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-typst data-lang=typst><span class=line><span class=cl><span class=p>$</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nv>E</span><span class=p>_</span><span class=s2>&#34;kin&#34;</span><span class=w> </span><span class=p>&amp;</span><span class=o>=</span><span class=w> </span><span class=m>1</span><span class=o>/</span><span class=m>2</span><span class=w> </span><span class=nv>m</span><span class=w> </span><span class=nv>v</span><span class=p>^</span><span class=m>2</span><span class=w> </span><span class=p>\</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nv>nabla</span><span class=w> </span><span class=nv>times</span><span class=w> </span><span class=nf>bold</span><span class=p>(</span><span class=nv>E</span><span class=p>)</span><span class=w> </span><span class=p>&amp;</span><span class=o>=</span><span class=w> </span><span class=o>-</span><span class=p>(</span><span class=nv>diff</span><span class=w> </span><span class=nf>bold</span><span class=p>(</span><span class=nv>B</span><span class=p>))</span><span class=w> </span><span class=o>/</span><span class=w> </span><span class=p>(</span><span class=nv>diff</span><span class=w> </span><span class=nv>t</span><span class=p>)</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=p>$</span><span class=w>
-</span></span></span></code></pre></div><p>The Typst source is shorter, yet far less forgiving. Omitting the quotes around <code>"kin"</code> triggers an unknown variable error, while dropping the parentheses around <code>(diff bold(B))</code> or <code>(diff t)</code> splits the fraction in the wrong place.</p><p>Equation numbering introduces a different kind of friction, and it remains one of the most frequent complaints among writers migrating from LaTeX. With <code>amsmath</code>, numbering equations by section—such as <code>(1.1)</code> and <code>(1.2)</code>—takes a single declaration in LaTeX, and selectively suppressing numbers on individual derivation steps is built directly into the environment.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-latex data-lang=latex><span class=line><span class=cl><span class=k>\numberwithin</span><span class=nb>{</span>equation<span class=nb>}{</span>section<span class=nb>}</span> <span class=c>% One line for (1.1), (1.2)...
-</span></span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=k>\begin</span><span class=nb>{</span>align<span class=nb>}</span>
-</span></span><span class=line><span class=cl>  a <span class=nb>&amp;</span>= b + c <span class=k>\label</span><span class=nb>{</span>eq:first<span class=nb>}</span> <span class=k>\\</span>
-</span></span><span class=line><span class=cl>  d <span class=nb>&amp;</span>= e + f <span class=k>\nonumber</span> <span class=c>% Easily skip numbering on this line
-</span></span></span><span class=line><span class=cl><span class=k>\end</span><span class=nb>{</span>align<span class=nb>}</span>
-</span></span></code></pre></div><p>Typst leaves equations unnumbered by default. Enabling section-coupled <code>(1.1)</code> numbering requires more than setting a format string, since the equation counter does not automatically track headings. You must write a custom numbering function that queries the heading counter alongside a <code>#show</code> rule to reset the equation counter at every top-level section.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-typst data-lang=typst><span class=line><span class=cl><span class=c1>// Required just to achieve standard (1.1) section numbering</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=kd>#show</span><span class=w> </span><span class=nv>heading</span><span class=p>.</span><span class=nf>where</span><span class=p>(</span><span class=nv>level</span><span class=p>:</span><span class=w> </span><span class=mi>1</span><span class=p>):</span><span class=w> </span><span class=nv>it</span><span class=w> </span><span class=o>=&gt;</span><span class=w> </span><span class=p>{</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nf>counter</span><span class=p>(</span><span class=nv>math</span><span class=p>.</span><span class=nv>equation</span><span class=p>).</span><span class=nf>update</span><span class=p>(</span><span class=mi>0</span><span class=p>)</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nv>it</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=kd>#set</span><span class=w> </span><span class=nv>math</span><span class=p>.</span><span class=nf>equation</span><span class=p>(</span><span class=nv>numbering</span><span class=p>:</span><span class=w> </span><span class=p>(..</span><span class=nv>nums</span><span class=p>)</span><span class=w> </span><span class=o>=&gt;</span><span class=w> </span><span class=p>{</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=kd>let</span><span class=w> </span><span class=nv>section</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=nf>counter</span><span class=p>(</span><span class=nv>heading</span><span class=p>).</span><span class=nf>get</span><span class=p>().</span><span class=nf>first</span><span class=p>()</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nf>numbering</span><span class=p>(</span><span class=s2>&#34;(1.1)&#34;</span><span class=p>,</span><span class=w> </span><span class=nv>section</span><span class=p>,</span><span class=w> </span><span class=p>..</span><span class=nv>nums</span><span class=p>)</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=p>})</span><span class=w>
-</span></span></span></code></pre></div><p>Furthermore, a multi-line <code>$...$</code> block in Typst receives only a single number for the entire group. Numbering individual lines of a derivation, omitting a number on an intermediate step, or toggling numbering locally forces you to wrap expressions in verbose <code>#math.equation(block: true, numbering: none, ...)</code> calls or rely on third-party packages to replicate behavior that <code>align</code> has provided natively for decades. When you are trying to hold a long derivation in your head, wrestling with boilerplate breaks concentration.</p><p>Diagrams present a similar obstacle. CeTZ is an impressive drawing package for a young ecosystem, yet I still reach for TikZ. Beyond syntax preferences, TikZ benefits from decades of accumulated solutions; nearly any specialized physics schematic or circuit layout already exists as a dedicated package or a battle-tested answer on TeX StackExchange.</p><p>Data visualization in Typst, however, is a different story. <strong>Lilaq</strong> is the primary reason I keep returning to the language. In physics writing, figures carry much of the explanatory weight—something I explored previously when plotting Fresnel equations in Python. Having a native plotting library inside Typst that feels cohesive and expressive makes a compelling case for the platform, enough to keep me invested despite its friction elsewhere.</p><h2 id=eventually-the-paper-has-to-leave-your-editor tabindex=-1>Eventually, the paper has to leave your editor <a class=heading-link href=#eventually-the-paper-has-to-leave-your-editor aria-label="Eventually, the paper has to leave your editor">#</a></h2><p>Those trade-offs remain manageable when writing notes for yourself. Once a manuscript needs to reach a co-author, an advisor, or a journal, the practical constraints shift.
+More unexpectedly, I am no longer convinced that terse syntax is always an advantage. In practice, I often prefer typing out an explicit LaTeX command over its compressed Typst counterpart.</p>
+<h2 id="shorter-syntax-isnt-always-better" tabindex="-1">Shorter syntax isn&rsquo;t always better
+  <a class="heading-link" href="#shorter-syntax-isnt-always-better" aria-label="Tautan ke bagian Shorter syntax isn’t always better">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Consider section headings. LaTeX requires explicit commands.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-latex" data-lang="latex"><span class="line"><span class="cl"><span class="k">\section</span><span class="nb">{</span>Results<span class="nb">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">\subsection</span><span class="nb">{</span>Electric field<span class="nb">}</span>
+</span></span></code></pre></div><p>Typst reduces this to lightweight symbols.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typst" data-lang="typst"><span class="line"><span class="cl"><span class="gh">= Results</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="gh">== Electric field</span><span class="w">
+</span></span></span></code></pre></div><p>By any superficial metric, Typst has the advantage here—fewer keystrokes, less visual clutter, and faster drafting. Even so, I still prefer <code>\section{}</code> and <code>\subsection{}</code>, and the reason goes beyond muscle memory.</p>
+<p>Explicit words anchor the document&rsquo;s architecture. Scanning a source file and seeing <code>\section{Results}</code> immediately signals the structure of a formal paper. Seeing <code>= Results</code> evokes a Markdown README or quick notes in Obsidian. Both compile to identical typography, yet the former frames the work as a manuscript while the latter feels like scratchpad text.</p>
+<p>LaTeX’s standard document classes reinforce that framing. A single declaration provides a complete academic baseline with numbered sections, balanced margins, a title block, and justified serif type.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-latex" data-lang="latex"><span class="line"><span class="cl"><span class="k">\documentclass</span><span class="nb">{</span>article<span class="nb">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">\title</span><span class="nb">{</span>Electric Field Measurements<span class="nb">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">\maketitle</span>
+</span></span><span class="line"><span class="cl"><span class="k">\section</span><span class="nb">{</span>Results<span class="nb">}</span>
+</span></span><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl"><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
+</span></span></code></pre></div><p>A blank Typst file offers no such scaffolding. Section numbering, title formatting, and paragraph indentation remain absent until you configure them explicitly or import an external template.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typst" data-lang="typst"><span class="line"><span class="cl"><span class="kd">#set</span><span class="w"> </span><span class="nf">page</span><span class="p">(</span><span class="nv">paper</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;a4&#34;</span><span class="p">,</span><span class="w"> </span><span class="nv">margin</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="kr">in</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">#set</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="nv">font</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;New Computer Modern&#34;</span><span class="p">,</span><span class="w"> </span><span class="nv">size</span><span class="p">:</span><span class="w"> </span><span class="m">11</span><span class="kr">pt</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">#set</span><span class="w"> </span><span class="nf">par</span><span class="p">(</span><span class="nv">justify</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">first-line-indent</span><span class="p">:</span><span class="w"> </span><span class="m">1.5</span><span class="kr">em</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">#set</span><span class="w"> </span><span class="nf">heading</span><span class="p">(</span><span class="nv">numbering</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;1.1&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">#align</span><span class="p">(</span><span class="nv">center</span><span class="p">,</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="m">17</span><span class="kr">pt</span><span class="p">)[</span><span class="gs">*Electric Field Measurements*</span><span class="p">])</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="gh">
+</span></span></span><span class="line"><span class="cl"><span class="gh">= Results</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">...</span><span class="w">
+</span></span></span></code></pre></div><p>Styling in Typst is undeniably cleaner than wrestling with brittle LaTeX packages. Still, I have little desire to design a layout every time I start a draft; I prefer sensible defaults that stay out of the way.</p>
+<p>Similar friction emerges once a project grows large enough to span multiple files. In LaTeX, you place your packages and macros in a central preamble, include chapters via <code>\input</code>, and the compiler treats the entire project as a single continuous scope.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-latex" data-lang="latex"><span class="line"><span class="cl"><span class="c">% main.tex
+</span></span></span><span class="line"><span class="cl"><span class="k">\documentclass</span><span class="nb">{</span>report<span class="nb">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\Efield</span><span class="nb">}{</span><span class="k">\mathbf</span><span class="nb">{</span>E<span class="nb">}}</span>
+</span></span><span class="line"><span class="cl"><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">\input</span><span class="nb">{</span>chapters/chapter1<span class="nb">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">% chapters/chapter1.tex
+</span></span></span><span class="line"><span class="cl"><span class="c">% \Efield is available without any local import
+</span></span></span><span class="line"><span class="cl">The measured field is <span class="s">$</span><span class="nv">\Efield</span><span class="s">$</span>.
+</span></span></code></pre></div><p>Typst treats each file as an isolated module. Custom mathematical macros defined in a central file remain invisible to individual chapters unless you explicitly <code>#import</code> that shared file at the top of every subdocument.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typst" data-lang="typst"><span class="line"><span class="cl"><span class="c1">// preamble.typ</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">#let</span><span class="w"> </span><span class="nv">Efield</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="nf">bold</span><span class="p">(</span><span class="nv">E</span><span class="p">)</span><span class="err">$</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// main.typ</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">#include</span><span class="w"> </span><span class="s2">&#34;chapters/chapter1.typ&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// chapters/chapter1.typ</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// Required in every chapter file that uses these macros</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">#import</span><span class="w"> </span><span class="s2">&#34;../preamble.typ&#34;</span><span class="p">:</span><span class="w"> </span><span class="o">*</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl">The<span class="w"> </span>measured<span class="w"> </span>field<span class="w"> </span>is<span class="w"> </span><span class="nv">#Efield</span>.<span class="w">
+</span></span></span></code></pre></div><p>Users have repeatedly requested global imports akin to <code>\usepackage</code> on GitHub and the Typst forums, and the developers have consistently declined because global state compromises module isolation. From a software engineering standpoint, that decision is entirely sound. When drafting a multi-chapter paper, however, those mandatory imports serve as a constant reminder that I am managing software dependencies while trying to write prose.</p>
+<h2 id="dense-mathematics-numbering-friction-and-lilaq" tabindex="-1">Dense mathematics, numbering friction, and Lilaq
+  <a class="heading-link" href="#dense-mathematics-numbering-friction-and-lilaq" aria-label="Tautan ke bagian Dense mathematics, numbering friction, and Lilaq">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Mathematics is where Typst’s promise of simpler syntax begins to break down. For brief inline expressions, typing <code>1/x</code> instead of <code>\frac{1}{x}</code> with auto-scaling parentheses is genuinely pleasant.
+Once you move into multi-line derivations or heavily subscripted physics expressions, however, that brevity stops saving time. LaTeX relies on explicit braces to make grouping unambiguous. Typst assigns semantic weight to whitespace and multi-letter identifiers, forcing you to manage quotation marks and extra parentheses to keep variables from merging. Writing <code>f_i(x)</code>, for instance, places the entire <code>i(x)</code> into the subscript unless you insert a space, as in <code>f_i (x)</code>.</p>
+<p>In LaTeX, braces keep grouping explicit across multi-line equations.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-latex" data-lang="latex"><span class="line"><span class="cl"><span class="k">\begin</span><span class="nb">{</span>align<span class="nb">}</span>
+</span></span><span class="line"><span class="cl">  E<span class="nb">_{</span><span class="k">\text</span><span class="nb">{</span>kin<span class="nb">}}</span> <span class="nb">&amp;</span>= <span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}</span> m v<span class="nb">^</span>2 <span class="k">\\</span>
+</span></span><span class="line"><span class="cl">  <span class="k">\nabla</span> <span class="k">\times</span> <span class="k">\mathbf</span><span class="nb">{</span>E<span class="nb">}</span> <span class="nb">&amp;</span>= -<span class="k">\frac</span><span class="nb">{</span><span class="k">\partial</span> <span class="k">\mathbf</span><span class="nb">{</span>B<span class="nb">}}{</span><span class="k">\partial</span> t<span class="nb">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">\end</span><span class="nb">{</span>align<span class="nb">}</span>
+</span></span></code></pre></div><p>In Typst, the same lines require careful delimiting.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typst" data-lang="typst"><span class="line"><span class="cl"><span class="p">$</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nv">E</span><span class="p">_</span><span class="s2">&#34;kin&#34;</span><span class="w"> </span><span class="p">&amp;</span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="m">2</span><span class="w"> </span><span class="nv">m</span><span class="w"> </span><span class="nv">v</span><span class="p">^</span><span class="m">2</span><span class="w"> </span><span class="p">\</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nv">nabla</span><span class="w"> </span><span class="nv">times</span><span class="w"> </span><span class="nf">bold</span><span class="p">(</span><span class="nv">E</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="p">(</span><span class="nv">diff</span><span class="w"> </span><span class="nf">bold</span><span class="p">(</span><span class="nv">B</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="nv">diff</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">$</span><span class="w">
+</span></span></span></code></pre></div><p>The Typst source is shorter, yet far less forgiving. Omitting the quotes around <code>&quot;kin&quot;</code> triggers an unknown variable error, while dropping the parentheses around <code>(diff bold(B))</code> or <code>(diff t)</code> splits the fraction in the wrong place.</p>
+<p>Equation numbering introduces a different kind of friction, and it remains one of the most frequent complaints among writers migrating from LaTeX. With <code>amsmath</code>, numbering equations by section—such as <code>(1.1)</code> and <code>(1.2)</code>—takes a single declaration in LaTeX, and selectively suppressing numbers on individual derivation steps is built directly into the environment.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-latex" data-lang="latex"><span class="line"><span class="cl"><span class="k">\numberwithin</span><span class="nb">{</span>equation<span class="nb">}{</span>section<span class="nb">}</span> <span class="c">% One line for (1.1), (1.2)...
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">\begin</span><span class="nb">{</span>align<span class="nb">}</span>
+</span></span><span class="line"><span class="cl">  a <span class="nb">&amp;</span>= b + c <span class="k">\label</span><span class="nb">{</span>eq:first<span class="nb">}</span> <span class="k">\\</span>
+</span></span><span class="line"><span class="cl">  d <span class="nb">&amp;</span>= e + f <span class="k">\nonumber</span> <span class="c">% Easily skip numbering on this line
+</span></span></span><span class="line"><span class="cl"><span class="k">\end</span><span class="nb">{</span>align<span class="nb">}</span>
+</span></span></code></pre></div><p>Typst leaves equations unnumbered by default. Enabling section-coupled <code>(1.1)</code> numbering requires more than setting a format string, since the equation counter does not automatically track headings. You must write a custom numbering function that queries the heading counter alongside a <code>#show</code> rule to reset the equation counter at every top-level section.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typst" data-lang="typst"><span class="line"><span class="cl"><span class="c1">// Required just to achieve standard (1.1) section numbering</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">#show</span><span class="w"> </span><span class="nv">heading</span><span class="p">.</span><span class="nf">where</span><span class="p">(</span><span class="nv">level</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">):</span><span class="w"> </span><span class="nv">it</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nf">counter</span><span class="p">(</span><span class="nv">math</span><span class="p">.</span><span class="nv">equation</span><span class="p">).</span><span class="nf">update</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nv">it</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">#set</span><span class="w"> </span><span class="nv">math</span><span class="p">.</span><span class="nf">equation</span><span class="p">(</span><span class="nv">numbering</span><span class="p">:</span><span class="w"> </span><span class="p">(..</span><span class="nv">nums</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nv">section</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">counter</span><span class="p">(</span><span class="nv">heading</span><span class="p">).</span><span class="nf">get</span><span class="p">().</span><span class="nf">first</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nf">numbering</span><span class="p">(</span><span class="s2">&#34;(1.1)&#34;</span><span class="p">,</span><span class="w"> </span><span class="nv">section</span><span class="p">,</span><span class="w"> </span><span class="p">..</span><span class="nv">nums</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">})</span><span class="w">
+</span></span></span></code></pre></div><p>Furthermore, a multi-line <code>$...$</code> block in Typst receives only a single number for the entire group. Numbering individual lines of a derivation, omitting a number on an intermediate step, or toggling numbering locally forces you to wrap expressions in verbose <code>#math.equation(block: true, numbering: none, ...)</code> calls or rely on third-party packages to replicate behavior that <code>align</code> has provided natively for decades. When you are trying to hold a long derivation in your head, wrestling with boilerplate breaks concentration.</p>
+<p>Diagrams present a similar obstacle. CeTZ is an impressive drawing package for a young ecosystem, yet I still reach for TikZ. Beyond syntax preferences, TikZ benefits from decades of accumulated solutions; nearly any specialized physics schematic or circuit layout already exists as a dedicated package or a battle-tested answer on TeX StackExchange.</p>
+<p>Data visualization in Typst, however, is a different story. <strong>Lilaq</strong> is the primary reason I keep returning to the language. In physics writing, figures carry much of the explanatory weight—something I explored previously when plotting Fresnel equations in Python. Having a native plotting library inside Typst that feels cohesive and expressive makes a compelling case for the platform, enough to keep me invested despite its friction elsewhere.</p>
+<h2 id="eventually-the-paper-has-to-leave-your-editor" tabindex="-1">Eventually, the paper has to leave your editor
+  <a class="heading-link" href="#eventually-the-paper-has-to-leave-your-editor" aria-label="Tautan ke bagian Eventually, the paper has to leave your editor">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Those trade-offs remain manageable when writing notes for yourself. Once a manuscript needs to reach a co-author, an advisor, or a journal, the practical constraints shift.
 Producing a clean PDF is only part of the work. You also have to account for who else will edit the source and what submission pipelines actually accept. Academic collaboration still revolves around Overleaf and LaTeX. Even where production workflows are idiosyncratic—<em>Nature</em>, for instance, accepts a combined Word or PDF file for initial review before converting LaTeX manuscripts into Word upon acceptance—established pipelines already exist for <code>.tex</code> files.
-With Typst, a community template that replicates a journal&rsquo;s layout down to the pixel still leaves open whether a publisher&rsquo;s backend or arXiv can ingest <code>.typ</code> source files. Using Typst for a formal submission currently means taking on the conversion workarounds yourself. LaTeX is unwieldy, yet it remains the default infrastructure.</p><hr><p>That leaves me with a mixed assessment, and I am comfortable with that. Neither tool needs to win outright. I can value LaTeX’s document structure, find Typst’s equation numbering and module imports frustrating, stay with TikZ for diagrams, and still be genuinely enthusiastic about Lilaq.
-Typing fewer symbols certainly has its appeal. I simply did not expect to still feel more at home writing <code>\section{}</code>.</p><section class=article-related lang=id><h2>Lihat juga</h2><ul><li><a href=/id/posts/kapan-data-dibuang/ lang=id>Kapan Data Pengukuran Boleh Dibuang?</a></li><li><a href=/id/posts/menuliskan-hasil-pengukuran/ lang=id>Menuliskan Hasil Pengukuran: Ketidakpastian dan Angka Penting</a></li><li><a href=/id/posts/lol-license/ lang=en>All Rights Unreserved: The LOL License</a></li><li><a href=/id/posts/how-maxwell-fixed-amperes-law/ lang=en>How Maxwell Fixed Ampère’s Law?</a></li><li><a href=/id/posts/what-maxwells-equations-mean/ lang=en>What Do Maxwell’s Equations Actually Mean?</a></li></ul></section><nav lang=id class=article-categories aria-label=Kategori><a class=category-label href=/id/tags/>Kategori</a><ul><li><a href=/id/tags/typst/ lang=id>Typst</a></li><li><a href=/id/tags/latex/ lang=id>Latex</a></li><li><a href=/id/tags/writing/ lang=id>Writing</a></li><li><a href=/id/tags/physics/ lang=id>Physics</a></li></ul></nav></article></div></main><footer class=site-footer><a href=/id/>Firman Q. S.</a><div><a href=https://github.com/firman-qs>GitHub</a>
-<a href=/id/index.xml>Umpan RSS</a></div></footer><script defer src=/fieldnotes/interface.min.7ef96fa59b8bc12ed8fddb85717234a10099bc67406fb45cc46134888cac339d.js integrity="sha256-fvlvpZuLwS7Y/duFcXI0oQCZvGdAb7RcxGE0iIysM50="></script></body></html>
+With Typst, a community template that replicates a journal&rsquo;s layout down to the pixel still leaves open whether a publisher&rsquo;s backend or arXiv can ingest <code>.typ</code> source files. Using Typst for a formal submission currently means taking on the conversion workarounds yourself. LaTeX is unwieldy, yet it remains the default infrastructure.</p>
+<hr>
+<p>That leaves me with a mixed assessment, and I am comfortable with that. Neither tool needs to win outright. I can value LaTeX’s document structure, find Typst’s equation numbering and module imports frustrating, stay with TikZ for diagrams, and still be genuinely enthusiastic about Lilaq.
+Typing fewer symbols certainly has its appeal. I simply did not expect to still feel more at home writing <code>\section{}</code>.</p>
+
+    
+    
+    
+      <section class="article-related" lang="id">
+        <h2>Lihat juga</h2>
+        <ul><li><a href="/id/posts/kapan-data-dibuang/" lang="id">Kapan Data Pengukuran Boleh Dibuang?</a></li><li><a href="/id/posts/menuliskan-hasil-pengukuran/" lang="id">Menuliskan Hasil Pengukuran: Ketidakpastian dan Angka Penting</a></li><li><a href="/id/posts/lol-license/" lang="en">All Rights Unreserved: The LOL License</a></li><li><a href="/id/posts/how-maxwell-fixed-amperes-law/" lang="en">How Maxwell Fixed Ampère’s Law?</a></li><li><a href="/id/posts/what-maxwells-equations-mean/" lang="en">What Do Maxwell’s Equations Actually Mean?</a></li></ul>
+      </section>
+    
+    
+      <nav lang="id" class="article-categories" aria-label="Kategori">
+        <a class="category-label" href="/id/tags/">Kategori</a>
+        <ul><li><a href="/id/tags/typst/" lang="id">Typst</a></li><li><a href="/id/tags/latex/" lang="id">Latex</a></li><li><a href="/id/tags/writing/" lang="id">Writing</a></li><li><a href="/id/tags/physics/" lang="id">Physics</a></li></ul>
+      </nav>
+    
+  </article>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <a href="/id/">Firman Q. S.</a>
+  <div>
+    <a href="https://github.com/firman-qs">GitHub</a>
+    <a href="/id/index.xml">Umpan RSS</a>
+  </div>
+</footer>
+
+  
+  <script defer src="/fieldnotes/interface.min.4ada5351d12e230e057b4c2c12c678ceb5dbd24511f18b9c25948eeb7fd1f530.js" integrity="sha256-StpTUdEuIw4Fe0wsEsZ4zrXb0kUR8YucJZSO63/R9TA="></script>
+</body>
+</html>
