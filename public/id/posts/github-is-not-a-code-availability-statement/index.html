@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Is Not a Code Availability Statement | Firman Q. S.</title>
+  <meta name="description" content="A criticism of public research repositories that advertise source code without actually providing it.">
+  
+  
+  
+  
+    
+  
+  <link rel="canonical" href="http://localhost:1313/posts/github-is-not-a-code-availability-statement/">
+  
+  
+  <meta property="og:url" content="http://localhost:1313/id/posts/github-is-not-a-code-availability-statement/">
+  <meta property="og:site_name" content="Firman Q. S.">
+  <meta property="og:title" content="GitHub Is Not a Code Availability Statement">
+  <meta property="og:description" content="A criticism of public research repositories that advertise source code without actually providing it.">
+  <meta property="og:locale" content="id">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-31T07:12:56+07:00">
+    <meta property="article:modified_time" content="2026-12-31T07:12:56+07:00">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Research">
+    <meta property="article:tag" content="Github">
+    <meta property="article:tag" content="Open Science">
+
+  <script>
+    document.documentElement.classList.add("has-js");
+    try {
+      document.documentElement.toggleAttribute("data-contents-unpinned", localStorage.getItem("fieldnotes.contentsPinned") === "false");
+      const preferences = JSON.parse(localStorage.getItem("fieldnotes.appearance")) || {};
+      for (const key of ["theme", "text", "width"]) {
+        if (typeof preferences[key] === "string") document.documentElement.dataset[key] = preferences[key];
+      }
+    } catch {}
+  </script>
+  
+  
+  <link rel="stylesheet" href="/fieldnotes/site.min.7ed61243ee985c55c30cbf2123b971b1c20877f76d426e023cbe15f9e567ca62.css" integrity="sha256-ftYSQ&#43;6YXFXDDL8hI7lxscIId/dtQm4CPL4V&#43;eVnymI=">
+  
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+  
+
+<header class="site-header">
+  <div class="masthead">
+    <div class="site-identity">
+      <details class="site-menu dropdown">
+        <summary class="icon-button" aria-label="Menu utama" title="Menu utama">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </summary>
+        <div class="menu-popup">
+          <nav aria-label="Navigasi situs">
+            <strong>Menu utama</strong>
+            <a href="/id/">Beranda</a>
+            
+            
+              
+              
+              
+              
+              
+                <a href="/id/posts/">Tulisan</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/tags/">Topik</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/series/">Seri</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/projects/">Proyek</a>
+              
+            
+              
+              
+              
+              
+              
+                <a href="/id/cv/">CV</a>
+              
+            
+          </nav>
+          <div class="saved-menu" hidden data-saved-menu><strong>Artikel tersimpan</strong><ul></ul></div>
+        </div>
+      </details>
+      <a href="/id/" class="wordmark">
+        <span>Firman Q. S.</span><small>Pengarden</small>
+      </a>
+    </div>
+    
+      <div class="masthead-search" data-suggest-index="/id/suggestions.json" data-search-for="Cari">
+        <form class="search-form" action="/id/search/" method="get" role="search" aria-label="Cari di situs ini">
+  <label class="visually-hidden" for="site-query">Cari di catatan</label>
+  <input type="search" id="site-query" name="q" placeholder="Cari di catatan" maxlength="160" required>
+  <button type="submit">Cari</button>
+</form>
+
+        <ul class="search-suggestions" id="search-suggestions" hidden></ul>
+      </div>
+    
+    <div class="header-actions">
+      <a class="header-projects" href="/id/projects/">Proyek &amp; Publikasi</a>
+      <a class="header-github" href="https://github.com/firman-qs/firman-qs.github.io">GitHub</a>
+      <nav class="site-languages" aria-label="Bahasa situs">
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <a href="/posts/github-is-not-a-code-availability-statement/" lang="en" hreflang="en" aria-label="English">EN</a>
+          
+        
+          
+          
+          
+            
+          
+            
+          
+          
+            <span lang="id" aria-current="true" aria-label="Bahasa Indonesia">ID</span>
+          
+        
+      </nav>
+      <details class="appearance dropdown" data-appearance hidden>
+  <summary title="Tampilan">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 16 7 4l4 12M4.5 12h5M12 9h2c2 0 3 1 3 3v4m0-3h-2a1.5 1.5 0 0 0 0 3h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Tampilan</span>
+  </summary>
+  <form class="menu-popup appearance-options">
+    <strong>Tampilan</strong>
+    <fieldset>
+      <legend>Teks</legend>
+      <label><input type="radio" name="text" value="small">Kecil</label>
+      <label><input type="radio" name="text" value="standard" checked>Standar</label>
+      <label><input type="radio" name="text" value="large">Besar</label>
+    </fieldset>
+    <fieldset>
+      <legend>Lebar</legend>
+      <label><input type="radio" name="width" value="standard" checked>Standar</label>
+      <label><input type="radio" name="width" value="wide">Lebar</label>
+    </fieldset>
+    <fieldset>
+      <legend>Warna</legend>
+      <label><input type="radio" name="theme" value="auto" checked>Otomatis</label>
+      <label><input type="radio" name="theme" value="light">Terang</label>
+      <label><input type="radio" name="theme" value="dark">Gelap</label>
+    </fieldset>
+  </form>
+</details>
+
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="site-main">
+    
+
+
+
+
+
+
+<div class="article-layout">
+  <header class="article-header">
+    
+    <div class="article-title-row">
+      
+      <h1 id="article-title" lang="en">GitHub Is Not a Code Availability Statement</h1>
+      
+    </div>
+    <div class="article-tabs">
+  <div class="article-tab-start"><span class="selected-tab">Artikel</span></div>
+  <div class="article-tab-end">
+    <span class="selected-tab">Baca</span>
+    <div class="article-tools" data-article-tools hidden>
+      <button type="button" data-copy-link data-copied="Tautan disalin">Tautan permanen</button>
+      <button type="button" data-print>Cetak</button>
+      <input class="permalink" type="url" aria-label="Tautan permanen" value="http://localhost:1313/id/posts/github-is-not-a-code-availability-statement/" data-permalink readonly hidden>
+      <span role="status" class="tool-status"></span>
+    </div>
+    
+      <button type="button" class="icon-button bookmark" data-bookmark data-url="/id/posts/github-is-not-a-code-availability-statement/" data-title="GitHub Is Not a Code Availability Statement" data-save="Simpan artikel" data-remove="Hapus artikel tersimpan" aria-label="Simpan artikel" title="Simpan artikel" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 2h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    
+  </div>
+</div>
+
+    <div class="byline">
+      <span>Dari <a href="/id/">Firman Q. S.</a></span>
+      <time datetime="2026-12-31">31 Desember 2026</time>
+      
+        
+          <span class="original-language">Bahasa artikel <span lang="en">English</span></span>
+        
+          
+        
+      
+    </div>
+    
+  </header>
+  
+  <article class="article-body prose" aria-labelledby="article-title" lang="en">
+    
+    
+    <p>While browsing GitHub for implementations of scientific algorithms, I occasionally come across a rather peculiar kind of repository. It has a title, a description of the research, perhaps a figure or two from the associated paper, and a README containing a statement along the lines of:</p>
+<blockquote>
+<p>The source code is available upon reasonable request. Please contact the corresponding author.</p>
+</blockquote>
+<p>And that is pretty much the entire repository.</p>
+<p>I have no particular objection to that statement. In fact, I would have been perfectly happy to read it in the paper itself. What I find difficult to understand is why someone would go through the trouble of creating a public GitHub repository just to tell me that the source code is not publicly available. It seems that I have navigated to a platform built around version control, only to retrieve an email address.</p>
+<h2 id="what-is-the-repository-for" tabindex="-1">What is the repository for?
+  <a class="heading-link" href="#what-is-the-repository-for" aria-label="Tautan ke bagian What is the repository for?">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>For those of us who write software, the distinction between public and private repositories is fairly straightforward. If I want to make my code accessible to others—and allow them to contribute to it—I can create a public repository. If I want to develop it privately, either alone or with selected collaborators, I can create a private one.</p>
+<p>A public GitHub repository need not contain source code, of course. Documentation, lecture notes, datasets, technical specifications, and even collections of research papers can benefit from version control. There is also nothing wrong with maintaining public documentation for proprietary software, provided that the documentation serves an actual purpose.</p>
+<p>The repository I am referring to, however, contains neither the implementation nor any substantial material beyond what is already presented in the paper. Its only apparent function is to redirect the reader to the author&rsquo;s inbox.
+If the paper already states how to request the code, what information have we gained by visiting the repository? We have simply taken a slightly longer route to the same email address.</p>
+<h2 id="keeping-the-code-private-is-not-the-problem" tabindex="-1">Keeping the code private is not the problem
+  <a class="heading-link" href="#keeping-the-code-private-is-not-the-problem" aria-label="Tautan ke bagian Keeping the code private is not the problem">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>I do not believe that every researcher is obliged to make their software open source. There may be intellectual property considerations, institutional restrictions, commercial interests, or simply a personal decision not to distribute the implementation publicly. Even when none of these considerations applies, I can understand why someone might prefer to keep their code private. I am a software developer myself, and not every project I work on is public.</p>
+<p>What I find particularly amusing is encountering this arrangement for relatively ordinary implementations of numerical methods. Consider, for example, a paper that describes an algorithm based on a least-squares formulation and whose mathematical development is sufficiently detailed. For a reader familiar with numerical programming, it may well be quicker to implement the method independently than to write an email, explain their research interests, and wait for a reply. Of course, implementing the same mathematical method is not equivalent to reproducing the author&rsquo;s exact implementation. Details such as initialization, discretization, convergence criteria, and parameter selection may substantially affect the numerical results. Thus, access to the original code can still be valuable even when the algorithm itself is straightforward.</p>
+<p>But if the author prefers not to share it publicly, that is fine. There is no need for an empty repository to accompany the decision.</p>
+<h2 id="finally" tabindex="-1">Finally
+  <a class="heading-link" href="#finally" aria-label="Tautan ke bagian Finally">
+    <svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 12l4-4m-5 2-2.5 2.5a2.8 2.8 0 0 0 4 4L11 14m2-4 2.5-2.5a2.8 2.8 0 0 0-4-4L9 6"/>
+    </svg>
+  </a>
+</h2>
+<p>Creating a repository in preparation for an upcoming software release is understandable. Reserving a URL or providing a place for interested readers to follow future developments serves a practical purpose. What is hard to justify, however, is creating a public repository solely to advertise an implementation that the author has decided to keep private. A GitHub link may look appealing in a publication or on an academic profile, particularly given the growing emphasis on open science in computational research. Yet there is little value in presenting a repository as a research resource when its entire content could have been accommodated in a footnote to the paper.</p>
+<p><strong>If you want to publish your implementation, publish it. If you prefer to keep it private, keep it private. If you intend to distribute the source code upon request, a sentence in the paper will do perfectly well.</strong></p>
+
+    
+    
+    
+      <section class="article-related" lang="id">
+        <h2>Lihat juga</h2>
+        <ul><li><a href="/id/posts/why-i-love-julia/" lang="en">Why I Love Julia</a></li><li><a href="/id/posts/fresnel-plot-py/" lang="en">Plotting Fresnel Equation</a></li></ul>
+      </section>
+    
+    
+      <nav lang="id" class="article-categories" aria-label="Kategori">
+        <a class="category-label" href="/id/tags/">Kategori</a>
+        <ul><li><a href="/id/tags/programming/" lang="id">Programming</a></li><li><a href="/id/tags/research/" lang="id">Research</a></li><li><a href="/id/tags/github/" lang="id">Github</a></li><li><a href="/id/tags/open-science/" lang="id">Open Science</a></li></ul>
+      </nav>
+    
+  </article>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <a href="/id/">Firman Q. S.</a>
+  <div>
+    <a href="https://github.com/firman-qs">GitHub</a>
+    <a href="/id/index.xml">Umpan RSS</a>
+  </div>
+</footer>
+
+  
+  <script defer src="/fieldnotes/interface.min.4ada5351d12e230e057b4c2c12c678ceb5dbd24511f18b9c25948eeb7fd1f530.js" integrity="sha256-StpTUdEuIw4Fe0wsEsZ4zrXb0kUR8YucJZSO63/R9TA="></script>
+</body>
+</html>

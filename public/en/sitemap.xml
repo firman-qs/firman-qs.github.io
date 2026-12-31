@@ -25,6 +25,44 @@
         <loc>http://localhost:1313/projects/example-lab/v1/reference/</loc>
       </url>
       <url>
+        <loc>http://localhost:1313/tags/github/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/github/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/github/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/posts/github-is-not-a-code-availability-statement/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
+      </url>
+      <url>
+        <loc>http://localhost:1313/tags/open-science/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/open-science/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/open-science/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/posts/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/posts/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/posts/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/tags/programming/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/programming/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/programming/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/tags/research/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/research/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/research/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/tags/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/" />
+      </url>
+      <url>
         <loc>http://localhost:1313/tags/algebra/</loc><lastmod>2026-12-31T05:53:00&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/algebra/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/algebra/" />
@@ -40,21 +78,6 @@
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/mathematics/" />
       </url>
       <url>
-        <loc>http://localhost:1313/</loc><lastmod>2026-12-31T05:53:00&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/" />
-      </url>
-      <url>
-        <loc>http://localhost:1313/posts/</loc><lastmod>2026-12-31T05:53:00&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/posts/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/posts/" />
-      </url>
-      <url>
-        <loc>http://localhost:1313/tags/</loc><lastmod>2026-12-31T05:53:00&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/" />
-      </url>
-      <url>
         <loc>http://localhost:1313/tags/julia/</loc><lastmod>2026-12-13T14:21:00&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/julia/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/julia/" />
@@ -63,11 +86,6 @@
         <loc>http://localhost:1313/tags/numerical-methods/</loc><lastmod>2026-12-13T14:21:00&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/numerical-methods/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/numerical-methods/" />
-      </url>
-      <url>
-        <loc>http://localhost:1313/tags/programming/</loc><lastmod>2026-12-13T14:21:00&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/programming/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/programming/" />
       </url>
       <url>
         <loc>http://localhost:1313/tags/scientific-computing/</loc><lastmod>2026-12-13T14:21:00&#43;07:00</lastmod>

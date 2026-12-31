@@ -6,14 +6,21 @@
     <description>Recent content in Tulisan on Firman Q. S.</description>
     <generator>Hugo</generator>
     <language>id</language>
-    <lastBuildDate>Thu, 31 Dec 2026 05:53:00 +0700</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:12:56 +0700</lastBuildDate>
     <atom:link href="http://localhost:1313/id/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GitHub Is Not a Code Availability Statement</title>
+      <link>http://localhost:1313/id/posts/github-is-not-a-code-availability-statement/</link>
+      <pubDate>Thu, 31 Dec 2026 07:12:56 +0700</pubDate>
+      <guid>http://localhost:1313/id/posts/github-is-not-a-code-availability-statement/</guid>
+      <description>&lt;p&gt;While browsing GitHub for implementations of scientific algorithms, I occasionally come across a rather peculiar kind of repository. It has a title, a description of the research, perhaps a figure or two from the associated paper, and a README containing a statement along the lines of:&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;The source code is available upon reasonable request. Please contact the corresponding author.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;And that is pretty much the entire repository.&lt;/p&gt;&#xA;&lt;p&gt;I have no particular objection to that statement. In fact, I would have been perfectly happy to read it in the paper itself. What I find difficult to understand is why someone would go through the trouble of creating a public GitHub repository just to tell me that the source code is not publicly available.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Memahami Faktorisasi Polinomial dari Dasarnya</title>
       <link>http://localhost:1313/id/posts/memahami-faktorisasi-polinomial/</link>
       <pubDate>Thu, 31 Dec 2026 05:53:00 +0700</pubDate>
       <guid>http://localhost:1313/id/posts/memahami-faktorisasi-polinomial/</guid>
-      <description>&lt;p&gt;Sebagai mahasiswa fisika, ketika mempelajari kembali dasar-dasar kalkulus, saya merasa ada beberapa hal dalam aljabar yang lebih menarik apabila dipahami dari awal daripada sekadar diingat sebagai rumus. Salah satunya adalah faktorisasi polinomial. Teknik ini cukup sering digunakan, misalnya ketika menghitung limit yang tidak dapat diselesaikan dengan substitusi langsung.&lt;/p&gt;&#xA;&lt;p&gt;Perhatikan limit berikut.&lt;/p&gt;&#xA;$$&#xA;\lim_{x\to2}\frac{2x^3-3x^2-8x+12}{x-2}.&#xA;$$&lt;p&gt;Apabila kita langsung memasukkan $x=2$, pembilang dan penyebut sama-sama bernilai nol. Kita memperoleh bentuk tak tentu $0/0$. Salah satu cara menyelesaikan persoalan ini adalah dengan memfaktorkan pembilang sehingga diperoleh&lt;/p&gt;</description>
+      <description>&lt;p&gt;Karena sudah cukup lama merindukan kalkulus, saya memanfaatkan liburan akhir tahun ini untuk kembali mempelajarinya dengan membaca dan mengerjakan soal-soal dari buku kalkulus &lt;a href=&#34;https://www.pearson.com/en-us/subject-catalog/p/Varberg-Calculus-9th-Edition/P200000006402?view=educator&#34;&gt;Purcell&lt;/a&gt;. Dalam prosesnya, saya merasa ada beberapa hal dalam aljabar yang lebih menarik apabila dipahami dari awal daripada sekadar diingat sebagai rumus. Salah satunya adalah faktorisasi polinomial. Teknik ini cukup sering digunakan, misalnya ketika menghitung limit yang tidak dapat diselesaikan dengan substitusi langsung.&lt;/p&gt;&#xA;&lt;p&gt;Perhatikan limit berikut.&lt;/p&gt;&#xA;$$&#xA;\lim_{x\to2}\frac{2x^3-3x^2-8x+12}{x-2}.&#xA;$$&lt;p&gt;Apabila kita langsung memasukkan $x=2$, pembilang dan penyebut sama-sama bernilai nol. Kita memperoleh bentuk tak tentu $0/0$. Salah satu cara menyelesaikan persoalan ini adalah dengan memfaktorkan pembilang sehingga diperoleh&lt;/p&gt;</description>
     </item>
     <item>
       <title>Why I Love Julia</title>
