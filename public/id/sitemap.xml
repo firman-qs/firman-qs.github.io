@@ -1,6 +1,44 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
       <url>
+        <loc>http://localhost:1313/id/tags/artificial-intelligence/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/artificial-intelligence/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/artificial-intelligence/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/id/posts/bagaimana-jika-membaca-memang-tidak-lagi-diperlukan/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+      </url>
+      <url>
+        <loc>http://localhost:1313/id/tags/education/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/education/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/education/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/id/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/id/tags/philosophy/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/philosophy/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/philosophy/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/id/tags/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/id/tags/technology/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/technology/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/technology/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/id/posts/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/posts/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/posts/" />
+      </url>
+      <url>
         <loc>http://localhost:1313/id/tags/github/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/github/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/github/" />
@@ -11,11 +49,6 @@
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/open-science/" />
       </url>
       <url>
-        <loc>http://localhost:1313/id/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/" />
-      </url>
-      <url>
         <loc>http://localhost:1313/id/tags/programming/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/programming/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/programming/" />
@@ -24,16 +57,6 @@
         <loc>http://localhost:1313/id/tags/research/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/research/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/research/" />
-      </url>
-      <url>
-        <loc>http://localhost:1313/id/tags/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/" />
-      </url>
-      <url>
-        <loc>http://localhost:1313/id/posts/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/posts/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/posts/" />
       </url>
       <url>
         <loc>http://localhost:1313/id/tags/algebra/</loc><lastmod>2026-12-31T05:53:00&#43;07:00</lastmod>
@@ -165,11 +188,6 @@
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/linear-regression/" />
       </url>
       <url>
-        <loc>http://localhost:1313/id/tags/education/</loc><lastmod>2026-11-22T00:00:00Z</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/education/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/education/" />
-      </url>
-      <url>
         <loc>http://localhost:1313/id/tags/projects/</loc><lastmod>2026-11-22T00:00:00Z</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/projects/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/projects/" />
@@ -203,11 +221,6 @@
         <loc>http://localhost:1313/id/tags/intellectual-humility/</loc><lastmod>2026-10-04T00:00:00&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/intellectual-humility/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/intellectual-humility/" />
-      </url>
-      <url>
-        <loc>http://localhost:1313/id/tags/philosophy/</loc><lastmod>2026-10-04T00:00:00&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/philosophy/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/philosophy/" />
       </url>
       <url>
         <loc>http://localhost:1313/id/tags/publications/</loc><lastmod>2026-03-08T22:50:00&#43;08:00</lastmod>

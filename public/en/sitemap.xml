@@ -25,6 +25,41 @@
         <loc>http://localhost:1313/projects/example-lab/v1/reference/</loc>
       </url>
       <url>
+        <loc>http://localhost:1313/tags/artificial-intelligence/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/artificial-intelligence/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/artificial-intelligence/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/tags/education/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/education/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/education/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/tags/philosophy/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/philosophy/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/philosophy/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/posts/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/posts/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/posts/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/tags/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/" />
+      </url>
+      <url>
+        <loc>http://localhost:1313/tags/technology/</loc><lastmod>2027-01-02T16:20:00&#43;07:00</lastmod>
+            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/technology/" />
+            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/technology/" />
+      </url>
+      <url>
         <loc>http://localhost:1313/tags/github/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/github/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/github/" />
@@ -38,16 +73,6 @@
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/open-science/" />
       </url>
       <url>
-        <loc>http://localhost:1313/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/" />
-      </url>
-      <url>
-        <loc>http://localhost:1313/posts/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/posts/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/posts/" />
-      </url>
-      <url>
         <loc>http://localhost:1313/tags/programming/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/programming/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/programming/" />
@@ -56,11 +81,6 @@
         <loc>http://localhost:1313/tags/research/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/research/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/research/" />
-      </url>
-      <url>
-        <loc>http://localhost:1313/tags/</loc><lastmod>2026-12-31T07:12:56&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/" />
       </url>
       <url>
         <loc>http://localhost:1313/tags/algebra/</loc><lastmod>2026-12-31T05:53:00&#43;07:00</lastmod>
@@ -213,11 +233,6 @@
         <loc>http://localhost:1313/posts/optimization-least-squares/</loc><lastmod>2026-12-02T10:00:00&#43;07:00</lastmod>
       </url>
       <url>
-        <loc>http://localhost:1313/tags/education/</loc><lastmod>2026-11-22T00:00:00Z</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/education/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/education/" />
-      </url>
-      <url>
         <loc>http://localhost:1313/posts/elm-release/</loc><lastmod>2026-11-22T00:00:00Z</lastmod>
       </url>
       <url>
@@ -260,11 +275,6 @@
         <loc>http://localhost:1313/tags/intellectual-humility/</loc><lastmod>2026-10-04T00:00:00&#43;07:00</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/intellectual-humility/" />
             <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/intellectual-humility/" />
-      </url>
-      <url>
-        <loc>http://localhost:1313/tags/philosophy/</loc><lastmod>2026-10-04T00:00:00&#43;07:00</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://localhost:1313/tags/philosophy/" />
-            <xhtml:link rel="alternate" hreflang="id" href="http://localhost:1313/id/tags/philosophy/" />
       </url>
       <url>
         <loc>http://localhost:1313/posts/stubborn-fools-and-the-arrogantly-open-minded/</loc><lastmod>2026-10-04T00:00:00&#43;07:00</lastmod>

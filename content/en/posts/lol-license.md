@@ -1,7 +1,7 @@
 +++
 title = "All Rights Unreserved: The LOL License"
 date = '2026-12-09'
-draft = false
+draft = true
 description = "The Law of Least Obligation: the obligation functional is identically zero."
 tags = ["software", "licensing", "physics"]
 math = false
